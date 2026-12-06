@@ -7,7 +7,7 @@ import { industries as base } from '../industries-data.mjs';
 
 const extra = {
   garage: {
-    title: 'Garage Management Software & GST Billing for Workshops | Qelvix',
+    title: 'Garage Management Software with GST Billing | Qelvix',
     description: 'Garage and workshop management software for India: job cards, GST billing, parts inventory, bay planning, WhatsApp updates and payroll. 30-day free trial.',
     eyebrow: 'Garage management software',
     h1Lead: 'Garage management software',
@@ -179,7 +179,7 @@ const extra = {
   },
 
   'retail-showroom': {
-    title: 'Retail Shop & Showroom Billing and Inventory Software | Qelvix',
+    title: 'Retail Billing & Inventory Software for Showrooms | Qelvix',
     description: 'Retail and showroom software for India: stock and low-stock alerts, purchasing, GST invoicing, customers, offers, accounting and staff payroll in one system.',
     eyebrow: 'Retail and showroom software',
     lede: 'Stock, buying from vendors, GST invoicing, customers and offers in one system, with accounts and staff payroll connected, for one shop or many.',
@@ -210,7 +210,7 @@ const extra = {
   },
 
   logistics: {
-    title: 'ERP for Logistics Companies: Payroll, Billing & Accounts | Qelvix',
+    title: 'ERP for Logistics Companies: Payroll & Billing | Qelvix',
     description: 'Back-office ERP for Indian logistics companies: driver and staff attendance, payroll, invoicing, purchasing, assets, accounting and reports across branches.',
     eyebrow: 'Logistics back-office ERP',
     lede: 'Staff attendance with branch check-in, payroll, invoicing, purchasing, fixed assets and accounting for a logistics business with one branch or many.',
