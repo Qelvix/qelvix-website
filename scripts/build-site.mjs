@@ -31,7 +31,7 @@ import { platform, platformIndex } from './content/platform.mjs';
 import { landings } from './content/landing.mjs';
 import { posts } from './content/blog.mjs';
 import { pages, homeFaqs, generalFaqs } from './content/pages.mjs';
-import { trustFacts, industryExtras, landingExtras, landingIcons } from './content/extras.mjs';
+import { trustFacts, industryExtras, landingExtras, landingIcons, moduleFlows } from './content/extras.mjs';
 
 export const SITE = 'https://www.qelvix.in';
 const TODAY = '2026-12-06';
@@ -573,18 +573,40 @@ const CAR_SVG = `<svg class="car" viewBox="0 0 120 48" aria-hidden="true" focusa
           <g transform="translate(32 40)"><g class="wheel"><circle r="8"/><circle class="hub" r="3"/><path d="M0-7v4M0 3v4M-7 0h4M3 0h4"/></g></g>
           <g transform="translate(92 40)"><g class="wheel"><circle r="8"/><circle class="hub" r="3"/><path d="M0-7v4M0 3v4M-7 0h4M3 0h4"/></g></g>
         </svg>`;
-const roadSection = (road) => `  <section class="road-section" aria-labelledby="road-title">
+const ECG = 'M0 20h60l8-12 10 26 10-30 8 16h64l8-12 10 26 10-30 8 16h64l8-12 10 26 10-30 8 16h64l8-12 10 26 10-30 8 16h4';
+const WHEELS = (xs) => xs.map((x) => `<g transform="translate(${x} 40)"><g class="wheel"><circle r="8"/><circle class="hub" r="3"/><path d="M0-7v4M0 3v4M-7 0h4M3 0h4"/></g></g>`).join('');
+const TRUCK_SVG = `<svg class="car truck" viewBox="0 0 120 48" aria-hidden="true" focusable="false">
+          <rect class="truck-box" x="4" y="6" width="74" height="30" rx="4"/>
+          <rect class="car-stripe" x="12" y="18" width="58" height="3" rx="1.5"/>
+          <path class="car-body" d="M80 14h18c3 0 5 1 7 3l8 10c2 2 3 4 3 7v4c0 2-1 3-3 3H80z"/>
+          <path class="car-glass" d="M86 18h11c2 0 3 1 4 2l6 8H86z"/>
+          <rect class="car-light" x="111" y="31" width="5" height="4" rx="2"/>
+          <rect class="truck-base" x="4" y="36" width="112" height="5" rx="2"/>
+          ${WHEELS([22, 52, 98])}
+        </svg>`;
+/** The animated strip under the hero: something moves through the four stages of a job. theme: road, truck, wash, pulse, cut, belt, path. */
+function roadSection(road, { id = 'road', moverIcon } = {}) {
+  const theme = road.theme || 'path';
+  const vehicle = theme === 'road' || theme === 'wash' ? CAR_SVG : theme === 'truck' ? TRUCK_SVG : '';
+  const mover = vehicle
+    ? `<span class="road-car">${vehicle}<span class="road-puff"><i></i><i></i><i></i></span>${theme === 'wash' ? '<span class="road-bubbles"><i></i><i></i><i></i><i></i><i></i><i></i></span>' : ''}</span>`
+    : `<span class="road-car road-badge"><span class="road-badge-icon">${icon(road.mover || moverIcon || 'check')}</span><span class="road-trail"><i></i><i></i><i></i></span></span>`;
+  const decor = theme === 'pulse'
+    ? '<svg class="road-ecg" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="ecg-base" d="' + ECG + '"/><path class="ecg-run" d="' + ECG + '"/></svg>'
+    : theme === 'belt' ? '<span class="road-rollers"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>' : '';
+  return `  <section class="road-section" aria-labelledby="${id}-title">
     <div class="wrap">
-      <p class="road-title reveal" id="road-title">${esc(road.title)}</p>
-      <div class="road reveal">
+      <p class="road-title reveal" id="${id}-title">${esc(road.title)}</p>
+      <div class="road road-${theme} reveal">
         <ol class="road-stops">
 ${road.stops.map(([ic, label, sub], i) => `          <li class="road-stop" style="--n:${i}"><span class="road-stop-icon">${icon(ic)}</span><span class="road-stop-text"><strong>${esc(label)}</strong><span>${esc(sub)}</span></span></li>`).join('\n')}
         </ol>
-        <div class="road-track" aria-hidden="true"><span class="road-lane"></span>
-        <span class="road-car">${CAR_SVG}<span class="road-puff"><i></i><i></i><i></i></span></span></div>
+        <div class="road-track" aria-hidden="true"><span class="road-lane"></span>${decor}
+        ${mover}</div>
       </div>
     </div>
   </section>`;
+}
 
 /* ---- conversion pieces for the trial landing pages */
 
@@ -800,6 +822,7 @@ for (const m of modules) {
       <ul class="icon-list reveal-group">${(m.answerPoints || []).map((p, i) => `<li style="--i:${i}"><span class="fact-icon">${check}</span><span>${p}</span></li>`).join('')}</ul>
     </div>
   </section>`,
+    moduleFlows[m.id] ? roadSection({ theme: 'path', title: moduleFlows[m.id][0], stops: moduleFlows[m.id][1] }, { id: 'flow', moverIcon: m.icon }) : '',
     section({ id: 'features', alt: true, eyebrow: 'Features', title: m.rowsTitle, inner: tiles(m.rows) }),
     used.length ? section({ id: 'used-by', eyebrow: 'Who uses it', title: `Who uses the ${m.short.toLowerCase()} module`, center: true,
       inner: `<div class="used-by reveal-group">${used.map((i, n) => `<a class="used-by-item" href="/industries/${i.slug}" style="--i:${n}"><span class="module-icon">${icon(i.icon)}</span>${esc(i.label)}</a>`).join('')}</div>` }) : '',
