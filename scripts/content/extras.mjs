@@ -30,7 +30,7 @@ export const industryExtras = {
     facts: [['clipboard', 'Job cards', 'Intake to delivery'], ['pin', 'Live tracking', 'No-login status link'], ['receipt', 'GST invoices', 'e-invoice and e-way bill'], ['briefcase', 'Payroll', 'PF and ESI']],
     // The animated road under the hero: a car drives through the stages of a job.
     road: {
-      title: 'Every car, every stage, on one screen.',
+      theme: 'road', title: 'Every car, every stage, on one screen.',
       stops: [['clipboard', 'Intake', 'Job card opened'], ['wrench', 'In the bay', 'Technician assigned'], ['checks', 'Quality check', 'Supervisor approves'], ['receipt', 'Ready and billed', 'WhatsApp sent, GST invoice']],
     },
   },
@@ -48,6 +48,10 @@ export const industryExtras = {
       float: ['Booking confirmed', 'Saturday 10:30 AM, Bay 2'],
     },
     facts: [['wrench', 'Service catalogue', 'Ready-made, editable'], ['package', 'Spares stock', 'Low-stock alerts'], ['bell', 'Reminders', 'On WhatsApp'], ['receipt', 'GST billing', 'e-invoice ready']],
+    road: {
+      theme: 'road', title: 'From a reminder to a car back on the road.',
+      stops: [['bell', 'Reminder sent', 'Service due on WhatsApp'], ['calendar', 'Booked', 'Slot and bay confirmed'], ['wrench', 'Serviced', 'Parts from stock'], ['receipt', 'Billed', 'GST invoice, history saved']],
+    },
   },
   'car-wash': {
     pains: [
@@ -63,6 +67,10 @@ export const industryExtras = {
       float: ['Status link opened', 'Customer is checking from home'],
     },
     facts: [['grid', 'Bay board', 'See every bay'], ['clipboard', 'Job per vehicle', 'With photos and notes'], ['pin', 'Live status', 'No calls needed'], ['star', 'Packages', 'Loyalty and offers']],
+    road: {
+      theme: 'wash', title: 'Every car through the wash, live on one screen.',
+      stops: [['grid', 'In the queue', 'Job card at the gate'], ['wrench', 'Foam wash', 'Bay and washer assigned'], ['star', 'Dry and detail', 'Interior and polish'], ['pin', 'Ready', 'Customer told on WhatsApp']],
+    },
   },
   'doctor-clinic': {
     pains: [
@@ -78,6 +86,10 @@ export const industryExtras = {
       float: ['Reminder sent', 'Appointment tomorrow at 11:00 AM'],
     },
     facts: [['users', 'Patient records', 'Visit history'], ['calendar', 'Appointments', 'Doctor calendar'], ['receipt', 'Clinic billing', 'Consults and pharmacy'], ['briefcase', 'Staff payroll', 'PF and ESI']],
+    road: {
+      theme: 'pulse', mover: 'medical', title: 'Every patient visit, from booking to bill.',
+      stops: [['calendar', 'Booked', 'Slot in the doctor calendar'], ['users', 'Checked in', 'History on screen'], ['medical', 'With the doctor', 'Visit notes recorded'], ['receipt', 'Billed', 'Consult and pharmacy']],
+    },
   },
   'salon-beauty-parlour': {
     pains: [
@@ -93,6 +105,10 @@ export const industryExtras = {
       float: ['Commission updated', 'Anu: 6 services today'],
     },
     facts: [['calendar', 'Stylist calendar', 'Bookings and walk-ins'], ['receipt', 'Beauty POS', 'Services and products'], ['star', 'Memberships', 'Packages and loyalty'], ['briefcase', 'Commission', 'Worked out for you']],
+    road: {
+      theme: 'cut', mover: 'scissors', title: 'Every client, from booking to commission.',
+      stops: [['calendar', 'Booked', 'Stylist and chair set'], ['scissors', 'In the chair', 'Services added'], ['star', 'Styled', 'Products noted'], ['receipt', 'Billed', 'Commission worked out']],
+    },
   },
   'retail-showroom': {
     pains: [
@@ -108,6 +124,10 @@ export const industryExtras = {
       float: ['Reorder suggested', '12 items below minimum'],
     },
     facts: [['package', 'Stock', 'Across branches'], ['landmark', 'Purchasing', 'POs and vendors'], ['receipt', 'GST invoices', 'e-invoice and e-way bill'], ['grid', 'Reports', 'Sales and margins']],
+    road: {
+      theme: 'belt', mover: 'package', title: 'Every item, from order to sale.',
+      stops: [['landmark', 'Ordered', 'Purchase order sent'], ['package', 'Received', 'Stock goes up'], ['grid', 'On the shelf', 'Low-stock alerts'], ['receipt', 'Sold', 'GST invoice, stock down']],
+    },
   },
   logistics: {
     pains: [
@@ -123,6 +143,10 @@ export const industryExtras = {
       float: ['Payroll ready', 'March salaries with PF and ESI'],
     },
     facts: [['users', 'Attendance', 'Every depot'], ['briefcase', 'Payroll', 'PF and ESI'], ['receipt', 'Invoicing', 'e-way bill ready'], ['truck', 'Assets', 'Vehicles and documents']],
+    road: {
+      theme: 'truck', title: 'Every trip, from depot to invoice.',
+      stops: [['users', 'Crew present', 'Attendance marked'], ['truck', 'On the road', 'Vehicle and driver logged'], ['checks', 'Delivered', 'Proof of delivery'], ['receipt', 'Invoiced', 'GST invoice and e-way bill']],
+    },
   },
 };
 
@@ -143,4 +167,23 @@ export const landingIcons = {
   'garage-billing-software': 'receipt', 'job-card-software': 'clipboard', 'two-wheeler-service-center-software': 'wrench',
   'vehicle-service-reminder-software': 'bell', 'car-detailing-software': 'star', 'salon-billing-software': 'scissors',
   'erp-for-small-business': 'grid', 'compare/garageplug-alternative': 'checks', 'compare/autorox-alternative': 'checks',
+};
+
+// The flow strip on each module page: something moves through the module's four stages.
+export const moduleFlows = {
+  jobcards: ['How a job card moves', [['users', 'Intake', 'Complaint recorded'], ['wrench', 'Assigned', 'Bay and technician'], ['checks', 'Quality check', 'Supervisor signs off'], ['receipt', 'Delivered', 'Invoice created']]],
+  customers: ['One record for every customer', [['users', 'Added', 'Phone and vehicle'], ['clipboard', 'Visits', 'Every job on file'], ['bell', 'Reminders', 'Service due on WhatsApp'], ['star', 'Loyal', 'Comes back again']]],
+  tracking: ['What the customer sees', [['clipboard', 'Job opened', 'Link and QR shared'], ['wrench', 'In progress', 'Live status'], ['checks', 'Quality check', 'Almost ready'], ['pin', 'Ready', 'WhatsApp sent']]],
+  pipeline: ['From enquiry to job', [['chat', 'Enquiry', 'Call or WhatsApp'], ['receipt', 'Estimate', 'Shared for approval'], ['calendar', 'Booked', 'Slot confirmed'], ['clipboard', 'Job card', 'No retyping']]],
+  invoices: ['From finished job to paid bill', [['clipboard', 'Job closed', 'Work approved'], ['receipt', 'Invoice', 'GST lines filled'], ['chat', 'Shared', 'PDF on WhatsApp'], ['landmark', 'Paid', 'Posted to accounts']]],
+  inventory: ['Where every part goes', [['landmark', 'Received', 'Against a purchase'], ['package', 'In stock', 'Bin and quantity'], ['wrench', 'Used on a job', 'Stock goes down'], ['bell', 'Low stock', 'Reorder alert']]],
+  purchasing: ['From reorder to stock', [['bell', 'Low stock', 'Reorder suggested'], ['briefcase', 'Purchase order', 'Sent to the vendor'], ['package', 'Received', 'Stock updated'], ['landmark', 'Bill paid', 'Vendor ledger']]],
+  payroll: ['From attendance to payslip', [['calendar', 'Attendance', 'Daily check-in'], ['clipboard', 'Payroll run', 'Leave and overtime'], ['checks', 'PF and ESI', 'Deductions worked out'], ['receipt', 'Payslips', 'Shared with staff']]],
+  employeeportal: ['What staff do on their phone', [['calendar', 'Clock in', 'From the portal'], ['clipboard', 'My jobs', 'Assigned work'], ['briefcase', 'Leave', 'Request and approval'], ['receipt', 'Payslip', 'Download any month']]],
+  accounting: ['How the books keep themselves', [['receipt', 'Invoice', 'Sale recorded'], ['landmark', 'Auto-posted', 'Ledger entries'], ['checks', 'Reconciled', 'Payments matched'], ['grid', 'Reports', 'Trial balance']]],
+  reports: ['From daily work to decisions', [['clipboard', 'Jobs and bills', 'Recorded as you work'], ['grid', 'Dashboards', 'Revenue and turnaround'], ['users', 'Staff', 'Productivity'], ['star', 'Decisions', 'What to change']]],
+  assets: ['The life of an asset', [['briefcase', 'Bought', 'Added to the register'], ['wrench', 'In use', 'Assigned and tracked'], ['clipboard', 'Serviced', 'Maintenance logged'], ['landmark', 'Depreciated', 'Book value updated']]],
+  marketing: ['How a reminder brings a customer back', [['users', 'Service due', 'Found automatically'], ['bell', 'Reminder', 'Sent on WhatsApp'], ['calendar', 'Booked', 'Slot confirmed'], ['star', 'Back again', 'Offer redeemed']]],
+  delivery: ['Every delivery, start to finish', [['package', 'Packed', 'Order ready'], ['truck', 'Out', 'Driver assigned'], ['pin', 'On the way', 'Tracked'], ['checks', 'Delivered', 'Proof recorded']]],
+  security: ['Who sees what', [['users', 'User added', 'Role chosen'], ['checks', 'Checked', 'On the server'], ['grid', 'Their branch only', 'Scoped access'], ['clipboard', 'Logged', 'Audit trail']]],
 };

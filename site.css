@@ -885,9 +885,9 @@ a.bento-card:hover .module-link .icon { translate: 4px 0; }
 .road-stop-text { display: grid; gap: 2px; min-width: 0; }
 .road-stop-text strong { font-size: 0.95rem; color: var(--text-strong); }
 .road-stop-text span { font-size: 0.8rem; line-height: 1.3; color: var(--muted); }
-.road-track { position: relative; height: 92px; margin: 18px calc(-1 * clamp(16px, 3vw, 32px)) 0; background: linear-gradient(to bottom, transparent 46px, color-mix(in srgb, var(--text-strong) 82%, var(--surface)) 46px); }
-.road-lane { position: absolute; left: 0; right: 0; top: 67px; height: 4px; background: repeating-linear-gradient(to right, color-mix(in srgb, var(--surface) 80%, transparent) 0 28px, transparent 28px 56px); }
-.road-car { position: absolute; top: 6px; left: 38%; width: 120px; }
+.road-track { position: relative; height: 92px; margin: 18px calc(-1 * clamp(16px, 3vw, 32px)) 0; background: linear-gradient(to bottom, transparent 46px, #2F3742 46px); }
+.road-lane { position: absolute; left: 0; right: 0; top: 67px; height: 4px; background: repeating-linear-gradient(to right, #E5E7EB 0 28px, transparent 28px 56px); }
+.road-car { --half: 60px; position: absolute; top: 6px; left: calc(37.5% - var(--half)); width: calc(2 * var(--half)); }
 .car { display: block; width: 120px; height: 48px; overflow: visible; }
 .car-body { fill: var(--accent); }
 .car-glass { fill: color-mix(in srgb, var(--surface) 75%, var(--accent)); }
@@ -901,7 +901,7 @@ a.bento-card:hover .module-link .icon { translate: 4px 0; }
 .road-puff i { display: block; width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--muted) 35%, transparent); opacity: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .road-car { left: -140px; animation: car-drive var(--loop) cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+  .road-car { left: calc(-2 * var(--half) - 20px); animation: car-drive var(--loop) cubic-bezier(0.45, 0, 0.55, 1) infinite; }
   .wheel { animation: wheel-roll var(--loop) cubic-bezier(0.45, 0, 0.55, 1) infinite; }
   .car { animation: car-bob 0.5s ease-in-out infinite alternate; }
   .road-puff i { animation: puff 0.9s ease-out infinite; }
@@ -922,11 +922,11 @@ a.bento-card:hover .module-link .icon { translate: 4px 0; }
 }
 /* Positions: the stop centres sit at 12.5%, 37.5%, 62.5% and 87.5% of the road; the car is 120px wide. */
 @keyframes car-drive {
-  0% { left: -140px; }
-  10%, 18% { left: calc(12.5% - 60px); }
-  28%, 36% { left: calc(37.5% - 60px); }
-  46%, 54% { left: calc(62.5% - 60px); }
-  64%, 76% { left: calc(87.5% - 60px); }
+  0% { left: calc(-2 * var(--half) - 20px); }
+  10%, 18% { left: calc(12.5% - var(--half)); }
+  28%, 36% { left: calc(37.5% - var(--half)); }
+  46%, 54% { left: calc(62.5% - var(--half)); }
+  64%, 76% { left: calc(87.5% - var(--half)); }
   92%, 100% { left: calc(100% + 20px); }
 }
 @keyframes wheel-roll {
@@ -952,19 +952,9 @@ a.bento-card:hover .module-link .icon { translate: 4px 0; }
   .road-stop { flex-direction: column; justify-content: center; gap: 6px; padding: 10px 4px; text-align: center; }
   .road-stop-text span { display: none; }
   .road-stop-text strong { font-size: 0.78rem; line-height: 1.2; }
-  .road-car, .car { width: 84px; }
-  .car { height: 34px; }
+  .road-car { --half: 42px; }
+  .car { width: 84px; height: 34px; }
   .road-car { top: 14px; }
-}
-@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
-  @keyframes car-drive {
-    0% { left: -100px; }
-    10%, 18% { left: calc(12.5% - 42px); }
-    28%, 36% { left: calc(37.5% - 42px); }
-    46%, 54% { left: calc(62.5% - 42px); }
-    64%, 76% { left: calc(87.5% - 42px); }
-    92%, 100% { left: calc(100% + 20px); }
-  }
 }
 
 /* ---------- Website assistant (chat.js), bottom left of every page ---------- */
@@ -1050,4 +1040,73 @@ a.bento-card:hover .module-link .icon { translate: 4px 0; }
 @media (max-width: 800px) {
   .page-landing:has(.sticky-cta.is-shown) .qchat:not(.is-open) { bottom: 84px; }
   .qchat { transition: bottom 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+}
+
+/* ---------- Themes for the moving strip (industry and module pages) ---------- */
+.truck-box { fill: var(--surface-2); stroke: var(--border-strong); stroke-width: 1.5; }
+.truck-base { fill: #374151; }
+.road-truck .road-car { --half: 66px; }
+.road-truck .car { width: 132px; height: 53px; }
+
+/* Car wash: soapy blue lane and bubbles */
+.road-wash .road-track { background: linear-gradient(to bottom, transparent 46px, color-mix(in srgb, #38BDF8 22%, var(--surface)) 46px); }
+.road-wash .road-lane { background: repeating-linear-gradient(to right, color-mix(in srgb, #38BDF8 45%, transparent) 0 10px, transparent 10px 22px); height: 3px; }
+.road-bubbles { position: absolute; left: 10px; right: 10px; top: -4px; height: 40px; pointer-events: none; }
+.road-bubbles i { position: absolute; bottom: 0; width: 10px; height: 10px; border: 1.5px solid color-mix(in srgb, #38BDF8 70%, var(--surface)); border-radius: 50%; background: color-mix(in srgb, #E0F2FE 60%, transparent); opacity: 0; }
+.road-bubbles i:nth-child(1) { left: 6%; } .road-bubbles i:nth-child(2) { left: 24%; width: 7px; height: 7px; } .road-bubbles i:nth-child(3) { left: 42%; width: 13px; height: 13px; }
+.road-bubbles i:nth-child(4) { left: 60%; } .road-bubbles i:nth-child(5) { left: 76%; width: 7px; height: 7px; } .road-bubbles i:nth-child(6) { left: 90%; width: 11px; height: 11px; }
+
+/* Badge mover (clinic, salon, retail, modules) */
+.road-badge { --half: 30px; top: 16px; display: grid; place-items: center; height: 60px; }
+.road-badge-icon { position: relative; z-index: 1; display: grid; place-items: center; width: 60px; height: 60px; border: 4px solid var(--surface); border-radius: 50%; background: var(--accent); color: var(--on-accent); box-shadow: var(--shadow-float); }
+.road-badge-icon .icon { width: 28px; height: 28px; stroke-width: 2.25; }
+.road-trail { position: absolute; right: 100%; top: 50%; display: flex; gap: 6px; translate: 4px -50%; }
+.road-trail i { display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); opacity: 0; }
+.road-trail i:nth-child(1) { opacity: 0.2; } .road-trail i:nth-child(2) { opacity: 0.4; } .road-trail i:nth-child(3) { opacity: 0.65; }
+.road-pulse .road-track, .road-cut .road-track, .road-path .road-track { height: 92px; background: none; }
+.road-pulse .road-lane, .road-cut .road-lane, .road-path .road-lane { top: 45px; height: 2px; }
+.road-path .road-lane { background: repeating-linear-gradient(to right, var(--border-strong) 0 4px, transparent 4px 14px); }
+.road-cut .road-lane { background: repeating-linear-gradient(to right, var(--muted) 0 14px, transparent 14px 24px); }
+.road-pulse .road-lane { display: none; }
+.road-ecg { position: absolute; left: 0; right: 0; top: 26px; width: 100%; height: 40px; }
+.road-ecg path { fill: none; stroke: #EF4444; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.road-ecg .ecg-base { opacity: 0.25; }
+.road-ecg .ecg-run { stroke-width: 2.5; stroke-dasharray: 0 1; }
+.road-pulse .road-badge-icon { background: #EF4444; color: #fff; }
+.road-pulse .road-trail i { background: #EF4444; }
+
+/* Retail conveyor belt */
+.road-belt .road-track { background: linear-gradient(to bottom, transparent 62px, #4B5563 62px, #4B5563 74px, transparent 74px); }
+.road-belt .road-lane { top: 62px; height: 12px; background: repeating-linear-gradient(110deg, transparent 0 14px, rgba(255, 255, 255, 0.28) 14px 18px); }
+.road-rollers { position: absolute; left: 0; right: 0; top: 74px; display: flex; justify-content: space-around; }
+.road-rollers i { display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--border-strong); }
+.road-belt .road-badge { top: 4px; }
+.road-belt .road-badge-icon { border-radius: 14px; background: #D97706; color: #fff; }
+.road-belt .road-trail { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .road-bubbles i { animation: bubble-up 1.6s ease-out infinite; }
+  .road-bubbles i:nth-child(2) { animation-delay: 0.3s; } .road-bubbles i:nth-child(3) { animation-delay: 0.7s; }
+  .road-bubbles i:nth-child(4) { animation-delay: 1s; } .road-bubbles i:nth-child(5) { animation-delay: 0.5s; } .road-bubbles i:nth-child(6) { animation-delay: 1.3s; }
+  .road-badge-icon { animation: badge-bounce 0.8s ease-in-out infinite alternate; }
+  .road-cut .road-badge-icon .icon { animation: snip 0.5s ease-in-out infinite alternate; }
+  .road-pulse .road-badge-icon { animation: heart-beat 1.1s ease-in-out infinite; }
+  .road-ecg .ecg-run { stroke-dasharray: 120 1000; animation: ecg-run 2.4s linear infinite; }
+  .road-belt .road-lane { animation: belt-run 0.8s linear infinite; }
+  .road-rollers i { animation: roller 0.8s linear infinite; background: conic-gradient(var(--border-strong) 0 25%, var(--muted) 0 50%, var(--border-strong) 0 75%, var(--muted) 0); }
+  .road-belt .road-badge-icon { animation: none; }
+}
+@keyframes bubble-up { 0% { opacity: 0; transform: translateY(6px) scale(0.6); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-26px) scale(1.1); } }
+@keyframes badge-bounce { to { translate: 0 -4px; } }
+@keyframes snip { from { rotate: -14deg; } to { rotate: 14deg; } }
+@keyframes heart-beat { 0%, 40%, 100% { scale: 1; } 20% { scale: 1.12; } }
+@keyframes ecg-run { from { stroke-dashoffset: 1120; } to { stroke-dashoffset: 0; } }
+@keyframes belt-run { to { background-position: 32px 0; } }
+@keyframes roller { to { rotate: 360deg; } }
+@media (max-width: 800px) {
+  .road-truck .road-car { --half: 46px; }
+  .road-truck .car { width: 92px; height: 37px; }
+  .road-badge { --half: 24px; top: 20px; height: 48px; }
+  .road-badge-icon { width: 48px; height: 48px; border-width: 3px; }
+  .road-badge-icon .icon { width: 22px; height: 22px; }
 }
