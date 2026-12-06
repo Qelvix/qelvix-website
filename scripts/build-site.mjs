@@ -227,11 +227,11 @@ const urlOf = (path) => (path ? `${SITE}/${path}` : `${SITE}/`);
  * extraLd: more schema.org nodes for the @graph. faqs: adds FAQPage data (the page must show the same questions).
  */
 function renderPage({ path, title, description, crumbs = [], body, extraLd = [], faqs, ogType = 'website', noindex = false, head = '', foot = '', bodyClass = '' }) {
-  if (title.length > 70) throw new Error(`${path}: title is ${title.length} characters (max 70): ${title}`);
+  if (title.length > 62) throw new Error(`${path}: title is ${title.length} characters (max 62): ${title}`);
   if (description.length > 160) throw new Error(`${path}: description is ${description.length} characters (max 160)`);
   const url = urlOf(path);
   const graph = [
-    { '@type': ogType === 'article' ? 'WebPage' : 'WebPage', '@id': `${url}#webpage`, url, name: title, description, inLanguage: 'en-IN', isPartOf: { '@id': `${SITE}/#website` }, publisher: ORG },
+    { '@type': ogType === 'article' ? 'WebPage' : 'WebPage', '@id': `${url}#webpage`, url, name: title, description, inLanguage: 'en-IN', dateModified: TODAY, isPartOf: { '@id': `${SITE}/#website` }, publisher: ORG },
   ];
   if (crumbs.length) {
     graph.push({
@@ -818,7 +818,8 @@ ${industries.map((i, n) => `        <a class="index-row" href="/industries/${i.s
       inner: `<div class="center reveal">${chips(landings.map((l) => [l.short, `/${l.path}`])).replace('chip-list', 'chip-list chip-list-center')}</div>` }),
     endCta(),
   ].join('\n\n');
-  emit(path, renderPage({ path, title: 'Industries: Garage, Car Wash, Clinic & Salon Software | Qelvix', description: 'Qelvix ERP setups for garages, automotive businesses, car washes, doctor clinics, salons, retail showrooms and logistics companies in India.', crumbs: [['Industries', path]], body, bodyClass: 'page-hub' }), 0.8);
+  emit(path, renderPage({ path, title: 'Garage, Car Wash, Clinic & Salon Software | Qelvix', description: 'Qelvix ERP setups for garages, automotive businesses, car washes, doctor clinics, salons, retail showrooms and logistics companies in India.', crumbs: [['Industries', path]], body, bodyClass: 'page-hub',
+    extraLd: [{ '@type': 'ItemList', name: 'Qelvix industry setups', itemListElement: industries.map((i, n) => ({ '@type': 'ListItem', position: n + 1, name: i.label, url: `${SITE}/industries/${i.slug}` })) }] }), 0.8);
 }
 
 // ---- Modules: centred hero with the sample app as a product shot, a short answer, feature tiles, who uses it.
@@ -922,7 +923,8 @@ ${MODULE_GROUPS.map(([title, sub, ids], gi) => `        <div class="module-group
       ]).replace('class="timeline"', 'class="timeline timeline-row"') }),
     endCta(),
   ].join('\n\n');
-  emit(path, renderPage({ path, title: 'ERP Modules: Job Cards, Billing, Inventory, Payroll | Qelvix', description: 'All 15 Qelvix ERP modules: job cards, GST invoicing, inventory, purchasing, payroll and HR, accounting, CRM, reminders, reports and more.', crumbs: [['Modules', path]], body, bodyClass: 'page-hub' }), 0.8);
+  emit(path, renderPage({ path, title: 'ERP Modules: Job Cards, Billing, Inventory, Payroll | Qelvix', description: 'All 15 Qelvix ERP modules: job cards, GST invoicing, inventory, purchasing, payroll and HR, accounting, CRM, reminders, reports and more.', crumbs: [['Modules', path]], body, bodyClass: 'page-hub',
+    extraLd: [{ '@type': 'ItemList', name: 'Qelvix ERP modules', itemListElement: modules.map((m, n) => ({ '@type': 'ListItem', position: n + 1, name: m.short, url: `${SITE}/modules/${m.id}` })) }] }), 0.8);
 }
 
 // ---- Platform: centred heroes, a wide answer, pillars as a bento, reasons in a zigzag.
@@ -1073,7 +1075,7 @@ ${rest.map((p, i) => postCard(p, i).replace('<a class="post-card"', `<a class="p
   </section>`,
     endCta({ title: 'Put these guides to work.', text: 'Qelvix runs job cards, GST billing, reminders and payroll for you. Try it free for 30 days. Pricing is quoted for the modules you choose.' }),
   ].join('\n\n');
-  emit(path, renderPage({ path, title: 'Blog: Garage, Car Wash, Salon & Clinic Business Guides | Qelvix', description: 'Free guides for Indian service businesses: vehicle job card format, garage GST invoice format, starting a car wash, salon commission and more.', crumbs: [['Blog', path]], body, bodyClass: 'page-blog',
+  emit(path, renderPage({ path, title: 'Garage, Car Wash, Salon & Clinic Business Guides | Qelvix', description: 'Free guides for Indian service businesses: vehicle job card format, garage GST invoice format, starting a car wash, salon commission and more.', crumbs: [['Blog', path]], body, bodyClass: 'page-blog',
     extraLd: [{ '@type': 'Blog', '@id': `${SITE}/blog#blog`, name: 'Qelvix blog', url: `${SITE}/blog`, publisher: ORG, blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: `${SITE}/blog/${p.slug}`, datePublished: p.date })) }] }), 0.7);
 }
 for (const p of posts) {

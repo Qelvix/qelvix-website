@@ -97,7 +97,7 @@ export const pages = [
 
   {
     path: 'pricing', priority: 0.9,
-    title: 'Qelvix ERP Pricing: Contact Us for a Quote | 30-Day Free Trial',
+    title: 'Qelvix ERP Pricing: Get a Quote, 30-Day Free Trial',
     description: 'Qelvix ERP pricing is quoted for the modules and branches you use. Contact us for pricing and start with a 30-day free trial with setup help.',
     crumbs: [['Pricing', 'pricing']],
     faqs: [

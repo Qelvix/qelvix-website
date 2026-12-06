@@ -4,7 +4,7 @@
 const P = '<a href="/pricing">Contact us for pricing</a>';
 
 export const platformIndex = {
-  title: 'Qelvix Platform: Cloud ERP with WhatsApp & Multi-Branch Support',
+  title: 'Cloud ERP Platform with WhatsApp & Multi-Branch | Qelvix',
   description: 'The Qelvix platform: cloud access on any device, WhatsApp customer updates, live status links, multi-branch and multi-company accounts, role-based security.',
   eyebrow: 'The Qelvix platform', h1Lead: 'Built for owners,', h1Accent: 'not IT departments.',
   lede: 'One cloud platform under every module: it runs in the browser on any device, keeps customers informed on WhatsApp, handles many branches, and lets each person see only what their role allows.',
@@ -29,7 +29,7 @@ export const platform = [
   {
     slug: 'whatsapp-updates', short: 'WhatsApp customer updates', icon: 'chat',
     card: 'Job status, feedback and service reminders on WhatsApp.',
-    title: 'WhatsApp Customer Updates for Garages & Service Businesses',
+    title: 'WhatsApp Customer Updates for Garages | Qelvix',
     description: 'Send customers WhatsApp job status updates, one-tap feedback requests and service-due reminders with booking buttons, straight from Qelvix ERP.',
     eyebrow: 'WhatsApp customer updates', h1Lead: 'Updates, feedback and reminders,', h1Accent: 'right in WhatsApp.',
     lede: 'Customers get a message when their job moves, a one-tap way to rate the service, and a reminder with a Book button when the next visit is due. No app to install.',

@@ -17,7 +17,7 @@ const P = '<a href="/pricing">contact us for pricing</a>';
 export const landings = [
   {
     path: 'garage-billing-software', short: 'Garage billing software', footer: true, home: true, priority: 0.9,
-    title: 'GST Billing Software for Garages & Auto Repair Shops | Qelvix',
+    title: 'Garage Billing Software with GST Invoices | Qelvix',
     description: 'Garage billing software with GST: invoices built from job cards with labour, parts and tax lines, payment tracking and accounts. Free 30-day trial.',
     eyebrow: 'Garage billing software', h1Lead: 'GST billing software', h1Accent: 'built for garages.',
     lede: 'A billing app makes you type the bill. Qelvix builds it from the job card: every labour hour and part used, with GST lines, ready to print or share, and posted to your books.',
@@ -48,7 +48,7 @@ export const landings = [
   },
   {
     path: 'job-card-software', short: 'Job card software', footer: true, home: true, priority: 0.9,
-    title: 'Job Card Software for Garages, Workshops & Car Washes | Qelvix',
+    title: 'Job Card Software for Garages & Workshops | Qelvix',
     description: 'Digital job card software: create, assign and track vehicle job cards with technician and bay planning, QC, customer status link and auto-invoicing.',
     eyebrow: 'Job card software', h1Lead: 'Job card software', h1Accent: 'your technicians will actually use.',
     lede: 'Paper job cards get lost, smudged and retyped. Qelvix job cards follow every vehicle from intake to delivery, update stock, keep the customer informed and become the invoice.',
@@ -79,7 +79,7 @@ export const landings = [
   },
   {
     path: 'two-wheeler-service-center-software', short: 'Two-wheeler service centre software', footer: true, home: true, priority: 0.9,
-    title: 'Two-Wheeler Service Center Software for Bike Workshops | Qelvix',
+    title: 'Two-Wheeler Service Center Software | Qelvix',
     description: 'Software for bike and scooter service centres: fast job cards, parts stock, GST billing, WhatsApp ready alerts and service-due reminders. 30-day free trial.',
     eyebrow: 'Two-wheeler service centre software', h1Lead: 'Bike service centre software', h1Accent: 'for busy mornings.',
     lede: 'Two-wheeler workshops handle many small jobs fast. Qelvix opens a job card in seconds by registration number, tracks parts, bills with GST and tells riders on WhatsApp when the bike is ready.',
@@ -126,7 +126,7 @@ export const landings = [
   },
   {
     path: 'car-detailing-software', short: 'Car detailing software', footer: true, home: true, priority: 0.8,
-    title: 'Car Detailing & Ceramic Coating Studio Software | Qelvix ERP',
+    title: 'Car Detailing & Ceramic Coating Software | Qelvix',
     description: 'Software for car detailing studios: ceramic coating, PPF and polishing job cards, bay planning, estimates, warranties, renewal reminders and billing.',
     eyebrow: 'Car detailing software', h1Lead: 'Detailing studio software', h1Accent: 'for coating, PPF and polish.',
     lede: 'High-ticket detailing jobs need clear estimates, careful job cards, warranty records and renewal reminders. Qelvix handles each one and keeps the customer updated while the car is in your bay.',
@@ -149,7 +149,7 @@ export const landings = [
   },
   {
     path: 'salon-billing-software', short: 'Salon billing software', footer: true, home: true, priority: 0.8,
-    title: 'Salon Billing Software with Commission & Memberships | Qelvix',
+    title: 'Salon Billing Software with Commission | Qelvix',
     description: 'Salon billing software for India: fast POS for services and products, stylist commission, loyalty, memberships, appointments and stock. 30-day free trial.',
     eyebrow: 'Salon billing software', h1Lead: 'Salon billing software', h1Accent: 'with commission built in.',
     lede: 'Bill services and retail products in seconds, apply loyalty discounts, track memberships, and let commission calculate itself from every invoice.',
@@ -241,7 +241,7 @@ export const landings = [
   },
   {
     path: 'compare/autorox-alternative', short: 'Autorox alternative', footer: false, home: false, priority: 0.6,
-    title: 'Autorox Alternative for Garages & Service Centres | Qelvix ERP',
+    title: 'Autorox Alternative for Garages & Workshops | Qelvix',
     description: 'Comparing Autorox alternatives? See how Qelvix compares for workshop job cards, customer updates, payroll, accounting and pricing for Indian garages.',
     eyebrow: 'Autorox alternative', h1Lead: 'An Autorox alternative', h1Accent: 'for everyday service workshops.',
     lede: 'Autorox is known for accident repair and insurance claim workflows. If your workshop is mostly servicing, repairs, accessories or detailing, Qelvix may be the simpler fit.',
