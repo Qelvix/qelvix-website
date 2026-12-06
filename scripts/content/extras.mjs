@@ -187,3 +187,80 @@ export const moduleFlows = {
   delivery: ['Every delivery, start to finish', [['package', 'Packed', 'Order ready'], ['truck', 'Out', 'Driver assigned'], ['pin', 'On the way', 'Tracked'], ['checks', 'Delivered', 'Proof recorded']]],
   security: ['Who sees what', [['users', 'User added', 'Role chosen'], ['checks', 'Checked', 'On the server'], ['grid', 'Their branch only', 'Scoped access'], ['clipboard', 'Logged', 'Audit trail']]],
 };
+
+// Hero visuals for the keyword landing (solution) pages: a sample screen beside the copy, and the animated strip
+// right under the hero. All names and numbers are SAMPLE DATA.
+export const landingVisuals = {
+  'garage-billing-software': {
+    mock: { url: 'app.qelvix.in/invoices', title: 'Invoices today',
+      kpis: [['Invoices', '11'], ['Paid', '8', 'ready'], ['Part paid', '2']],
+      rows: [['INV-2231 · Anil K.', 'JC-1039 · labour, parts, GST', 'Paid', 'ready'], ['INV-2230 · Fathima N.', 'JC-1035 · e-invoice IRN', 'Part paid', 'check'], ['INV-2229 · George T.', 'JC-1031 · shared on WhatsApp', 'Sent', 'progress']],
+      float: ['Invoice shared', 'PDF sent to the customer on WhatsApp'] },
+    road: { theme: 'path', mover: 'receipt', title: 'From finished job to paid bill.',
+      stops: [['clipboard', 'Job closed', 'Work approved'], ['receipt', 'Invoice', 'Labour, parts and GST'], ['chat', 'Shared', 'PDF on WhatsApp'], ['landmark', 'Paid', 'Posted to accounts']] },
+  },
+  'job-card-software': {
+    mock: { url: 'app.qelvix.in/job-cards', title: 'Open job cards',
+      kpis: [['Open', '12'], ['In bays', '5'], ['Ready', '3', 'ready']],
+      rows: [['KL-07 CD 2231', 'JC-1042 · brake noise, service', 'Ready', 'ready'], ['KL-01 AB 9087', 'JC-1041 · bay 2, S. Rao', 'In progress', 'progress'], ['KL-05 XY 4410', 'JC-1039 · supervisor check', 'Quality check', 'check']],
+      float: ['Status updated', 'Customer sees "Quality check" live'] },
+    road: { theme: 'road', title: 'Every job card, from intake to delivery.',
+      stops: [['clipboard', 'Intake', 'Complaints recorded'], ['wrench', 'In the bay', 'Technician assigned'], ['checks', 'Quality check', 'Supervisor signs off'], ['receipt', 'Delivered', 'Billed from the job card']] },
+  },
+  'two-wheeler-service-center-software': {
+    mock: { url: 'app.qelvix.in/job-cards', title: 'Bikes in today',
+      kpis: [['Bikes today', '27'], ['Washing', '4'], ['Ready', '9', 'ready']],
+      rows: [['KL-11 Q 4521', 'Activa · general service', 'Ready', 'ready'], ['KL-58 B 2210', 'Pulsar · chain and brakes', 'In progress', 'progress'], ['KL-10 AK 781', 'Splendor · oil change', 'Washing', 'check']],
+      float: ['WhatsApp sent', 'Your Activa is ready for pickup'] },
+    road: { theme: 'road', title: 'Every bike through the service line.',
+      stops: [['clipboard', 'Bike in', 'Job card in a minute'], ['wrench', 'Service', 'Mechanic assigned'], ['star', 'Wash', 'Final check'], ['bell', 'Ready', 'Owner told on WhatsApp']] },
+  },
+  'vehicle-service-reminder-software': {
+    mock: { url: 'app.qelvix.in/reminders', title: 'Service due this week',
+      kpis: [['Due', '42'], ['Reminded', '31'], ['Booked', '12', 'ready']],
+      rows: [['TN-09 BK 4471', 'Periodic service · 10,000 km', 'Booked', 'ready'], ['TN-22 CX 1180', 'Reminder sent · Tue', 'Waiting', 'progress'], ['TN-10 AZ 3320', 'Due in 3 days', 'Due', 'check']],
+      float: ['Customer tapped "Book"', 'Saturday 10:30 AM is confirmed'] },
+    road: { theme: 'path', mover: 'bell', title: 'How a reminder becomes a booking.',
+      stops: [['users', 'Service due', 'Found automatically'], ['bell', 'Reminder', 'Sent on WhatsApp'], ['calendar', 'Booked', 'One tap from the customer'], ['wrench', 'Back in', 'Job card opened']] },
+  },
+  'car-detailing-software': {
+    mock: { url: 'app.qelvix.in/detailing', title: 'Detailing jobs',
+      kpis: [['Jobs this week', '18'], ['Coating', '4'], ['Ready', '3', 'ready']],
+      rows: [['KA-03 MN 5521', 'Ceramic coating · day 2', 'In progress', 'progress'], ['KA-51 PQ 0912', 'Interior detail and polish', 'Ready', 'ready'], ['KA-05 HJ 7781', 'PPF · front bumper', 'Booked', 'check']],
+      float: ['Photos added', 'Before and after saved to the job'] },
+    road: { theme: 'wash', title: 'Every car through the studio.',
+      stops: [['clipboard', 'Check-in', 'Photos and notes'], ['wrench', 'Wash and prep', 'Clay bar and polish'], ['star', 'Coating', 'Cure time tracked'], ['checks', 'Handover', 'Billed and shared']] },
+  },
+  'salon-billing-software': {
+    mock: { url: 'app.qelvix.in/salon', title: 'Today at the salon',
+      kpis: [['Appointments', '24'], ['In chair', '5'], ['Billed', '14', 'ready']],
+      rows: [['Priya M.', 'Haircut and colour · Anu', 'In chair', 'progress'], ['Rahul S.', 'Beard and facial · Vinod', 'Billed', 'ready'], ['Sneha R.', 'Bridal trial · 4:30 PM', 'Booked', 'check']],
+      float: ['Bill sent', 'Commission added for Anu'] },
+    road: { theme: 'cut', mover: 'scissors', title: 'Every client, from booking to commission.',
+      stops: [['calendar', 'Booked', 'Stylist and time'], ['scissors', 'In the chair', 'Services added'], ['receipt', 'Billed', 'GST bill shared'], ['users', 'Commission', 'Counted for payroll']] },
+  },
+  'erp-for-small-business': {
+    mock: { url: 'app.qelvix.in/dashboard', title: 'Business today',
+      kpis: [['Sales today', '₹48.2k'], ['Jobs open', '17'], ['Staff present', '12', 'ready']],
+      rows: [['Invoices', '9 paid · 2 part paid', 'On track', 'ready'], ['Stock', '3 items below reorder', 'Reorder', 'check'], ['Payroll', 'Attendance marked for today', 'Done', 'progress']],
+      float: ['Books updated', 'Invoices posted to the ledger'] },
+    road: { theme: 'path', mover: 'grid', title: 'One system, front desk to the books.',
+      stops: [['users', 'Customer', 'Enquiry or walk-in'], ['clipboard', 'Job or sale', 'Recorded once'], ['receipt', 'Invoice', 'GST lines filled'], ['landmark', 'Accounts', 'Posted automatically']] },
+  },
+  'compare/garageplug-alternative': {
+    mock: { url: 'app.qelvix.in/job-cards', title: 'Today in the workshop',
+      kpis: [['Jobs today', '14'], ['In progress', '6'], ['Ready', '4', 'ready']],
+      rows: [['KL-07 CD 2231', 'JC-1042 · Maruti Swift', 'Ready', 'ready'], ['KL-01 AB 9087', 'JC-1041 · Hyundai Creta', 'In progress', 'progress'], ['KL-05 XY 4410', 'JC-1039 · Honda City', 'Quality check', 'check']],
+      float: ['Data imported', 'Customers and vehicles loaded for you'] },
+    road: { theme: 'road', title: 'Switching takes days, not months.',
+      stops: [['chat', 'Tell us', 'Your setup and modules'], ['users', 'Data in', 'We import your Excel'], ['wrench', 'Run it', 'Real jobs for 30 days'], ['checks', 'Decide', 'Keep what fits']] },
+  },
+  'compare/autorox-alternative': {
+    mock: { url: 'app.qelvix.in/job-cards', title: 'Today in the workshop',
+      kpis: [['Jobs today', '11'], ['In progress', '5'], ['Ready', '3', 'ready']],
+      rows: [['MH-12 KJ 4410', 'JC-2210 · periodic service', 'Ready', 'ready'], ['MH-14 AB 1902', 'JC-2209 · AC repair', 'In progress', 'progress'], ['MH-12 PQ 7781', 'JC-2207 · accessories fitment', 'Quality check', 'check']],
+      float: ['Data imported', 'Customers and vehicles loaded for you'] },
+    road: { theme: 'road', title: 'Switching takes days, not months.',
+      stops: [['chat', 'Tell us', 'Your setup and modules'], ['users', 'Data in', 'We import your Excel'], ['wrench', 'Run it', 'Real jobs for 30 days'], ['checks', 'Decide', 'Keep what fits']] },
+  },
+};

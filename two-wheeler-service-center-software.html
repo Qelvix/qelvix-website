@@ -234,35 +234,52 @@
 <main id="main">
 
   <section class="hero page-hero lp-hero" aria-labelledby="hero-title">
-    <div class="wrap lp-hero-grid">
+    <div class="wrap page-hero-grid">
       <div class="page-hero-copy">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Two-wheeler service centre software</span></nav>
-        <p class="lp-badge"><span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span>30-day free trial · set up with you</p>
+        <p class="eyebrow">30-day free trial · set up with you</p>
         <h1 id="hero-title">Bike service centre software <span class="accent">for busy mornings.</span></h1>
         <p class="lede">Two-wheeler workshops handle many small jobs fast. Qelvix opens a job card in seconds by registration number, tracks parts, bills with GST and tells riders on WhatsApp when the bike is ready.</p>
-        <ul class="hero-checks"><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>30 days free with full access</li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>We set it up and load your data</li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>No card needed. Cancel by simply not continuing</li></ul>
+        <div class="cta-row">
+          <button class="pill pill-accent pill-lg js-open-demo" data-intent="trial" type="button">Start 30-day free trial <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+          <a class="pill pill-wa pill-lg" href="https://wa.me/919947919201?text=Hi%20Qelvix%2C%20I%20would%20like%20to%20know%20more." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>Chat on WhatsApp</a>
+        </div>
+        <ul class="hero-trust" aria-label="What you get"><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>30 days free</li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>No card needed</li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>We set it up with you</li></ul>
         <p class="hero-note">Pricing is quoted for the modules you choose: <a class="accent" href="/pricing">contact us for pricing</a>.</p>
       </div>
-      <div class="lp-form-wrap reveal" data-reveal="right">
-      <form class="lead-card" id="start" data-lead-form data-source="two-wheeler-service-center-software" novalidate>
-        <p class="lead-badge"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>30 days free · no card</p>
-        <h2 class="lead-title">Start your 30-day free trial</h2>
-        <p class="lead-sub">Leave your number. We call you back and set up Qelvix for your business.</p>
-        <div class="lead-fields">
-          <label class="lead-field"><span>Your name</span><input name="name" type="text" autocomplete="name" required></label>
-          <label class="lead-field"><span>Phone or WhatsApp number</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+ ()-]{8,}"></label>
-          <label class="lead-field"><span>Business name</span><input name="business" type="text" autocomplete="organization"></label>
-          <label class="lead-field"><span>Type of business</span><select name="type"><option>Garage or service centre</option><option selected>Two-wheeler service centre</option><option>Car wash or detailing</option><option>Car accessories or automotive</option><option>Doctor clinic</option><option>Salon or beauty parlour</option><option>Retail showroom</option><option>Logistics</option><option>Other</option></select></label>
+      <div class="hero-mock reveal" data-reveal="right">
+        <div class="dash" role="group" aria-label="Qelvix: a sample screen with sample data">
+          <div class="dash-chrome"><span class="dash-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="dash-url">app.qelvix.in/job-cards</span><span class="dash-sample">SAMPLE DATA</span></div>
+          <div class="dash-main"><div class="dash-view is-active">
+            <div class="dash-toolbar"><p class="dash-title">Bikes in today</p><span class="dash-btn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>New</span></div>
+            <div class="dash-kpis dash-kpis-3"><div class="dash-kpi"><p class="dash-kpi-label">Bikes today</p><p class="dash-kpi-value">27</p></div><div class="dash-kpi"><p class="dash-kpi-label">Washing</p><p class="dash-kpi-value">4</p></div><div class="dash-kpi is-ready"><p class="dash-kpi-label">Ready</p><p class="dash-kpi-value">9</p></div></div>
+            <div class="dash-card"><ul class="dash-jobs"><li class="dash-job"><div class="dash-job-main"><span class="dash-plate">KL-11 Q 4521</span><span class="dash-job-meta">Activa · general service</span></div><span class="status status-ready">Ready</span></li><li class="dash-job"><div class="dash-job-main"><span class="dash-plate">KL-58 B 2210</span><span class="dash-job-meta">Pulsar · chain and brakes</span></div><span class="status status-progress">In progress</span></li><li class="dash-job"><div class="dash-job-main"><span class="dash-plate">KL-10 AK 781</span><span class="dash-job-meta">Splendor · oil change</span></div><span class="status status-check">Washing</span></li></ul></div>
+          </div></div>
         </div>
-        <p class="lead-error" role="alert" hidden>Please add your name and a phone number we can reach.</p>
-        <button class="pill pill-accent pill-lg lead-submit" type="submit">Start my free trial <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
-        <p class="lead-note">Sends your details on WhatsApp. <button class="lead-email" type="button" data-lead-email>Send by email instead</button></p>
-        <div class="lead-done" role="status" hidden>
-          <span class="lead-done-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span>
-          <p class="lead-title">Thanks, we have your details.</p>
-          <p class="lead-sub">Send the message that just opened and we will get back to you to set up your trial.</p>
-        </div>
-      </form>
+        <div class="mock-float" aria-hidden="true"><span class="mock-float-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span><div><p class="mock-float-title">WhatsApp sent</p><p>Your Activa is ready for pickup</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="road-section" aria-labelledby="flow-title">
+    <div class="wrap">
+      <p class="road-title reveal" id="flow-title">Every bike through the service line.</p>
+      <div class="road road-road reveal">
+        <ol class="road-stops">
+          <li class="road-stop" style="--n:0"><span class="road-stop-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard"/></svg></span><span class="road-stop-text"><strong>Bike in</strong><span>Job card in a minute</span></span></li>
+          <li class="road-stop" style="--n:1"><span class="road-stop-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg></span><span class="road-stop-text"><strong>Service</strong><span>Mechanic assigned</span></span></li>
+          <li class="road-stop" style="--n:2"><span class="road-stop-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span><span class="road-stop-text"><strong>Wash</strong><span>Final check</span></span></li>
+          <li class="road-stop" style="--n:3"><span class="road-stop-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg></span><span class="road-stop-text"><strong>Ready</strong><span>Owner told on WhatsApp</span></span></li>
+        </ol>
+        <div class="road-track" aria-hidden="true"><span class="road-lane"></span>
+        <span class="road-car"><svg class="car" viewBox="0 0 120 48" aria-hidden="true" focusable="false">
+          <path class="car-body" d="M8 34c0-5 3-8 8-9l10-2 14-11c3-2 6-3 10-3h26c4 0 7 1 10 4l11 10 11 2c5 1 8 4 8 9v4c0 2-1 3-3 3H11c-2 0-3-1-3-3z"/>
+          <path class="car-glass" d="M44 14c2-2 4-2 7-2h11v12H34zM67 12h9c3 0 5 1 7 3l8 9H67z"/>
+          <rect class="car-light" x="106" y="28" width="6" height="4" rx="2"/>
+          <rect class="car-stripe" x="20" y="30" width="80" height="3" rx="1.5"/>
+          <g transform="translate(32 40)"><g class="wheel"><circle r="8"/><circle class="hub" r="3"/><path d="M0-7v4M0 3v4M-7 0h4M3 0h4"/></g></g>
+          <g transform="translate(92 40)"><g class="wheel"><circle r="8"/><circle class="hub" r="3"/><path d="M0-7v4M0 3v4M-7 0h4M3 0h4"/></g></g>
+        </svg><span class="road-puff"><i></i><i></i><i></i></span></span></div>
       </div>
     </div>
   </section>
@@ -341,8 +358,8 @@
       <div class="mid-cta reveal" data-reveal="scale">
         <p class="mid-cta-title">Every feature on this page is in your free trial.</p>
         <div class="mid-cta-actions">
-          <a class="pill pill-accent pill-lg" href="#start">Start free trial <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
-          <a class="pill pill-outline pill-lg" href="https://wa.me/919947919201" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>WhatsApp us</a>
+          <button class="pill pill-accent pill-lg js-open-demo" data-intent="trial" type="button">Start free trial <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+          <a class="pill pill-wa pill-lg" href="https://wa.me/919947919201" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>Chat on WhatsApp</a>
         </div>
       </div>
     </div>
@@ -430,11 +447,11 @@
         <p class="section-sub">No card. We set it up with you and help load your data. Pricing is quoted for the modules you keep: <a class="accent" href="/pricing">contact us for pricing</a>.</p>
         <ul class="hero-checks"><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>30 days free.</strong> Full access, set up with you</span></li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>No card needed.</strong> Decide after you have used it</span></li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Setup and import help.</strong> We load your customers and stock</span></li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>WhatsApp built in.</strong> Updates and reminders to customers</span></li></ul>
       </div>
-      <div class="reveal" data-reveal="right"><a class="lp-final-card" href="#start">
+      <div class="reveal" data-reveal="right"><button class="lp-final-card js-open-demo" data-intent="trial" type="button">
         <span class="lp-final-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg></span>
-        <span class="lp-final-copy"><strong>Back to the trial form</strong><span>Name and number. It takes a minute.</span></span>
+        <span class="lp-final-copy"><strong>Start your free trial</strong><span>Name and number. It takes a minute.</span></span>
         <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
-      </a>
+      </button>
       <a class="lp-final-card" href="https://wa.me/919947919201" target="_blank" rel="noopener">
         <span class="lp-final-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg></span>
         <span class="lp-final-copy"><strong>Prefer to talk first?</strong><span>WhatsApp +91 99479 19201</span></span>
@@ -800,8 +817,8 @@
 <script src="/site.js" defer></script>
 <script src="/chat.js" defer></script>
 <div class="sticky-cta" data-sticky-cta>
-  <a class="pill pill-accent" href="#start">Start 30-day free trial</a>
-  <a class="icon-btn sticky-wa" href="https://wa.me/919947919201" target="_blank" rel="noopener" aria-label="WhatsApp us"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg></a>
+  <button class="pill pill-accent js-open-demo" data-intent="trial" type="button">Start 30-day free trial</button>
+  <a class="icon-btn sticky-wa" href="https://wa.me/919947919201" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg></a>
 </div>
 </body>
 </html>
