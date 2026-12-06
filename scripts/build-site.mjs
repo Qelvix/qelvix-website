@@ -295,6 +295,7 @@ ${dialog}
 
 ${pageScript}
 <script src="/site.js" defer></script>
+<script src="/chat.js" defer></script>
 ${foot}
 </body>
 </html>
@@ -558,6 +559,29 @@ const endCta = ({ title = 'Run your business on one platform.', text = 'Start yo
     </div>
   </section>`;
 
+
+/** A road with a small car that drives through the stages of a job (garage page). Decorative: the stops are real text. */
+const CAR_SVG = `<svg class="car" viewBox="0 0 120 48" aria-hidden="true" focusable="false">
+          <path class="car-body" d="M8 34c0-5 3-8 8-9l10-2 14-11c3-2 6-3 10-3h26c4 0 7 1 10 4l11 10 11 2c5 1 8 4 8 9v4c0 2-1 3-3 3H11c-2 0-3-1-3-3z"/>
+          <path class="car-glass" d="M44 14c2-2 4-2 7-2h11v12H34zM67 12h9c3 0 5 1 7 3l8 9H67z"/>
+          <rect class="car-light" x="106" y="28" width="6" height="4" rx="2"/>
+          <rect class="car-stripe" x="20" y="30" width="80" height="3" rx="1.5"/>
+          <g transform="translate(32 40)"><g class="wheel"><circle r="8"/><circle class="hub" r="3"/><path d="M0-7v4M0 3v4M-7 0h4M3 0h4"/></g></g>
+          <g transform="translate(92 40)"><g class="wheel"><circle r="8"/><circle class="hub" r="3"/><path d="M0-7v4M0 3v4M-7 0h4M3 0h4"/></g></g>
+        </svg>`;
+const roadSection = (road) => `  <section class="road-section" aria-labelledby="road-title">
+    <div class="wrap">
+      <p class="road-title reveal" id="road-title">${esc(road.title)}</p>
+      <div class="road reveal">
+        <ol class="road-stops">
+${road.stops.map(([ic, label, sub], i) => `          <li class="road-stop" style="--n:${i}"><span class="road-stop-icon">${icon(ic)}</span><span class="road-stop-text"><strong>${esc(label)}</strong><span>${esc(sub)}</span></span></li>`).join('\n')}
+        </ol>
+        <div class="road-track" aria-hidden="true"><span class="road-lane"></span>
+        <span class="road-car">${CAR_SVG}<span class="road-puff"><i></i><i></i><i></i></span></span></div>
+      </div>
+    </div>
+  </section>`;
+
 /* ---- conversion pieces for the trial landing pages */
 
 const BUSINESS_TYPES = ['Garage or service centre', 'Two-wheeler service centre', 'Car wash or detailing', 'Car accessories or automotive', 'Doctor clinic', 'Salon or beauty parlour', 'Retail showroom', 'Logistics', 'Other'];
@@ -669,6 +693,7 @@ for (const ind of industries) {
       ${factStrip(x.facts)}
     </div>
   </section>`,
+    x.road ? roadSection(x.road) : '',
     section({ id: 'why-switch', eyebrow: 'Why owners switch', title: `Running a ${ind.short} on paper and apps costs you every day.`, center: true,
       inner: `${versus(x.pains, [...ind.answerPoints, ONE_SYSTEM])}
       <div class="answer answer-wide reveal"><p class="answer-title">${esc(ind.answerTitle)}</p><p>${ind.answer}</p></div>` }),
@@ -1021,6 +1046,48 @@ for (const [path, html] of out) {
   writeFileSync(join(root, `${path}.html`), clean);
 }
 if (verify.size) console.log(`To confirm (VERIFY notes, removed from the HTML):\n  ${[...verify].join('\n  ')}`);
+
+// chat-kb.json: what the website assistant (chat.js) answers from. Only site content and owner-confirmed facts.
+{
+  const faq = [];
+  const seen = new Set();
+  const add = (q, a, url, title) => {
+    const key = q.toLowerCase().trim();
+    if (seen.has(key)) return;
+    seen.add(key);
+    faq.push({ q, a: a.replace(/\s*<!--[\s\S]*?-->/g, '').trim(), url: url === null ? undefined : `/${url}`, t: title });
+  };
+  const own = [
+    ['How do I contact Qelvix? What is your phone number or email?', 'WhatsApp or call <a href="tel:+919947919201">+91 99479 19201</a> (also <a href="tel:+919744735749">+91 97447 35749</a>), or email <a href="mailto:hello@qelvix.in">hello@qelvix.in</a>. WhatsApp is the fastest way to reach us.', 'contact', 'Contact'],
+    ['How long is the free trial? What is included in the trial?', 'The free trial is 30 days with full access. We set up Qelvix for your business and help you load your customers and stock. No card needed. See the <a href="/free-trial">free trial</a>.', 'free-trial', '30-day free trial'],
+    ['Can I use Qelvix for my business? Is it right for my clinic, salon, garage or shop?', `Qelvix has setups for ${industries.map((i) => i.label.toLowerCase()).join(', ')}, and a general setup for other businesses. Pick yours on the <a href="/industries">industries page</a> or tell us about your business on WhatsApp.`, 'industries', 'Industries'],
+    ['Can my customers track their vehicle service status?', 'Yes. Every job has a live status page that customers open from a link or QR code with no login, and they also get WhatsApp updates as the job moves.', 'modules/tracking', 'Live vehicle tracking'],
+    ['Can I get a demo?', 'Yes. Tap <strong>Request a demo</strong> at the top of any page, or message us on WhatsApp with your business type, and we will show you Qelvix set up for your kind of business.', 'contact', 'Contact'],
+    ['How do I start the free trial? How do I sign up?', 'Fill in the short form on the <a href="/free-trial">free trial page</a> or tap <strong>Free trial</strong> at the top. We set up your company, help you load your data, and you use Qelvix free for 30 days. No card needed.', 'free-trial', '30-day free trial'],
+    ['What modules does Qelvix have? What features are there?', `Qelvix has ${modules.length} connected modules: ${modules.map((m) => m.short.toLowerCase()).join(', ')}. You switch on the ones you need. See <a href="/modules">all modules</a>.`, 'modules', 'Modules'],
+    ['Which industries do you support?', `Qelvix has setups for ${industries.map((i) => i.label.toLowerCase()).join(', ')}. See <a href="/industries">all industries</a>.`, 'industries', 'Industries'],
+    ['Where is your office? What is your address?', 'We work with businesses across India remotely, so we do not list an office address. Reach us on WhatsApp at +91 99479 19201 or email hello@qelvix.in.', 'contact', 'Contact'],
+    ['Is there a mobile app? Does it work on Android or iPhone?', 'Yes. Qelvix has a mobile app, and it also runs in the browser at app.qelvix.in on any phone, tablet or computer.', 'platform/cloud-and-mobile', 'Cloud and mobile access'],
+    ['Does Qelvix support GST e-invoice and e-way bill?', 'Yes. Qelvix makes GST invoices and supports e-invoicing (IRN) and e-way bills.', 'modules/invoices', 'Invoicing and billing'],
+    ['Does payroll handle PF and ESI?', 'Yes. Qelvix payroll handles PF and ESI, with attendance, payroll runs and payslips.', 'modules/payroll', 'Payroll and HR'],
+    ['Do WhatsApp messages cost extra?', 'WhatsApp updates are built into Qelvix. Meta charges for WhatsApp Business messages, and you pay those charges directly to Meta.', 'platform/whatsapp-updates', 'WhatsApp customer updates'],
+  ];
+  own.forEach(([q, a, u, t]) => add(q, a, u, t));
+  generalFaqs.forEach((f) => add(f.q, f.a, 'faq', 'FAQ'));
+  for (const pg of pages) (pg.faqs || []).forEach((f) => add(f.q, f.a, pg.path, pg.title.split(/[|:]/)[0].trim()));
+  for (const i of industries) { add(i.answerTitle, i.answer, `industries/${i.slug}`, i.label); i.faqs.forEach((f) => add(f.q, f.a, `industries/${i.slug}`, i.label)); }
+  for (const m of modules) { add(m.answerTitle, m.answer, `modules/${m.id}`, m.short); m.faqs.forEach((f) => add(f.q, f.a, `modules/${m.id}`, m.short)); }
+  add(platformIndex.answerTitle, platformIndex.answer, 'platform', 'Platform');
+  platformIndex.faqs.forEach((f) => add(f.q, f.a, 'platform', 'Platform'));
+  for (const x of platform) { add(x.answerTitle, x.answer, `platform/${x.slug}`, x.short); x.faqs.forEach((f) => add(f.q, f.a, `platform/${x.slug}`, x.short)); }
+  for (const l of landings) { add(l.answerTitle, l.answer, l.path, l.short); l.faqs.forEach((f) => add(f.q, f.a, l.path, l.short)); }
+  for (const p of posts) { add(p.title, `${p.answer} <a href="/blog/${p.slug}">Read the full guide</a>.`, `blog/${p.slug}`, p.short || p.title); (p.faqs || []).forEach((f) => add(f.q, f.a, `blog/${p.slug}`, p.short || p.title)); }
+  const pagesIndex = out.filter(([path, html]) => !html.includes('noindex')).map(([path, html]) => ({
+    url: `/${path}`, t: (html.match(/<title>([^<]+)<\/title>/) || [])[1].replace(/&amp;/g, '&'), d: (html.match(/<meta name="description" content="([^"]+)"/) || [])[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"'),
+  }));
+  writeFileSync(join(root, 'chat-kb.json'), JSON.stringify({ faq, pages: pagesIndex }));
+  console.log(`chat-kb.json: ${faq.length} answers, ${pagesIndex.length} pages.`);
+}
 
 writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
