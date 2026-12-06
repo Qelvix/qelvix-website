@@ -49,7 +49,7 @@ export const pages = [
     description: 'Qelvix builds cloud ERP for Indian small businesses: garages, car washes, clinics, salons and shops. Why we built it, what we believe and how we work.',
     crumbs: [['About', 'about']],
     body: (b) => [
-      b.hero({ crumbs: [['About', 'about']], variant: 'center', eyebrow: 'About Qelvix', h1Lead: 'Software for the businesses', h1Accent: 'that keep India moving.', lede: 'Garages, car washes, clinics, salons and shops run on long days and thin margins. Qelvix gives them one connected system that is set up for their trade and simple enough to use on a phone.', note: false, second: { label: 'Contact us', href: '/contact' } }),
+      b.hero({ crumbs: [['About', 'about']], variant: 'center', eyebrow: 'About Qelvix', h1Lead: 'Software for the businesses', h1Accent: 'that keep India moving.', lede: 'Garages, car washes, clinics, salons and shops run on long days and thin margins. Qelvix gives them one connected system that is set up for their trade and simple enough to use on a phone.', note: false, second: { label: 'Contact us', href: '/contact' }, after: b.heroVisual('industries') }),
       b.splitSection({ id: 'why', alt: true, eyebrow: 'Why we built Qelvix', title: 'Small businesses deserve connected software too.', inner: `<div class="prose reveal"><p>Most small service businesses in India run on a mix of paper job cards, a billing app, a spreadsheet for stock, a notebook for salaries and WhatsApp for everything else. Every handover between them loses something: a part not billed, a customer not called back, a salary calculated wrong.</p><p>Large companies solve this with ERP software, but those systems are built for big teams and need consultants to set up. We built Qelvix to give a one-bay garage or a neighbourhood clinic the same connected system, set up for their kind of business, on any device, with a mobile app and browser access.</p><p>Qelvix is one platform with fifteen modules. Each business type switches on the screens it needs and hides the rest, so a salon never sees a bay planner and a garage never sees a stylist calendar.</p></div>` }),
       b.section({ id: 'beliefs', eyebrow: 'What we believe', title: 'How we build and how we work.', inner: b.zigzag([
         { title: 'Built for owners', text: 'Every screen should make sense to a business owner, not just to an accountant or an IT team.', points: ['Set up for your trade', 'Works on a phone', 'Plain words, not jargon'] },
@@ -108,7 +108,7 @@ export const pages = [
       { q: 'Can I add modules or branches later?', a: 'Yes. Switch on modules or add branches any time; we update your quote.' },
     ],
     body: (b) => [
-      b.hero({ crumbs: [['Pricing', 'pricing']], variant: 'center', eyebrow: 'Pricing', h1Lead: 'Pay for what you use.', h1Accent: 'Contact us for pricing.', lede: 'We quote Qelvix for the modules and branches your business needs, so you never pay for screens you will not use. Start with a 30-day free trial, then decide.', second: { label: 'Contact for pricing', href: '/contact' }, note: false }),
+      b.hero({ crumbs: [['Pricing', 'pricing']], variant: 'center', eyebrow: 'Pricing', h1Lead: 'Pay for what you use.', h1Accent: 'Contact us for pricing.', lede: 'We quote Qelvix for the modules and branches your business needs, so you never pay for screens you will not use. Start with a 30-day free trial, then decide.', second: { label: 'Contact for pricing', href: '/contact' }, note: false, after: b.heroVisual('pricing') }),
       b.offerBand('Get your quote, or start free today.').replace('<section class="section"', '<section class="section section-tight pricing-offer"'),
       b.splitSection({ id: 'how', alt: true, eyebrow: 'How pricing works', title: 'How your price is set.', sub: 'Three things decide your monthly subscription. Tell us about them and we send a quote.', inner: b.timeline([
         { title: 'Your modules', text: 'Start with the few you need, such as job cards and billing, and add payroll or accounting later.' },
@@ -165,7 +165,7 @@ export const pages = [
     description: 'Answers to common questions about Qelvix ERP: who it is for, pricing, the 30-day free trial, GST invoices, mobile use, WhatsApp updates, data and support.',
     crumbs: [['FAQ', 'faq']],
     body: (b) => [
-      b.hero({ crumbs: [['FAQ', 'faq']], variant: 'center', eyebrow: 'FAQ', h1Lead: 'Questions and', h1Accent: 'straight answers.', lede: 'Everything owners usually ask before they switch to Qelvix. Cannot find yours? Ask us on WhatsApp.', buttons: false, note: false }),
+      b.hero({ crumbs: [['FAQ', 'faq']], variant: 'center', eyebrow: 'FAQ', h1Lead: 'Questions and', h1Accent: 'straight answers.', lede: 'Everything owners usually ask before they switch to Qelvix. Cannot find yours? Ask us on WhatsApp.', buttons: false, note: false, after: b.heroVisual('faq') }),
       b.faqSplit(b.generalFaqs, 'Frequently asked questions', { alt: true, eyebrow: 'All questions' }),
       b.section({ id: 'more', tight: true, eyebrow: 'By industry', title: 'Questions about your industry', center: true, inner: `<div class="center reveal">${b.chips(b.industries.map((i) => [i.label, `/industries/${i.slug}#faq`])).replace('chip-list', 'chip-list chip-list-center')}</div>` }),
       b.endCta(),
