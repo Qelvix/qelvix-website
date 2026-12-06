@@ -8,7 +8,7 @@ export const modules = [
   {
     id: 'jobcards', short: 'Job cards', icon: 'clipboard',
     card: 'Service jobs from intake to delivery with bays, technicians, QC and an audit trail.',
-    title: 'Job Card Software for Garages & Service Centres | Qelvix ERP',
+    title: 'Job Card Module for Garages & Service Centres | Qelvix',
     description: 'Digital job card software for garages, car washes and service centres: complaints, technician and bay assignment, QC sign-off and auto-invoicing.',
     eyebrow: 'Job card and workshop management', h1Lead: 'Digital job cards', h1Accent: 'from intake to delivery.',
     lede: 'Replace paper job cards with one screen per vehicle: complaints and inspection, labour and parts, technician and bay, quality check and handover, with every change recorded.',
@@ -105,7 +105,7 @@ export const modules = [
   {
     id: 'invoices', short: 'Invoicing and billing', icon: 'receipt',
     card: 'GST invoices built from job cards, with payment status and ledger posting.',
-    title: 'GST Invoicing & Billing Software for Service Businesses | Qelvix',
+    title: 'GST Invoicing & Billing Software with E-Invoice | Qelvix',
     description: 'GST billing software that builds invoices from job cards: labour, parts and tax lines, e-invoice and e-way bill support, payment tracking and auto-posting.',
     eyebrow: 'Invoicing and billing', h1Lead: 'GST invoices', h1Accent: 'without retyping a single line.',
     lede: 'Close the job and the invoice is ready: labour, parts and GST lines from the job card, a PDF to print or share, payment status, and posting to your books.',
@@ -177,7 +177,7 @@ export const modules = [
   {
     id: 'payroll', short: 'Payroll and HR', icon: 'users',
     card: 'Employees, attendance, payroll runs, payslips, recruitment and reviews.',
-    title: 'Payroll & HR Software for Small Business in India | Qelvix ERP',
+    title: 'Payroll & HR Software with PF and ESI | Qelvix ERP',
     description: 'Payroll and HR software for Indian small businesses: employees, attendance, salary structures with statutory deductions, payroll runs, payslips and hiring.',
     eyebrow: 'Payroll and HR', h1Lead: 'From hire to payslip,', h1Accent: 'in one system.',
     lede: 'Employees, attendance and leave, salary structures with statutory deductions, monthly payroll runs and payslips, plus recruitment, onboarding and performance reviews.',
@@ -201,7 +201,7 @@ export const modules = [
   {
     id: 'employeeportal', short: 'Employee self-service', icon: 'briefcase',
     card: 'A phone-friendly portal for clock-in, payslips, leave and assigned jobs.',
-    title: 'Employee Self-Service: Attendance, Leave & Payslips | Qelvix',
+    title: 'Employee Self-Service App: Leave & Payslips | Qelvix',
     description: 'A mobile-friendly employee portal: clock in, see assigned jobs, view payslips, request leave, complete onboarding and track reviews without going through HR.',
     eyebrow: 'Employee self-service portal', h1Lead: 'Staff help themselves,', h1Accent: 'from their phones.',
     lede: 'Employees clock in, see today\'s assigned jobs, mark tasks done, view and download payslips, request leave, finish onboarding and follow their reviews.',
@@ -223,7 +223,7 @@ export const modules = [
   {
     id: 'accounting', short: 'Accounting', icon: 'landmark',
     card: 'Chart of accounts, auto-posting from invoices and payroll, trial balance.',
-    title: 'Accounting Software Connected to Billing & Payroll | Qelvix ERP',
+    title: 'Accounting Software Linked to Billing & Payroll | Qelvix',
     description: 'Accounting that posts itself: chart of accounts, journal entries, auto-posting from invoices and payroll, trial balance and unposted-invoice tracking.',
     eyebrow: 'Accounting', h1Lead: 'Accounts that post themselves', h1Accent: 'from the shop floor.',
     lede: 'Invoices and payroll post straight to the general ledger, so your operations and your accounts always agree. See the trial balance any day.',
@@ -245,7 +245,7 @@ export const modules = [
   {
     id: 'reports', short: 'Reports and BI', icon: 'grid',
     card: 'Revenue, outstanding, turnaround and technician productivity.',
-    title: 'Business Reports & Dashboards for Service Businesses | Qelvix ERP',
+    title: 'Business Reports & Dashboards Software | Qelvix ERP',
     description: 'Business reports without spreadsheets: revenue, outstanding payments, average turnaround time and technician productivity for garages and service businesses.',
     eyebrow: 'Business intelligence and reports', h1Lead: 'Know your business', h1Accent: 'without a spreadsheet.',
     lede: 'Revenue, outstanding payments, average turnaround and technician productivity, built from the work you already record.',
@@ -284,7 +284,7 @@ export const modules = [
   {
     id: 'marketing', short: 'Marketing and reminders', icon: 'bell',
     card: 'Service reminders on WhatsApp, offers and promotions.',
-    title: 'Service Reminders & Offers on WhatsApp for Garages | Qelvix ERP',
+    title: 'WhatsApp Service Reminders & Offers Software | Qelvix',
     description: 'Automatic vehicle service reminders on WhatsApp, PPF renewal and insurance reminders, and offers with valid-till dates to bring customers back.',
     eyebrow: 'Marketing and customer engagement', h1Lead: 'Bring customers back', h1Accent: 'without a spreadsheet.',
     lede: 'Reminders go out on WhatsApp a set number of days after the last matching job: service due, PPF renewal, insurance, windshield. Offers run with a valid-till date.',
@@ -307,7 +307,7 @@ export const modules = [
   {
     id: 'delivery', short: 'Delivery', icon: 'truck',
     card: 'Schedule and track vehicle or order deliveries.',
-    title: 'Vehicle Pick-up & Delivery Scheduling for Garages | Qelvix ERP',
+    title: 'Vehicle Pick-up & Delivery Software for Garages | Qelvix',
     description: 'Schedule and track vehicle deliveries and drop-offs alongside the shop floor: scheduled, out for delivery and delivered, linked to the job card.',
     eyebrow: 'Delivery', h1Lead: 'Coordinate the last mile', h1Accent: 'alongside the shop floor.',
     lede: 'Schedule vehicle drop-offs and see what is scheduled, out for delivery and delivered, linked to each job card.',

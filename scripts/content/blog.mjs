@@ -8,7 +8,7 @@ export const posts = [
   {
     slug: 'job-card-format-for-vehicle-service', short: 'Vehicle job card format', tag: 'Garage operations', date: D,
     title: 'Vehicle Job Card Format: Every Field a Garage Needs (Free Template)',
-    seoTitle: 'Vehicle Service Job Card Format: Free Template & Fields | Qelvix',
+    seoTitle: 'Vehicle Job Card Format: Free Template & Fields | Qelvix',
     description: 'A complete job card format for car and bike service: customer, vehicle, complaints, inspection, labour, parts, sign-off. Copy the template or go digital.',
     excerpt: 'The fields every car or bike service job card should have, a copy-ready template, and the mistakes that cost workshops money.',
     keywords: 'job card format, vehicle job card format, car service job card, bike service job card, garage job card template',
@@ -223,7 +223,7 @@ export const posts = [
   {
     slug: 'how-to-choose-garage-management-software', short: 'Choosing garage software', tag: 'Buyer\'s guide', date: D,
     title: 'How to Choose Garage Management Software in India: A Buyer\'s Checklist',
-    seoTitle: 'Best Garage Management Software India: Buyer\'s Checklist | Qelvix',
+    seoTitle: 'Best Garage Management Software in India: Checklist | Qelvix',
     description: 'What to check before you buy garage management software in India: job cards, GST billing, stock, customer updates, payroll, multi-branch, trial and support.',
     excerpt: 'A practical checklist for comparing garage software: the features that matter, questions to ask vendors and how to run a fair trial.',
     keywords: 'best garage management software india, garage software comparison, workshop management software, auto repair software india',
@@ -331,7 +331,7 @@ export const posts = [
   {
     slug: 'two-wheeler-service-center-management', short: 'Two-wheeler service centre', tag: 'Two-wheelers', date: D,
     title: 'How to Run a Two-Wheeler Service Centre: Workflow, Stock and Customers',
-    seoTitle: 'Two-Wheeler Service Centre Management: Practical Guide | Qelvix',
+    seoTitle: 'Two-Wheeler Service Centre Management Guide | Qelvix',
     description: 'A practical guide to running a bike and scooter service centre: fast intake, service checklists, spare parts stock, billing, delivery and reminders.',
     excerpt: 'How busy bike workshops handle the morning rush: fast intake, a standard service checklist, spares control and reminders.',
     keywords: 'two wheeler service center management, bike service centre software, two wheeler workshop, bike garage business',
@@ -401,6 +401,473 @@ export const posts = [
     faqs: [
       { q: 'Is commission calculated before or after GST?', a: 'Usually on the taxable value, after discounts and before GST. Agree the rule with your staff and apply it consistently.' },
       { q: 'How much commission do salon stylists get in India?', a: 'It varies widely by city, salon type and salary. Set rates that fit your margins and local practice.' },
+    ],
+  },
+
+  {
+    slug: 'how-to-start-a-garage-business-in-india', short: 'Start a garage business', tag: 'Garage operations', date: D,
+    title: 'How to Start a Garage Business in India: Licences, Setup and First Customers',
+    seoTitle: 'How to Start a Garage Business in India (Guide) | Qelvix',
+    description: 'Start a car or bike garage in India: choose a format, location, licences and registrations, equipment, staff, pricing and how to win your first customers.',
+    excerpt: 'Format, location, registrations, equipment, staff and the systems that bring customers back: a practical checklist for opening a workshop.',
+    keywords: 'how to start a garage business in India, car garage business plan, bike service centre business, auto workshop setup, garage licence India',
+    cta: { label: 'See garage management software', href: '/industries/garage' },
+    asideTitle: 'Open with the right system',
+    asideText: 'Start with digital job cards, GST billing and WhatsApp updates from day one. Try Qelvix free for 30 days.',
+    answer: 'To start a garage in India: pick a format (general repair, two-wheeler, multi-brand car service or a specialist such as AC or denting), find a location with road access and parking, complete registrations (trade licence, shop and establishment, GST if your turnover crosses the threshold, Udyam, and pollution or fire clearances where your state requires them), buy core equipment, hire one or two skilled technicians, and set up job cards, billing and reminders from the first day.',
+    body: `
+<p>India has a huge and growing number of vehicles, and many owners prefer a trusted local workshop to an authorised dealer once the warranty ends. That is the opportunity. The garages that last are the ones that are organised from day one: clear job cards, honest bills, and customers who are reminded to come back.</p>
+
+<h2 id="format">1. Choose your format</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Format</th><th>What it needs</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><td>Two-wheeler service centre</td><td>Small space, fast turnaround, spares stock</td><td>Dense residential areas, high volume</td></tr>
+<tr><td>Multi-brand car service</td><td>Bays, lift, diagnostics, skilled technicians</td><td>Cars out of warranty, fleets</td></tr>
+<tr><td>Specialist (AC, electrical, denting and painting)</td><td>Specialist tools and one strong expert</td><td>Referrals from other garages</td></tr>
+<tr><td>Car wash and detailing add-on</td><td>Water, drainage, pressure washers</td><td>Extra revenue while cars are in for service</td></tr>
+</tbody></table></div>
+
+<h2 id="location">2. Location and space</h2>
+<ul>
+<li>Road access and space for customers to park and for vehicles to wait.</li>
+<li>Enough floor area for the number of bays you plan, plus a small parts store and a customer counter.</li>
+<li>Power supply for compressors and lifts, water and drainage, and ventilation for painting work.</li>
+<li>Check local zoning: some residential areas do not allow workshops.</li>
+</ul>
+
+<h2 id="registrations">3. Licences and registrations</h2>
+<p>Requirements vary by state and city, so confirm the list with your local body and a chartered accountant. Most garages need:</p>
+<ul>
+<li><strong>Trade licence</strong> from the municipal corporation or panchayat.</li>
+<li><strong>Shop and establishment registration</strong> under your state's law.</li>
+<li><strong>GST registration</strong> once your turnover crosses the threshold (₹20 lakh for most service businesses, lower in some special category states), or earlier if you want to claim input tax credit or serve business customers. See our <a href="/blog/garage-gst-invoice-format">garage GST invoice guide</a>.</li>
+<li><strong>Udyam (MSME) registration</strong>, which is free and helps with loans and schemes.</li>
+<li><strong>Pollution control and fire clearances</strong> where your state or the size of the workshop requires them, especially for painting and washing.</li>
+</ul>
+
+<h2 id="equipment">4. Equipment to start with</h2>
+<p>Start with what your format needs and add the rest as work grows: hand tool kits, an air compressor and pneumatic tools, a hydraulic lift or jacks and stands, an OBD diagnostic scanner, a battery tester and charger, a wheel balancer if you do tyres, and a pressure washer. Keep a list of every tool with its purchase date and service history; an <a href="/modules/assets">asset register</a> makes this easy.</p>
+
+<h2 id="people">5. People</h2>
+<p>One experienced technician who customers trust is worth more than three helpers. Pay clearly, record attendance and overtime from day one, and decide how you will reward good work. If you employ enough people for PF and ESI to apply, set those up properly. Our guide to <a href="/blog/pf-and-esi-for-small-business">PF and ESI for small businesses</a> explains the basics.</p>
+
+<h2 id="pricing">6. Pricing and billing</h2>
+<p>Publish a simple rate card for common jobs (general service, oil change, brake pads, wheel alignment) so customers know what to expect. Bill labour and parts separately with the correct GST on each line. Never fit a part that is not on the job card. <a href="/garage-billing-software">Garage billing software</a> that builds the invoice from the job card stops these leaks.</p>
+
+<h2 id="customers">7. Your first customers</h2>
+<ul>
+<li>Create a Google Business Profile with photos, hours and your phone number, and ask happy customers for reviews.</li>
+<li>Offer a free check-up camp for the neighbourhood in your first month.</li>
+<li>Send the customer a live status link and a WhatsApp message when the vehicle is ready.</li>
+<li>Remind every customer when their next service is due. This is where repeat business comes from; see <a href="/blog/whatsapp-service-reminders-for-garages">WhatsApp service reminders</a>.</li>
+</ul>
+
+<h2 id="systems">8. Set up systems on day one</h2>
+<p>It is far easier to start organised than to fix a messy workshop later. A system like <a href="/industries/garage">Qelvix for garages</a> gives you digital job cards, GST invoices with e-invoice and e-way bill support, parts stock, staff attendance and payroll, and WhatsApp updates in one place, on your phone or computer.</p>
+`,
+    faqs: [
+      { q: 'Do I need GST registration to start a garage?', a: 'Only once your turnover crosses the registration threshold, unless you choose to register earlier, for example to serve business customers. Check the current threshold for your state with a CA.' },
+      { q: 'What licence is needed for a car workshop in India?', a: 'Usually a trade licence from the local body and shop and establishment registration, plus pollution and fire clearances where your state requires them. Requirements vary, so check locally.' },
+      { q: 'How many technicians do I need to start?', a: 'Many garages start with one experienced technician and one helper per working bay, and add staff as the number of daily jobs grows.' },
+    ],
+  },
+  {
+    slug: 'pf-and-esi-for-small-business', short: 'PF and ESI basics', tag: 'Payroll and HR', date: D,
+    title: 'PF and ESI for Small Businesses in India: Who Must Pay and How Much',
+    seoTitle: 'PF and ESI for Small Business in India: Rates | Qelvix',
+    description: 'When PF and ESI apply to a small business in India, the contribution rates for employer and employee, how to calculate them and how to stay compliant.',
+    excerpt: 'Which businesses must register, what employer and employee pay, a worked example and the monthly routine that keeps you compliant.',
+    keywords: 'PF and ESI for small business, ESI contribution rate, PF contribution rate, payroll compliance India, PF ESI calculation',
+    cta: { label: 'See payroll with PF and ESI', href: '/modules/payroll' },
+    asideTitle: 'Let payroll do the maths',
+    asideText: 'Qelvix payroll works out PF and ESI from attendance and salary, and shares payslips with staff. Try it free for 30 days.',
+    answer: 'PF (Employees\' Provident Fund) generally applies once an establishment has 20 or more employees, with employer and employee each contributing 12% of eligible wages up to the statutory wage ceiling. ESI generally applies to establishments with 10 or more employees in notified areas and covers employees earning up to ₹21,000 a month, with the employer paying 3.25% and the employee 0.75% of gross wages. Rules change, so confirm current figures with EPFO, ESIC or your CA.',
+    body: `
+<p>PF and ESI are the two social security contributions most small businesses in India deal with. Garages, clinics, salons and shops often cross the thresholds as they grow, sometimes without noticing. Here is what you need to know. This is general guidance, not legal advice: labour rules were updated under the Code on Social Security, so check the current position with your CA or the official portals.</p>
+
+<h2 id="pf">Provident Fund (PF)</h2>
+<ul>
+<li><strong>Who:</strong> establishments with 20 or more employees are generally covered. Smaller businesses can register voluntarily.</li>
+<li><strong>How much:</strong> the employee contributes 12% of basic pay plus dearness allowance. The employer also contributes 12%, of which part goes to the Employees' Pension Scheme (8.33%) and the rest to the employee's PF account.</li>
+<li><strong>Wage ceiling:</strong> mandatory contributions are calculated up to a statutory wage ceiling. EPFO has revised rules in 2026, so check the current ceiling on the EPFO website.</li>
+<li><strong>When:</strong> contributions and the monthly return (ECR) are due within 15 days of the end of the month.</li>
+</ul>
+
+<h2 id="esi">Employees' State Insurance (ESI)</h2>
+<ul>
+<li><strong>Who:</strong> establishments with 10 or more employees in areas where ESI is notified. It covers employees earning up to ₹21,000 a month (₹25,000 for persons with disabilities).</li>
+<li><strong>How much:</strong> employer 3.25% and employee 0.75% of gross wages. Employees with a very low average daily wage are exempt from their own share; the employer still pays.</li>
+<li><strong>Benefits:</strong> medical care for the employee and family, sickness and maternity benefits, and more, through ESIC.</li>
+</ul>
+
+<h2 id="example">Worked example</h2>
+<p>A technician earns ₹18,000 a month gross, of which ₹12,000 is basic pay plus DA. Both PF and ESI apply.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Employee pays</th><th>Employer pays</th></tr></thead>
+<tbody>
+<tr><td>PF (12% of ₹12,000)</td><td>₹1,440</td><td>₹1,440 (EPS ₹1,000 + PF ₹440)</td></tr>
+<tr><td>ESI (on ₹18,000)</td><td>₹135 (0.75%)</td><td>₹585 (3.25%)</td></tr>
+</tbody></table></div>
+<p>Take-home before other deductions: ₹18,000 − ₹1,440 − ₹135 = ₹16,425. Figures are rounded for illustration.</p>
+
+<h2 id="routine">A simple monthly routine</h2>
+<ol>
+<li>Close attendance, leave and overtime for the month.</li>
+<li>Run payroll and check PF and ESI for each employee.</li>
+<li>Pay contributions and file the returns before the due dates.</li>
+<li>Share payslips that show every deduction.</li>
+<li>Register new joiners on the portals from their first month.</li>
+</ol>
+
+<h2 id="mistakes">Common mistakes</h2>
+<ul>
+<li>Splitting salary into allowances to cut the PF base. Check what counts as wages under current rules before you do this.</li>
+<li>Forgetting to register when headcount crosses the threshold.</li>
+<li>Paying late. Interest and damages add up quickly.</li>
+<li>Calculating by hand in a spreadsheet that nobody else understands.</li>
+</ul>
+
+<h2 id="software">Do it in payroll software</h2>
+<p><a href="/modules/payroll">Qelvix payroll</a> takes attendance from the same system your staff use every day, works out PF and ESI, and creates payslips that staff can see in their <a href="/modules/employeeportal">self-service portal</a>. It suits garages, clinics, salons and <a href="/industries/logistics">logistics companies</a> with growing teams.</p>
+`,
+    faqs: [
+      { q: 'Is PF mandatory for less than 20 employees?', a: 'Generally no, but a business can register voluntarily, and some industries are covered differently. Check with EPFO or your CA.' },
+      { q: 'What is the ESI salary limit?', a: 'ESI covers employees earning up to ₹21,000 a month (₹25,000 for persons with disabilities), in establishments where ESI applies.' },
+      { q: 'Can PF and ESI both apply to one employee?', a: 'Yes. An employee earning within the ESI limit in an establishment covered by both schemes contributes to both.' },
+    ],
+  },
+  {
+    slug: 'e-invoicing-for-small-business', short: 'E-invoicing guide', tag: 'Billing and GST', date: D,
+    title: 'GST E-Invoicing for Small Businesses: Who Needs It, IRN and the 30-Day Rule',
+    seoTitle: 'GST E-Invoicing for Small Business: Limit & IRN | Qelvix',
+    description: 'Who must issue GST e-invoices in India, the ₹5 crore turnover limit, how IRN and QR codes work, the 30-day reporting rule and how e-way bills fit in.',
+    excerpt: 'The turnover limit, what an IRN is, the 30-day reporting rule for larger businesses, and how to e-invoice without extra typing.',
+    keywords: 'e-invoicing for small business, GST e-invoice limit, e-invoice turnover limit, IRN, e-invoice 30 day rule, e-way bill',
+    cta: { label: 'See GST invoicing', href: '/modules/invoices' },
+    asideTitle: 'E-invoice from the bill itself',
+    asideText: 'Qelvix invoices support e-invoicing (IRN) and e-way bills, straight from your sales. Try it free for 30 days.',
+    answer: 'GST e-invoicing is mandatory for businesses whose aggregate annual turnover has exceeded ₹5 crore in any financial year since 2017-18, for business-to-business invoices. Each invoice is reported to the Invoice Registration Portal (IRP), which returns an Invoice Reference Number (IRN) and a signed QR code. Since 1 April 2025, businesses with turnover of ₹10 crore or more must report each invoice within 30 days of its date.',
+    body: `
+<p>E-invoicing does not mean making a PDF. It means reporting each business-to-business invoice to the government's Invoice Registration Portal, which validates it and returns a unique reference. Here is what small and growing businesses need to know. This is general guidance; confirm the current rules with your CA.</p>
+
+<h2 id="who">Who needs to e-invoice</h2>
+<ul>
+<li>Businesses whose aggregate annual turnover exceeded <strong>₹5 crore</strong> in any financial year from 2017-18 onwards (in force since 1 August 2023).</li>
+<li>It applies to <strong>B2B</strong> invoices, credit and debit notes, and exports. Invoices to consumers (B2C) are not e-invoiced.</li>
+<li>Some sectors are exempt, such as banks and insurers, goods transport agencies and passenger transport.</li>
+</ul>
+<p>Most garages, salons and clinics bill consumers, so e-invoicing mainly affects their business customers: fleets, companies and dealers. Once you cross the limit, you must e-invoice every B2B invoice.</p>
+
+<h2 id="irn">How it works: IRN and QR code</h2>
+<ol>
+<li>You create the invoice as usual in your billing software.</li>
+<li>The invoice details are sent to the IRP in the standard format.</li>
+<li>The IRP checks it and returns an <strong>IRN</strong> (Invoice Reference Number) and a <strong>signed QR code</strong>.</li>
+<li>You print the QR code on the invoice. The details flow into GST returns, which reduces mismatches.</li>
+</ol>
+
+<h2 id="thirty-days">The 30-day reporting rule</h2>
+<p>From 1 April 2025, businesses with aggregate annual turnover of <strong>₹10 crore or more</strong> must report an invoice to the IRP within <strong>30 days</strong> of the invoice date. Late invoices are rejected, and the buyer may lose input tax credit on them. Report invoices as you create them, not at the end of the month.</p>
+
+<h2 id="eway">Where e-way bills fit in</h2>
+<p>An e-way bill is needed to move goods above the value limit (generally ₹50,000 per consignment). When you e-invoice, e-way bill details can be generated from the same data, so you do not type them twice. This matters for <a href="/industries/retail-showroom">retail showrooms</a> and <a href="/industries/logistics">logistics companies</a>.</p>
+
+<h2 id="checklist">Getting ready</h2>
+<ul>
+<li>Check your aggregate turnover across all GSTINs on the same PAN.</li>
+<li>Keep customer GSTINs, addresses and HSN or SAC codes correct in your masters.</li>
+<li>Use billing software that supports e-invoicing so the IRN comes back onto the invoice.</li>
+<li>Decide who in your team handles rejected or cancelled invoices.</li>
+</ul>
+
+<h2 id="software">E-invoicing in Qelvix</h2>
+<p><a href="/modules/invoices">Qelvix invoicing</a> creates GST invoices from your job cards and sales, supports e-invoicing (IRN) and e-way bills, tracks payments, and posts everything to your <a href="/modules/accounting">accounts</a>. See also our <a href="/blog/garage-gst-invoice-format">garage GST invoice format</a>.</p>
+`,
+    faqs: [
+      { q: 'Is e-invoicing required for B2C invoices?', a: 'No. E-invoicing applies to B2B invoices, credit and debit notes and exports. B2C invoices of businesses above the limit carry a dynamic QR code instead.' },
+      { q: 'What is the current e-invoice turnover limit?', a: 'Aggregate turnover above ₹5 crore in any financial year since 2017-18. Check for later changes with your CA.' },
+      { q: 'Can I cancel an e-invoice?', a: 'An IRN can be cancelled on the portal within a short window after generation (generally 24 hours). After that, issue a credit note.' },
+    ],
+  },
+  {
+    slug: 'car-service-checklist', short: 'Car service checklist', tag: 'Garage operations', date: D,
+    title: 'Car Service Checklist: What a Periodic Service Should Cover',
+    seoTitle: 'Car Service Checklist for Periodic Maintenance | Qelvix',
+    description: 'A car service checklist for workshops: engine, fluids, filters, brakes, suspension, electricals, tyres and road test, for every periodic service.',
+    excerpt: 'Every item a periodic car service should check, grouped the way a technician works, plus how to show the customer what was done.',
+    keywords: 'car service checklist, periodic maintenance checklist, car general service list, garage service checklist, car maintenance schedule India',
+    cta: { label: 'See job card software', href: '/job-card-software' },
+    asideTitle: 'Make the checklist a habit',
+    asideText: 'Put this checklist on every Qelvix job card and let the customer see progress live. Try it free for 30 days.',
+    answer: 'A periodic car service should cover engine oil and oil filter, air and cabin filters, fuel filter where due, coolant, brake fluid and other fluids, brakes, steering and suspension, battery and electricals, lights and wipers, tyres and wheel alignment, a scan for fault codes, and a road test. Follow the intervals in the vehicle\'s owner\'s manual.',
+    body: `
+<p>A written checklist makes every service consistent, whichever technician does it, and gives the customer proof of what was checked. Use the groups below as your template. Service intervals and parts vary by make and model, so always follow the owner's manual.</p>
+
+<h2 id="engine">Engine and fluids</h2>
+<ul>
+<li>Engine oil and oil filter (replace as per interval)</li>
+<li>Coolant level and condition, hoses and radiator</li>
+<li>Brake fluid level and condition</li>
+<li>Power steering fluid (where fitted) and washer fluid</li>
+<li>Transmission or gearbox oil (check, replace as per interval)</li>
+<li>Drive belts for wear and tension</li>
+<li>Spark plugs (petrol) as per interval</li>
+</ul>
+
+<h2 id="filters">Filters</h2>
+<ul>
+<li>Air filter: clean or replace</li>
+<li>Cabin (AC) filter: clean or replace</li>
+<li>Fuel filter: replace as per interval, especially on diesel vehicles</li>
+</ul>
+
+<h2 id="brakes">Brakes, steering and suspension</h2>
+<ul>
+<li>Brake pads, discs, shoes and drums for wear</li>
+<li>Handbrake adjustment</li>
+<li>Steering play, tie rod ends and ball joints</li>
+<li>Shock absorbers, bushes and suspension links</li>
+</ul>
+
+<h2 id="electrical">Battery and electricals</h2>
+<ul>
+<li>Battery terminals, charge and health test</li>
+<li>Headlights, indicators, brake lights and horn</li>
+<li>Wipers and washers</li>
+<li>Scan for fault codes with an OBD scanner</li>
+<li>AC cooling performance</li>
+</ul>
+
+<h2 id="tyres">Tyres and wheels</h2>
+<ul>
+<li>Tyre pressure, including the spare</li>
+<li>Tread depth and uneven wear</li>
+<li>Tyre rotation, wheel alignment and balancing if needed</li>
+</ul>
+
+<h2 id="finish">Finishing</h2>
+<ul>
+<li>Underbody check for leaks and damage</li>
+<li>Lubricate door hinges and locks</li>
+<li>Road test by a senior technician</li>
+<li>Wash and vacuum (if part of the package)</li>
+<li>Reset the service reminder and note the next service due date and kilometres</li>
+</ul>
+
+<h2 id="customer">Show the customer what was done</h2>
+<p>Attach the checklist to the <a href="/blog/job-card-format-for-vehicle-service">job card</a>, note anything that needs attention at the next visit, and send the summary with the bill. In <a href="/job-card-software">Qelvix job cards</a>, the customer follows the service on a live link, gets the bill on WhatsApp, and is reminded automatically when the next service is due.</p>
+`,
+    faqs: [
+      { q: 'How often should a car be serviced in India?', a: 'Follow the owner\'s manual. Many cars specify a service every 10,000 km or 12 months, whichever comes first, but intervals vary by make, model and usage.' },
+      { q: 'What is included in a car general service?', a: 'Usually an oil and oil filter change, filter checks or replacement, fluid top-ups, brake and suspension checks, a battery and electrical check, tyre checks and a road test.' },
+    ],
+  },
+  {
+    slug: 'spare-parts-inventory-management', short: 'Spare parts inventory', tag: 'Inventory', date: D,
+    title: 'Spare Parts Inventory Management for Garages and Service Centres',
+    seoTitle: 'Spare Parts Inventory Management for Garages | Qelvix',
+    description: 'How garages and service centres can manage spare parts stock: ABC analysis, reorder levels, bin locations, counting, warranties and cutting dead stock.',
+    excerpt: 'Stop running out of fast movers and sitting on dead stock: ABC analysis, reorder levels, counting routines and warranty tracking.',
+    keywords: 'spare parts inventory management, garage inventory management, auto parts stock management, reorder level, dead stock',
+    cta: { label: 'See inventory software', href: '/modules/inventory' },
+    asideTitle: 'Stock that counts itself',
+    asideText: 'Qelvix takes parts out of stock as they go on a job card and warns you before you run out. Try it free for 30 days.',
+    answer: 'Good spare parts inventory management means knowing what you have and where, keeping fast-moving parts in stock with reorder levels, buying slow-moving parts only to order, counting regularly, tracking warranties, and making sure every part used on a job is billed. Software that links parts to job cards does most of this automatically.',
+    body: `
+<p>Parts are often the biggest amount of money sitting in a workshop. Too little stock and vehicles wait; too much and cash is stuck on shelves. Here is a practical way to get it under control.</p>
+
+<h2 id="abc">1. Sort parts with ABC analysis</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Class</th><th>What it is</th><th>How to manage it</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>The few parts that make up most of your parts sales (oil, filters, brake pads, batteries)</td><td>Never run out. Set reorder levels and review weekly.</td></tr>
+<tr><td>B</td><td>Regular movers</td><td>Keep modest stock, review monthly.</td></tr>
+<tr><td>C</td><td>Rarely used parts</td><td>Order only against a job. Do not stock.</td></tr>
+</tbody></table></div>
+
+<h2 id="reorder">2. Set reorder levels</h2>
+<p>For each A and B part, set a minimum quantity based on how many you use while waiting for a delivery, plus a small buffer. When stock falls below it, raise a <a href="/modules/purchasing">purchase order</a>. A simple rule: reorder level = average daily use × supplier lead time in days + safety stock.</p>
+
+<h2 id="bins">3. Give every part a place</h2>
+<p>Label racks and bins and record the location against each part. Technicians find parts faster, and counting becomes easier.</p>
+
+<h2 id="issue">4. Issue parts against job cards only</h2>
+<p>The most common leak in a workshop is a part fitted but never billed. Make it a rule that parts leave the store only against a job card. When the job card becomes the invoice, every part is charged.</p>
+
+<h2 id="count">5. Count regularly</h2>
+<ul>
+<li>Count A parts every week or two, and everything else monthly or quarterly.</li>
+<li>Investigate differences immediately: wrong entry, unbilled part or loss.</li>
+<li>Count before you close the financial year.</li>
+</ul>
+
+<h2 id="warranty">6. Track warranties</h2>
+<p>Batteries, tyres and many parts carry warranties. Record the part, the vehicle and the date sold, and give the customer a warranty card. When a claim comes in, you can check it in seconds.</p>
+
+<h2 id="dead-stock">7. Clear dead stock</h2>
+<p>List parts that have not moved in six months or more. Return them to the supplier if possible, offer them to other garages, or discount them. Then stop buying them for stock.</p>
+
+<h2 id="software">Do it with software</h2>
+<p><a href="/modules/inventory">Qelvix inventory</a> keeps stock across branches, takes parts out as they are used on <a href="/modules/jobcards">job cards</a>, alerts you at low stock, prints warranty cards, and connects to purchasing and accounts.</p>
+`,
+    faqs: [
+      { q: 'What is a reorder level?', a: 'The stock quantity at which you place a new order, so that new stock arrives before you run out. It depends on how fast you use the part and how long the supplier takes to deliver.' },
+      { q: 'How do I stop parts going unbilled?', a: 'Issue parts only against a job card and generate the invoice from the job card, so every part used appears on the bill.' },
+    ],
+  },
+  {
+    slug: 'reduce-patient-waiting-time-in-clinic', short: 'Reduce clinic waiting time', tag: 'Clinics', date: D,
+    title: 'How to Reduce Patient Waiting Time in Your Clinic',
+    seoTitle: 'Reduce Patient Waiting Time in a Clinic: 9 Ways | Qelvix',
+    description: 'Practical ways to cut waiting time in a doctor\'s clinic: appointment slots, tokens, reminders, quick check-in, ready records and faster billing.',
+    excerpt: 'Nine practical changes, from appointment slots and reminders to faster check-in and billing, that shorten the queue in an OPD.',
+    keywords: 'reduce patient waiting time, clinic management, OPD management, clinic appointment system, doctor clinic software',
+    cta: { label: 'See clinic management software', href: '/industries/doctor-clinic' },
+    asideTitle: 'Run a calmer OPD',
+    asideText: 'Qelvix gives your clinic appointments, patient records and billing in one system. Try it free for 30 days.',
+    answer: 'To reduce patient waiting time: book appointments in fixed slots, send reminders the day before, keep a clear token queue for walk-ins, collect patient details before the visit, have the patient\'s history ready on screen, separate quick follow-ups from new consultations, and bill at the counter in one step.',
+    body: `
+<p>Long waits are the most common complaint about clinics, and they are rarely the doctor's fault. Most of the delay comes from how patients arrive, check in and pay. These changes help.</p>
+
+<h2 id="slots">1. Book appointments in slots</h2>
+<p>Give each patient a time, not just a day. Allow longer slots for new patients and procedures, shorter ones for follow-ups. A shared <a href="/industries/doctor-clinic">doctor calendar</a> lets the front desk see free slots at a glance.</p>
+
+<h2 id="reminders">2. Send reminders</h2>
+<p>A reminder the day before cuts no-shows and lets patients reschedule early, so the slot can be given to someone else. WhatsApp reminders are read far more often than SMS.</p>
+
+<h2 id="tokens">3. Run a fair token queue for walk-ins</h2>
+<p>Walk-ins are part of Indian OPDs. Give each a token and fit them between booked slots, so booked patients are not pushed back.</p>
+
+<h2 id="pre-register">4. Collect details before the visit</h2>
+<p>Take name, age, phone and reason for visit when the appointment is booked. Check-in then takes seconds.</p>
+
+<h2 id="records">5. Have the history ready</h2>
+<p>Searching a cupboard for a file wastes minutes per patient. Digital <a href="/industries/doctor-clinic">patient records</a> bring up past visits, prescriptions and notes instantly.</p>
+
+<h2 id="split">6. Separate quick follow-ups</h2>
+<p>Report reviews and dressing changes can run in a separate short-slot session or with a second doctor, so they do not queue behind long consultations.</p>
+
+<h2 id="vitals">7. Take vitals while patients wait</h2>
+<p>A nurse or assistant can record weight, BP and temperature before the consultation, so the doctor starts with the basics already noted.</p>
+
+<h2 id="billing">8. Bill in one step</h2>
+<p>When consultation fees and pharmacy items are billed together at one counter, patients leave faster and the day's accounts are ready at closing.</p>
+
+<h2 id="measure">9. Measure the wait</h2>
+<p>Record check-in time and consultation start time for a week. You will quickly see which sessions overrun and why.</p>
+
+<h2 id="software">Bring it together</h2>
+<p><a href="/industries/doctor-clinic">Qelvix for clinics</a> combines appointments and the doctor calendar, patient records, visit notes, clinic billing with pharmacy, staff attendance and payroll, and WhatsApp reminders.</p>
+`,
+    faqs: [
+      { q: 'What is a good waiting time for a clinic?', a: 'Patients are generally happy when they are seen close to their appointment time. Measure your own average wait and work to reduce it steadily.' },
+      { q: 'Do appointment reminders reduce no-shows?', a: 'Yes. Reminders the day before help patients remember or reschedule, which frees slots for others.' },
+    ],
+  },
+  {
+    slug: 'how-to-increase-salon-revenue', short: 'Increase salon revenue', tag: 'Salons', date: D,
+    title: 'How to Increase Salon Revenue: 10 Ideas That Work',
+    seoTitle: 'How to Increase Salon Revenue: 10 Practical Ideas | Qelvix',
+    description: 'Ten practical ways for salons and beauty parlours to grow revenue: rebooking, memberships, packages, retail, off-peak offers, staff incentives and reminders.',
+    excerpt: 'Rebooking, memberships, packages, retail, off-peak offers and staff incentives: ten ways to grow revenue without more chairs.',
+    keywords: 'how to increase salon revenue, salon business tips, beauty parlour business, salon membership ideas, salon marketing',
+    cta: { label: 'See salon software', href: '/industries/salon-beauty-parlour' },
+    asideTitle: 'Grow with the clients you have',
+    asideText: 'Qelvix tracks client history, memberships, packages and commission in one place. Try it free for 30 days.',
+    answer: 'To increase salon revenue, rebook clients before they leave, sell memberships and prepaid packages, recommend retail products used in the service, fill quiet hours with off-peak offers, remind clients when they are due, reward stylists for rebooking and retail, and track which services and staff bring in the most.',
+    body: `
+<p>Most salons grow faster by getting more from existing clients than by finding new ones. These ideas need no extra chairs.</p>
+
+<h2 id="rebook">1. Rebook before the client leaves</h2>
+<p>Suggest the next appointment at the counter based on the service: four weeks for a haircut, six to eight for colour. A booked client almost always returns.</p>
+
+<h2 id="memberships">2. Sell memberships</h2>
+<p>A monthly or annual membership with a discount or free add-ons brings steady income and keeps clients loyal.</p>
+
+<h2 id="packages">3. Offer prepaid packages</h2>
+<p>Bridal packages, facial series and hair spa bundles are paid upfront and booked in advance. Track remaining sessions carefully so clients trust you.</p>
+
+<h2 id="retail">4. Recommend retail products</h2>
+<p>Suggest the shampoo or serum used in the service. Pay stylists a small product commission; see <a href="/blog/salon-staff-commission">salon staff commission models</a>.</p>
+
+<h2 id="off-peak">5. Fill quiet hours</h2>
+<p>Weekday afternoons are often empty. Run offers for those hours only, so you do not discount busy times.</p>
+
+<h2 id="reminders">6. Remind clients when they are due</h2>
+<p>Use the client's service history to send a WhatsApp reminder when they are due for their next cut, colour touch-up or facial.</p>
+
+<h2 id="upsell">7. Add on, do not push</h2>
+<p>A head massage with a haircut or a quick mask with a facial adds value in a few minutes. Train staff to suggest one relevant add-on.</p>
+
+<h2 id="staff">8. Reward the right behaviour</h2>
+<p>Track rebooking rate and retail sales per stylist, not just service revenue, and reward them.</p>
+
+<h2 id="reviews">9. Ask for reviews</h2>
+<p>Happy clients on Google bring new ones. Send a feedback link after each visit.</p>
+
+<h2 id="numbers">10. Know your numbers</h2>
+<p>Review revenue by service, stylist and day of the week every month. Drop or reprice what does not earn.</p>
+
+<h2 id="software">Do it in one system</h2>
+<p><a href="/industries/salon-beauty-parlour">Qelvix for salons</a> brings together the stylist calendar, beauty POS, client history, memberships and packages, commission and WhatsApp reminders. See also <a href="/salon-billing-software">salon billing software</a>.</p>
+`,
+    faqs: [
+      { q: 'What is the best way to retain salon clients?', a: 'Rebook at the counter, remind clients when they are due, and keep a record of their preferences so every visit feels personal.' },
+      { q: 'Are salon memberships worth it?', a: 'For many salons, yes. They bring predictable income and more frequent visits. Price them so the discount is covered by the extra visits.' },
+    ],
+  },
+  {
+    slug: 'car-wash-membership-and-loyalty-ideas', short: 'Car wash memberships', tag: 'Car wash', date: D,
+    title: 'Car Wash Membership and Loyalty Ideas to Bring Customers Back',
+    seoTitle: 'Car Wash Membership & Loyalty Program Ideas | Qelvix',
+    description: 'Membership, package and loyalty ideas for car washes and detailing studios in India, with how to price them, track them and remind customers to return.',
+    excerpt: 'Monthly plans, prepaid wash cards, loyalty stamps and detailing packages: how to set them up, price them and keep track.',
+    keywords: 'car wash membership, car wash loyalty program, car wash packages, detailing packages, car wash customer retention',
+    cta: { label: 'See car wash software', href: '/industries/car-wash' },
+    asideTitle: 'Memberships without the paperwork',
+    asideText: 'Qelvix tracks packages, visits and reminders for every car. Try it free for 30 days.',
+    answer: 'Popular car wash retention ideas are monthly wash plans, prepaid wash cards with a bonus wash, loyalty stamps (for example the sixth wash free), detailing packages spread over the year, and reminders when a customer is due. Track every plan against the vehicle number so staff can check it at the gate.',
+    body: `
+<p>A car wash earns most when customers come back regularly. Memberships and packages turn one-off visits into a habit. Here are formats that work and how to run them. See also <a href="/blog/how-to-start-a-car-wash-business-in-india">how to start a car wash business</a>.</p>
+
+<h2 id="formats">Formats to choose from</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Format</th><th>How it works</th><th>Best for</th></tr></thead>
+<tbody>
+<tr><td>Monthly plan</td><td>A fixed number of washes per month for a set fee</td><td>Daily commuters, fleets</td></tr>
+<tr><td>Prepaid wash card</td><td>Pay for ten washes, get one extra</td><td>Price-conscious regulars</td></tr>
+<tr><td>Loyalty stamps</td><td>Every sixth or tenth wash free</td><td>Simple start, no upfront payment</td></tr>
+<tr><td>Detailing package</td><td>Interior, polish and coating sessions spread across the year</td><td>Owners of new or premium cars</td></tr>
+<tr><td>Family or fleet plan</td><td>One plan for several vehicles</td><td>Families, small businesses</td></tr>
+</tbody></table></div>
+
+<h2 id="pricing">Pricing without losing money</h2>
+<ul>
+<li>Start from the cost of one wash (water, chemicals, power, labour) and the visits you expect per member.</li>
+<li>Give a discount that feels real but is covered by the extra visits.</li>
+<li>Cap monthly plans by vehicle and number of washes.</li>
+</ul>
+
+<h2 id="tracking">Track it against the vehicle number</h2>
+<p>Paper cards get lost and lead to arguments. Record each plan against the registration number, so staff at the gate see the remaining washes instantly and every visit is counted.</p>
+
+<h2 id="reminders">Remind customers</h2>
+<p>Send a WhatsApp message when a member has not visited for two weeks, when a package is about to expire, or after rain. Reminders bring visits back.</p>
+
+<h2 id="experience">Make members feel special</h2>
+<ul>
+<li>A separate quick lane or priority slot at busy times.</li>
+<li>A free interior vacuum or tyre shine on their birthday.</li>
+<li>A live status link so they do not wait at the counter.</li>
+</ul>
+
+<h2 id="software">Run it in software</h2>
+<p><a href="/industries/car-wash">Qelvix for car washes</a> handles wash bays, a job card for every vehicle, packages and loyalty, live status for customers and reminders, with GST billing. For detailing studios, see <a href="/car-detailing-software">car detailing software</a>.</p>
+`,
+    faqs: [
+      { q: 'Do car wash memberships work in India?', a: 'They work well for daily commuters, fleets and owners of new cars, especially when combined with reminders and a fast lane for members.' },
+      { q: 'How do I track prepaid washes?', a: 'Record each package against the vehicle registration number in your software, so every visit reduces the balance automatically.' },
     ],
   },
 ];
