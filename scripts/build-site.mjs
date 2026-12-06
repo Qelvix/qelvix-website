@@ -31,6 +31,7 @@ import { platform, platformIndex } from './content/platform.mjs';
 import { landings } from './content/landing.mjs';
 import { posts } from './content/blog.mjs';
 import { pages, homeFaqs, generalFaqs } from './content/pages.mjs';
+import { trustFacts, industryExtras, landingExtras, landingIcons } from './content/extras.mjs';
 
 export const SITE = 'https://www.qelvix.in';
 const TODAY = '2026-12-06';
@@ -109,9 +110,54 @@ function industryHomeCards() {
   return cards.join('\n\n');
 }
 
+/* Header menus. Each menu is a button that opens a panel (see the Mobile menu script and the .nav-* styles in site.css). */
+const NAV_PRODUCT_MODULES = ['jobcards', 'invoices', 'inventory', 'payroll', 'accounting', 'tracking', 'customers', 'reports'];
+function navMenus() {
+  const mod = (id) => modules.find((m) => m.id === id);
+  return [
+    { id: 'industries', label: 'Industries', intro: ['Built for your trade', 'One platform with a setup for each kind of business.', ['All industries', '/industries']],
+      groups: [{ title: 'Industries', links: industries.map((i) => [i.label, `/industries/${i.slug}`, i.icon]) }] },
+    { id: 'product', label: 'Product', intro: ['Fifteen connected modules', 'Switch on what you need today and add the rest as you grow.', ['All modules', '/modules']],
+      groups: [
+        { title: 'Popular modules', links: NAV_PRODUCT_MODULES.map((id) => [mod(id).short, `/modules/${id}`, mod(id).icon]) },
+        { title: 'Platform', links: [['Platform overview', '/platform', 'grid'], ...platform.map((x) => [x.short, `/platform/${x.slug}`, x.icon])] },
+      ] },
+    { id: 'solutions', label: 'Solutions', intro: ['Start free for 30 days', 'Software for the job you search for, set up with you.', ['Start free trial', '/free-trial']],
+      groups: [
+        { title: 'Solutions', links: landings.filter((l) => !l.path.startsWith('compare/')).map((l) => [l.short, `/${l.path}`, landingIcons[l.path] || 'check']) },
+        { title: 'Compare', links: landings.filter((l) => l.path.startsWith('compare/')).map((l) => [l.short, `/${l.path}`, 'checks']) },
+      ] },
+    { id: 'resources', label: 'Resources', intro: ['Guides and answers', 'Formats, checklists and how-tos for service businesses.', ['Read the blog', '/blog']],
+      groups: [
+        { title: 'Popular guides', links: posts.slice(0, 4).map((p) => [p.short || p.title, `/blog/${p.slug}`, 'clipboard']) },
+        { title: 'Company', links: [['Blog and guides', '/blog', 'clipboard'], ['FAQ', '/faq', 'chat'], ['About us', '/about', 'users'], ['Contact', '/contact', 'phone']] },
+      ] },
+  ];
+}
+function navHtml() {
+  const I = '        ';
+  return navMenus().map((m) => `${I}<div class="nav-item">
+${I}  <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-${m.id}">${m.label}${icon('chevron')}</button>
+${I}  <div class="nav-menu${m.groups.length > 1 ? ' nav-menu-wide' : ''}" id="menu-${m.id}">
+${I}    <div class="nav-menu-intro">
+${I}      <p class="nav-menu-title">${esc(m.intro[0])}</p>
+${I}      <p>${esc(m.intro[1])}</p>
+${I}      <a class="nav-menu-all" href="${m.intro[2][1]}">${esc(m.intro[2][0])} ${arrow}</a>
+${I}    </div>
+${m.groups.map((g) => `${I}    <div class="nav-group">
+${I}      <p class="nav-group-title">${esc(g.title)}</p>
+${I}      <ul>
+${g.links.map(([label, href, ic]) => `${I}        <li><a class="nav-link" href="${href}"><span class="nav-link-icon">${icon(ic)}</span>${esc(label)}</a></li>`).join('\n')}
+${I}      </ul>
+${I}    </div>`).join('\n')}
+${I}  </div>
+${I}</div>`).join('\n') + `\n${I}<a class="nav-plain" href="/pricing">Pricing</a>`;
+}
+
 function updateHome() {
   const raw = readFileSync(join(root, 'index.html'), 'utf8');
   let t = raw.replace(/\r\n/g, '\n');
+  t = between(t, 'nav', navHtml());
   t = between(t, 'industries', industryHomeCards());
   t = between(t, 'solutions', landings.filter((l) => l.home).map((l) => `        <li><a class="chip" href="/${l.path}">${esc(l.short)}</a></li>`).join('\n'));
   t = between(t, 'home-faq', faqHtml(homeFaqs));
@@ -143,7 +189,6 @@ const fixLinks = (html) => html.replace(/href="#(industries|modules|platform|faq
 const sprite = cut(home, '<svg class="sprite"', '</svg>');
 const header = fixLinks(cut(home, '<header class="site-header">', '</header>'));
 const footer = fixLinks(cut(home, '<footer class="site-footer">', '</footer>'));
-const contactBand = cut(home, '<section class="cta" id="contact"', '</section>');
 
 const scriptOpen = '<script>\n  // ---- Contact settings';
 const dialogStart = home.indexOf('<div class="dialog-overlay" id="demoModalOverlay">');
@@ -162,10 +207,14 @@ const fontsAndIcons = home.slice(
 ).trimEnd();
 if (!fontsAndIcons.includes('fonts.googleapis.com') || !fontsAndIcons.includes('rel="icon"')) throw new Error('index.html head links moved');
 
-/** Marks the header link for the current section with aria-current. */
+/** Marks the current page's link in the header menus, and the menu that holds the current section. */
+const NAV_SECTION = { industries: 'industries', modules: 'product', platform: 'product', compare: 'solutions', blog: 'resources', faq: 'resources', about: 'resources', contact: 'resources' };
 function headerFor(path) {
-  const section = '/' + path.split('/')[0];
-  return header.replace(new RegExp(`<a href="${section.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}">`), `<a href="${section}" aria-current="page">`);
+  let h = header.split(`href="/${path}"`).join(`href="/${path}" aria-current="page"`);
+  const first = path.split('/')[0];
+  const menu = NAV_SECTION[first] || (landings.some((l) => l.path === path) ? 'solutions' : null);
+  if (menu) h = h.replace(`aria-controls="menu-${menu}"`, `aria-controls="menu-${menu}" data-current="true"`);
+  return h;
 }
 
 /* ------------------------------------------------------------------ page template */
@@ -177,7 +226,7 @@ const urlOf = (path) => (path ? `${SITE}/${path}` : `${SITE}/`);
  * path: '' | 'about' | 'industries/garage' ...   crumbs: [[name, path], ...] after Home
  * extraLd: more schema.org nodes for the @graph. faqs: adds FAQPage data (the page must show the same questions).
  */
-function renderPage({ path, title, description, crumbs = [], body, extraLd = [], faqs, ogType = 'website', noindex = false, head = '', foot = '' }) {
+function renderPage({ path, title, description, crumbs = [], body, extraLd = [], faqs, ogType = 'website', noindex = false, head = '', foot = '', bodyClass = '' }) {
   if (title.length > 70) throw new Error(`${path}: title is ${title.length} characters (max 70): ${title}`);
   if (description.length > 160) throw new Error(`${path}: description is ${description.length} characters (max 160)`);
   const url = urlOf(path);
@@ -227,7 +276,7 @@ ${fontsAndIcons}
 <link rel="stylesheet" href="/home.css">
 <link rel="stylesheet" href="/site.css">
 ${head}</head>
-<body class="home">
+<body class="home${bodyClass ? ' ' + bodyClass : ''}">
 <a class="skip-link" href="#main">Skip to main content</a>
 
 ${sprite}
@@ -238,8 +287,6 @@ ${headerFor(path)}
 
 ${body}
 
-  ${contactBand}
-
 </main>
 
 ${footer}
@@ -247,6 +294,7 @@ ${footer}
 ${dialog}
 
 ${pageScript}
+<script src="/site.js" defer></script>
 ${foot}
 </body>
 </html>
@@ -254,6 +302,7 @@ ${foot}
 }
 
 /* ------------------------------------------------------------------ components */
+// Each page type composes its own sections from these. They share the home page's tokens, type and cards, not its layout.
 
 const crumbNav = (crumbs) => crumbs.length
   ? `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>${crumbs.map(([name, p], i) => `<span aria-hidden="true">/</span>${i === crumbs.length - 1 ? `<span aria-current="page">${esc(name)}</span>` : `<a href="/${p}">${esc(name)}</a>`}`).join('')}</nav>`
@@ -264,16 +313,28 @@ const ctaButtons = (second = { label: 'Request a demo' }) => `<div class="cta-ro
         ${second.href ? `<a class="pill pill-outline pill-lg" href="${second.href}">${esc(second.label)}</a>` : `<button class="pill pill-outline pill-lg js-open-demo" type="button">${esc(second.label)}</button>`}
       </div>`;
 
-function hero({ crumbs, eyebrow, h1Lead, h1Accent, lede, second, note = true, aside = '' }) {
+const h1Html = (lead, accent) => `<h1 id="hero-title">${esc(lead)}${accent ? ` <span class="accent">${esc(accent)}</span>` : ''}</h1>`;
+
+/** Hero. variant: 'split' (copy + visual), 'center' (centred copy, optional visual below), 'plain' (left copy only). */
+function hero({ crumbs, eyebrow, h1Lead, h1Accent, lede, second, note = true, aside = '', variant, buttons = true, after = '' }) {
+  const v = variant || (aside ? 'split' : 'plain');
   const copy = `${crumbNav(crumbs)}
       <p class="eyebrow">${esc(eyebrow)}</p>
-      <h1 id="hero-title">${esc(h1Lead)}${h1Accent ? ` <span class="accent">${esc(h1Accent)}</span>` : ''}</h1>
+      ${h1Html(h1Lead, h1Accent)}
       <p class="lede">${lede}</p>
-      ${ctaButtons(second)}
+      ${buttons ? ctaButtons(second) : ''}
       ${note ? `<p class="hero-note"><strong>30 days free.</strong> Pricing is quoted for your setup: <a class="accent" href="/pricing">contact us for pricing</a>.</p>` : ''}`;
-  return `  <section class="hero page-hero" aria-labelledby="hero-title">
-    <div class="wrap${aside ? ' page-hero-grid' : ''}">
-      ${aside ? `<div>${copy}</div>\n      ${aside}` : copy}
+  if (v === 'split') {
+    return `  <section class="hero page-hero" aria-labelledby="hero-title">
+    <div class="wrap page-hero-grid">
+      <div class="page-hero-copy">${copy}</div>
+      ${aside}
+    </div>
+  </section>`;
+  }
+  return `  <section class="hero page-hero${v === 'center' ? ' page-hero-center' : ''}" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="page-hero-copy">${copy}</div>${after ? `\n      ${after}` : ''}
     </div>
   </section>`;
 }
@@ -283,9 +344,9 @@ const answerBox = (title, text, bullets = []) => `<div class="answer">
         <p>${text}</p>${bullets.length ? `\n        <ul>${bullets.map((b) => `<li>${check}${b}</li>`).join('')}</ul>` : ''}
       </div>`;
 
-function section({ id, alt = false, eyebrow, title, sub, inner, tight = false, center = false }) {
+function section({ id, alt = false, eyebrow, title, sub, inner, tight = false, center = false, cls = '' }) {
   const hid = `${id}-title`;
-  return `  <section class="section${alt ? ' section-alt' : ''}${tight ? ' section-tight' : ''}" id="${id}" aria-labelledby="${hid}">
+  return `  <section class="section${alt ? ' section-alt' : ''}${tight ? ' section-tight' : ''}${cls ? ' ' + cls : ''}" id="${id}" aria-labelledby="${hid}">
     <div class="wrap">
       <div class="section-head reveal${center ? ' center' : ''}">
         ${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ''}
@@ -328,7 +389,7 @@ const stepList = (items, four = false) => `<ol class="steps${four ? ' steps-4' :
 ${items.map((s, i) => `        <li class="step" style="--i:${i}"><h3>${esc(s.title)}</h3><p>${s.text}</p></li>`).join('\n')}
       </ol>`;
 
-const faqBlock = (faqs) => `<div class="faq reveal">
+const faqBlock = (faqs) => `<div class="faq reveal-group">
 ${faqHtml(faqs)}
       </div>`;
 
@@ -339,7 +400,7 @@ ${links.map(([label, href]) => `        <li><a class="chip" href="${href}">${esc
 function offerBand(heading = 'Try it free for 30 days. Pricing quoted for your setup.') {
   return `  <section class="section" aria-labelledby="offer-title">
     <div class="wrap">
-      <div class="offer reveal">
+      <div class="offer reveal" data-reveal="scale">
         <div>
           <p class="eyebrow">Free trial</p>
           <h2 id="offer-title">${esc(heading)}</h2>
@@ -377,6 +438,213 @@ const softwareLd = (name, description, url) => ({
   isPartOf: { '@id': `${SITE}/#software` },
 });
 
+/* ---- new layout pieces */
+
+/** A small sample screen of the app, built from the home page's .dash styles. */
+function appMock(m, label) {
+  return `<div class="hero-mock reveal" data-reveal="right">
+        <div class="dash" role="group" aria-label="${esc(label)}: a sample screen with sample data">
+          <div class="dash-chrome"><span class="dash-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="dash-url">${esc(m.url)}</span><span class="dash-sample">SAMPLE DATA</span></div>
+          <div class="dash-main"><div class="dash-view is-active">
+            <div class="dash-toolbar"><p class="dash-title">${esc(m.title)}</p><span class="dash-btn">${icon('plus')}New</span></div>
+            <div class="dash-kpis dash-kpis-3">${m.kpis.map(([l, v, st]) => `<div class="dash-kpi${st ? ` is-${st}` : ''}"><p class="dash-kpi-label">${esc(l)}</p><p class="dash-kpi-value">${esc(v)}</p></div>`).join('')}</div>
+            <div class="dash-card"><ul class="dash-jobs">${m.rows.map(([a, b, s, st]) => `<li class="dash-job"><div class="dash-job-main"><span class="dash-plate">${esc(a)}</span><span class="dash-job-meta">${esc(b)}</span></div><span class="status status-${st}">${esc(s)}</span></li>`).join('')}</ul></div>
+          </div></div>
+        </div>
+        <div class="mock-float" aria-hidden="true"><span class="mock-float-icon">${check}</span><div><p class="mock-float-title">${esc(m.float[0])}</p><p>${esc(m.float[1])}</p></div></div>
+      </div>`;
+}
+
+const factStrip = (facts, cls = '') => `<ul class="fact-strip${cls ? ' ' + cls : ''} reveal-group">
+${facts.map(([ic, strong, text], i) => `        <li style="--i:${i}"><span class="fact-icon">${icon(ic)}</span><span><strong>${esc(strong)}</strong><span>${esc(text)}</span></span></li>`).join('\n')}
+      </ul>`;
+
+/** Before and after, side by side. */
+const versus = (pains, gains, { before = 'Without Qelvix', after = 'With Qelvix' } = {}) => `<div class="versus">
+        <div class="versus-card is-before reveal" data-reveal="left">
+          <p class="versus-label">${esc(before)}</p>
+          <ul>${pains.map((p) => `<li>${icon('close')}<span>${p}</span></li>`).join('')}</ul>
+        </div>
+        <div class="versus-arrow" aria-hidden="true">${arrow}</div>
+        <div class="versus-card is-after reveal" data-reveal="right">
+          <p class="versus-label">${esc(after)}</p>
+          <ul>${gains.map((p) => `<li>${check}<span>${p}</span></li>`).join('')}</ul>
+        </div>
+      </div>`;
+
+/** A section whose heading stays in view on the left while the content scrolls on the right. */
+function splitSection({ id, alt = false, eyebrow, title, sub, inner, aside = '' }) {
+  const hid = `${id}-title`;
+  return `  <section class="section${alt ? ' section-alt' : ''}" id="${id}" aria-labelledby="${hid}">
+    <div class="wrap split-sticky">
+      <div class="split-head reveal" data-reveal="left">
+        ${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ''}
+        <h2 id="${hid}">${esc(title)}</h2>
+        ${sub ? `<p class="section-sub">${sub}</p>` : ''}${aside}
+      </div>
+      <div class="split-body">
+      ${inner}
+      </div>
+    </div>
+  </section>`;
+}
+
+const timeline = (steps, labels) => `<ol class="timeline">
+${steps.map((s, i) => `        <li class="timeline-item reveal"><span class="timeline-dot" aria-hidden="true">${labels ? esc(labels[i]) : String(i + 1).padStart(2, '0')}</span><div><h3>${esc(s.title)}</h3><p>${s.text}</p></div></li>`).join('\n')}
+      </ol>`;
+
+/** Module cards in a bento grid: the first card is large and lists its points. */
+const bento = (cards) => `<div class="bento reveal-group">
+${cards.map((c, i) => `        <${c.href ? `a href="${c.href}"` : 'div'} class="bento-card${i === 0 ? ' is-lead' : ''}" style="--i:${i}">
+          <span class="module-icon">${icon(c.icon || 'check')}</span>
+          <h3>${esc(c.title)}</h3>
+          <p>${esc(c.text)}</p>${i === 0 && c.points ? `
+          <ul class="module-points">${c.points.map((p) => `<li>${check}${esc(p)}</li>`).join('')}</ul>` : ''}${c.href ? `
+          <span class="module-link">${esc(c.link || 'Learn more')} ${arrow}</span>` : ''}
+        </${c.href ? 'a' : 'div'}>`).join('\n')}
+      </div>`;
+
+/** Alternating rows: text on one side, the row's points in a panel on the other. */
+const zigzag = (rows) => `<div class="zigzag">
+${rows.map((r, i) => `        <div class="zz-row${i % 2 ? ' is-flipped' : ''}">
+          <div class="zz-copy reveal" data-reveal="${i % 2 ? 'right' : 'left'}">
+            <span class="zz-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+            <h3>${esc(r.title)}</h3>
+            <p>${r.text}</p>
+          </div>
+          <ul class="zz-panel reveal" data-reveal="${i % 2 ? 'left' : 'right'}">${r.points.map((p) => `<li>${check}<span>${p}</span></li>`).join('')}</ul>
+        </div>`).join('\n')}
+      </div>`;
+
+/** Feature tiles: each row becomes a tile with its points. */
+const tiles = (rows) => `<div class="tiles reveal-group">
+${rows.map((r, i) => `        <div class="tile" style="--i:${i}">
+          <span class="tile-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+          <h3>${esc(r.title)}</h3>
+          <p>${r.text}</p>
+          <ul class="module-points">${r.points.map((p) => `<li>${check}<span>${p}</span></li>`).join('')}</ul>
+        </div>`).join('\n')}
+      </div>`;
+
+const askAside = `
+        <div class="split-ask">
+          <p>Still have a question?</p>
+          <a class="pill pill-outline" href="https://wa.me/919947919201" target="_blank" rel="noopener">${icon('chat')}Ask on WhatsApp</a>
+        </div>`;
+
+const faqSplit = (faqs, title = 'Common questions', { alt = false, eyebrow = 'FAQ' } = {}) => splitSection({ id: 'faq', alt, eyebrow, title, aside: askAside, inner: faqBlock(faqs) });
+
+/** Columns of plain links, used for "related" sections in place of chips. */
+const linkCols = (cols) => `<div class="link-cols reveal-group">
+${cols.filter((c) => c.links.length).map((c, i) => `        <div class="link-col" style="--i:${i}">
+          <h3>${esc(c.title)}</h3>
+          <ul>${c.links.map(([label, href]) => `<li><a href="${href}">${esc(label)}${arrow}</a></li>`).join('')}</ul>
+        </div>`).join('\n')}
+      </div>`;
+
+/** Closing call to action, in place of the home page's contact band. */
+const endCta = ({ title = 'Run your business on one platform.', text = 'Start your 30-day free trial. We set it up with you and help you load your data. Pricing is quoted for the modules you choose.', second = { label: 'Talk to us', href: '/contact' } } = {}) => `  <section class="end-cta-section" aria-labelledby="end-cta-title">
+    <div class="wrap">
+      <div class="end-cta reveal" data-reveal="scale">
+        <div>
+          <h2 id="end-cta-title">${esc(title)}</h2>
+          <p>${text}</p>
+        </div>
+        <div class="end-cta-actions">
+          <button class="pill pill-ink pill-lg js-open-demo" data-intent="trial" type="button">Start 30-day free trial</button>
+          <a class="pill pill-ink-outline pill-lg" href="${second.href}">${esc(second.label)}</a>
+        </div>
+      </div>
+    </div>
+  </section>`;
+
+/* ---- conversion pieces for the trial landing pages */
+
+const BUSINESS_TYPES = ['Garage or service centre', 'Two-wheeler service centre', 'Car wash or detailing', 'Car accessories or automotive', 'Doctor clinic', 'Salon or beauty parlour', 'Retail showroom', 'Logistics', 'Other'];
+
+/** The trial form. site.js opens WhatsApp (or email) with the details; there is no backend. */
+function leadForm({ source, title = 'Start your 30-day free trial', sub = 'Leave your number. We call you back and set up Qelvix for your business.', button = 'Start my free trial', type } = {}) {
+  return `<form class="lead-card" id="start" data-lead-form data-source="${esc(source)}" novalidate>
+        <p class="lead-badge">${icon('calendar')}30 days free · no card</p>
+        <h2 class="lead-title">${esc(title)}</h2>
+        <p class="lead-sub">${esc(sub)}</p>
+        <div class="lead-fields">
+          <label class="lead-field"><span>Your name</span><input name="name" type="text" autocomplete="name" required></label>
+          <label class="lead-field"><span>Phone or WhatsApp number</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+ ()-]{8,}"></label>
+          <label class="lead-field"><span>Business name</span><input name="business" type="text" autocomplete="organization"></label>
+          <label class="lead-field"><span>Type of business</span><select name="type">${BUSINESS_TYPES.map((t) => `<option${t === type ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+        </div>
+        <p class="lead-error" role="alert" hidden>Please add your name and a phone number we can reach.</p>
+        <button class="pill pill-accent pill-lg lead-submit" type="submit">${esc(button)} ${arrow}</button>
+        <p class="lead-note">Sends your details on WhatsApp. <button class="lead-email" type="button" data-lead-email>Send by email instead</button></p>
+        <div class="lead-done" role="status" hidden>
+          <span class="lead-done-icon">${check}</span>
+          <p class="lead-title">Thanks, we have your details.</p>
+          <p class="lead-sub">Send the message that just opened and we will get back to you to set up your trial.</p>
+        </div>
+      </form>`;
+}
+
+function trialHero({ crumbs, eyebrow, h1Lead, h1Accent, lede, checks, source, type, formTitle }) {
+  return `  <section class="hero page-hero lp-hero" aria-labelledby="hero-title">
+    <div class="wrap lp-hero-grid">
+      <div class="page-hero-copy">
+        ${crumbNav(crumbs)}
+        <p class="lp-badge"><span>${icon('star')}</span>${esc(eyebrow)}</p>
+        ${h1Html(h1Lead, h1Accent)}
+        <p class="lede">${lede}</p>
+        <ul class="hero-checks">${checks.map((c) => `<li>${check}${c}</li>`).join('')}</ul>
+        <p class="hero-note">Pricing is quoted for the modules you choose: <a class="accent" href="/pricing">contact us for pricing</a>.</p>
+      </div>
+      <div class="lp-form-wrap reveal" data-reveal="right">
+      ${leadForm({ source, type, title: formTitle })}
+      </div>
+    </div>
+  </section>`;
+}
+
+const trustBar = () => `  <section class="trust-bar" aria-label="What the free trial includes">
+    <div class="wrap">
+      ${factStrip(trustFacts, 'fact-strip-5')}
+    </div>
+  </section>`;
+
+const TRIAL_DAYS = [
+  { title: 'We set up your company', text: 'Tell us your business type and the modules you want to try. We create your account with the right setup.' },
+  { title: 'Bring your data', text: 'Send your customers, vehicles or stock in Excel and we help you load them. Your team gets their logins.' },
+  { title: 'Run your real work', text: 'Open job cards, send bills and WhatsApp updates, and run attendance for a month. Ask us anything on WhatsApp.' },
+  { title: 'Decide, no pressure', text: 'If Qelvix fits, we quote a monthly subscription for the modules you keep. If not, you simply stop. No card was ever taken.' },
+];
+const trialTimeline = (title = 'Your 30 days, step by step.') => section({ id: 'trial-plan', eyebrow: 'How the free trial works', title, center: true, cls: 'section-trial',
+  inner: `<ol class="trial-track reveal-group">
+${TRIAL_DAYS.map((s, i) => `        <li class="trial-step" style="--i:${i}"><span class="trial-day">${['Day 1', 'First week', 'Weeks 1 to 4', 'Day 30'][i]}</span><h3>${esc(s.title)}</h3><p>${s.text}</p></li>`).join('\n')}
+      </ol>` });
+
+const midCta = (title = 'Every feature on this page is in your free trial.') => `  <section class="mid-cta-section" aria-label="Start your free trial">
+    <div class="wrap">
+      <div class="mid-cta reveal" data-reveal="scale">
+        <p class="mid-cta-title">${esc(title)}</p>
+        <div class="mid-cta-actions">
+          <a class="pill pill-accent pill-lg" href="#start">Start free trial ${arrow}</a>
+          <a class="pill pill-outline pill-lg" href="https://wa.me/919947919201" target="_blank" rel="noopener">${icon('chat')}WhatsApp us</a>
+        </div>
+      </div>
+    </div>
+  </section>`;
+
+const stickyCta = `<div class="sticky-cta" data-sticky-cta>
+  <a class="pill pill-accent" href="#start">Start 30-day free trial</a>
+  <a class="icon-btn sticky-wa" href="https://wa.me/919947919201" target="_blank" rel="noopener" aria-label="WhatsApp us">${icon('chat')}</a>
+</div>`;
+
+const compareTable = (c) => `<div class="compare-wrap reveal"><table class="compare">
+          <thead><tr>${c.head.map((h, i) => `<th scope="col"${i === 1 ? ' class="is-us"' : ''}>${esc(h)}</th>`).join('')}</tr></thead>
+          <tbody>${c.rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((x, i) => `<td${i === 0 ? ' class="is-us"' : ''}>${x}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table></div>
+        <p class="compare-note">${c.note}</p>`;
+
+const trialChecks = ['30 days free with full access', 'We set it up and load your data', 'No card needed. Cancel by simply not continuing'];
+
 /* ------------------------------------------------------------------ page builders */
 
 const out = []; // [path, html]
@@ -385,39 +653,66 @@ function emit(path, html, priority = 0.7) {
   out.push([path, html]);
   if (priority !== null) sitemap.push([path, priority]);
 }
+const ONE_SYSTEM = 'Everything in one system, on your phone or computer';
+const industryLinks = (except) => industries.filter((o) => o.slug !== except).map((o) => [o.label, `/industries/${o.slug}`]);
 
-// ---- Industries
+// ---- Industries: product hero with a sample screen, before/after, a sticky workflow timeline, a module bento, reasons in a zigzag.
 for (const ind of industries) {
   const path = `industries/${ind.slug}`;
-  const others = industries.filter((o) => o.slug !== ind.slug).map((o) => [o.label, `/industries/${o.slug}`]);
+  const x = industryExtras[ind.slug];
+  if (!x) throw new Error(`extras.mjs has no industry ${ind.slug}`);
+  const crumbs = [['Industries', 'industries'], [ind.label, path]];
   const body = [
-    hero({ crumbs: [['Industries', 'industries'], [ind.label, path]], eyebrow: ind.eyebrow, h1Lead: ind.h1Lead, h1Accent: ind.h1Accent, lede: esc(ind.lede),
-      aside: `<div class="reveal">${answerBox(ind.answerTitle, ind.answer, ind.answerPoints)}</div>` }),
-    section({ id: 'what-is-included', alt: true, eyebrow: "What's inside", title: ind.cardsTitle, sub: esc(ind.cardsSub), inner: cardGrid(ind.cards) }),
-    ind.workflow ? section({ id: 'workflow', eyebrow: 'How it works', title: ind.workflowTitle, sub: ind.workflowSub, inner: stepList(ind.workflow, ind.workflow.length === 4) }) : '',
-    ind.rows ? section({ id: 'why', alt: true, eyebrow: 'Why Qelvix', title: ind.rowsTitle, inner: featureRows(ind.rows) }) : '',
-    offerBand(),
-    section({ id: 'faq', alt: true, eyebrow: 'FAQ', title: ind.faqTitle || `${ind.label}: common questions`, inner: faqBlock(ind.faqs) }),
-    section({ id: 'related', eyebrow: 'Keep exploring', title: 'Related pages', inner: `${ind.related ? chips(ind.related) : ''}
-      <div class="also"><h3 class="also-title">Qelvix for other kinds of business</h3>${chips(others)}</div>${ind.posts ? `
-      <div class="also"><h3 class="also-title">Guides</h3>${postGrid(relatedPosts(ind.posts))}</div>` : ''}` }),
+    hero({ crumbs, eyebrow: ind.eyebrow, h1Lead: ind.h1Lead, h1Accent: ind.h1Accent, lede: esc(ind.lede), aside: appMock(x.mock, `Qelvix for ${ind.label.toLowerCase()}`) }),
+    `  <section class="fact-band" aria-label="At a glance">
+    <div class="wrap">
+      ${factStrip(x.facts)}
+    </div>
+  </section>`,
+    section({ id: 'why-switch', eyebrow: 'Why owners switch', title: `Running a ${ind.short} on paper and apps costs you every day.`, center: true,
+      inner: `${versus(x.pains, [...ind.answerPoints, ONE_SYSTEM])}
+      <div class="answer answer-wide reveal"><p class="answer-title">${esc(ind.answerTitle)}</p><p>${ind.answer}</p></div>` }),
+    ind.workflow ? splitSection({ id: 'workflow', alt: true, eyebrow: 'How it works', title: ind.workflowTitle, sub: ind.workflowSub, inner: timeline(ind.workflow) }) : '',
+    section({ id: 'what-is-included', eyebrow: "What's inside", title: ind.cardsTitle, sub: esc(ind.cardsSub), inner: bento(ind.cards.map((c) => ({ ...c, link: c.href ? 'See the module' : undefined }))) }),
+    ind.rows ? section({ id: 'why', alt: true, eyebrow: 'Why Qelvix', title: ind.rowsTitle, inner: zigzag(ind.rows) }) : '',
+    faqSplit(ind.faqs, ind.faqTitle || `${ind.label}: common questions`),
+    section({ id: 'related', alt: true, tight: true, eyebrow: 'Keep exploring', title: 'Related pages', inner: linkCols([
+      { title: 'Solutions', links: ind.related || [] },
+      { title: 'Other industries', links: industryLinks(ind.slug).slice(0, 6) },
+      { title: 'Guides', links: ind.posts ? relatedPosts(ind.posts).map((p) => [p.short || p.title, `/blog/${p.slug}`]) : [] },
+    ]) }),
+    endCta({ title: `Try Qelvix in your ${ind.short} free for 30 days.` }),
   ].filter(Boolean).join('\n\n');
-  emit(path, renderPage({ path, title: ind.title, description: ind.description, crumbs: [['Industries', 'industries'], [ind.label, path]], body, faqs: ind.faqs,
+  emit(path, renderPage({ path, title: ind.title, description: ind.description, crumbs, body, faqs: ind.faqs, bodyClass: 'page-industry',
     extraLd: [softwareLd(`Qelvix ERP for ${ind.label.toLowerCase()}`, ind.description, urlOf(path))] }), 0.9);
 }
 {
   const path = 'industries';
+  const list = `<div class="index-list reveal-group">
+${industries.map((i, n) => `        <a class="index-row" href="/industries/${i.slug}" style="--i:${n}">
+          <span class="module-icon">${icon(i.icon)}</span>
+          <span class="index-row-copy"><strong>${esc(i.label)}</strong><span>${esc(i.blurb)}</span></span>
+          <span class="index-row-facts">${(industryExtras[i.slug]?.facts || []).slice(0, 3).map((f) => `<span>${esc(f[1])}</span>`).join('')}</span>
+          <span class="index-row-arrow">${arrow}</span>
+        </a>`).join('\n')}
+      </div>`;
   const body = [
-    hero({ crumbs: [['Industries', path]], eyebrow: 'Industries', h1Lead: 'Business software for', h1Accent: 'Indian service businesses.',
+    hero({ crumbs: [['Industries', path]], variant: 'center', eyebrow: 'Industries', h1Lead: 'Business software for', h1Accent: 'Indian service businesses.',
       lede: 'Qelvix is one platform with a setup for each kind of business. Pick yours to see the screens it switches on, the jobs it handles and the questions owners ask.' }),
-    section({ id: 'list', alt: true, eyebrow: 'Pick your industry', title: 'Seven setups, one platform.', inner: cardGrid(industries.map((i) => ({ icon: i.icon, title: i.label, text: i.blurb, href: `/industries/${i.slug}`, link: `See the ${i.short} setup` }))) }),
-    section({ id: 'solutions', eyebrow: 'Popular searches', title: 'Looking for something specific?', inner: chips(landings.map((l) => [l.short, `/${l.path}`])) }),
-    offerBand(),
+    `  <section class="section section-tight" aria-label="Industries">
+    <div class="wrap">
+      ${list}
+    </div>
+  </section>`,
+    section({ id: 'not-listed', alt: true, eyebrow: 'Not listed?', title: 'One platform, switched on for your trade.', center: true,
+      sub: 'Every business type uses the same fifteen modules. A general setup lets you switch on only the ones you need. Tell us what you do and we will set it up with you.',
+      inner: `<div class="center reveal">${chips(landings.map((l) => [l.short, `/${l.path}`])).replace('chip-list', 'chip-list chip-list-center')}</div>` }),
+    endCta(),
   ].join('\n\n');
-  emit(path, renderPage({ path, title: 'Industries: Garage, Car Wash, Clinic & Salon Software | Qelvix', description: 'Qelvix ERP setups for garages, automotive businesses, car washes, doctor clinics, salons, retail showrooms and logistics companies in India.', crumbs: [['Industries', path]], body }), 0.8);
+  emit(path, renderPage({ path, title: 'Industries: Garage, Car Wash, Clinic & Salon Software | Qelvix', description: 'Qelvix ERP setups for garages, automotive businesses, car washes, doctor clinics, salons, retail showrooms and logistics companies in India.', crumbs: [['Industries', path]], body, bodyClass: 'page-hub' }), 0.8);
 }
 
-// ---- Modules
+// ---- Modules: centred hero with the sample app as a product shot, a short answer, feature tiles, who uses it.
 const mctx = {};
 vm.createContext(mctx);
 vm.runInContext(readText('modules-data.js') + '\n;globalThis.__MODULES = MODULES;', mctx);
@@ -444,13 +739,19 @@ const demoScript = (id) => `<script src="/modules-data.js"></script>
     });
   })();
 </script>`;
+const MODULE_GROUPS = [
+  ['Front desk', 'Bookings, customers and follow-ups.', ['customers', 'pipeline', 'tracking', 'marketing']],
+  ['Shop floor', 'Jobs, stock and deliveries.', ['jobcards', 'inventory', 'purchasing', 'delivery', 'assets']],
+  ['Back office', 'Billing, staff, accounts and control.', ['invoices', 'accounting', 'payroll', 'employeeportal', 'reports', 'security']],
+];
 for (const m of modules) {
   const data = MOD[m.id];
   if (!data) throw new Error(`modules-data.js has no module ${m.id}`);
   const path = `modules/${m.id}`;
+  const crumbs = [['Modules', 'modules'], [m.short, path]];
   const first = data.features[0];
   const sidebar = data.features.map((f, i) => `<button type="button" class="module-sidebar-item${i === 0 ? ' active' : ''}" aria-pressed="${i === 0}" data-feature-id="${esc(f.id)}"><span class="material-symbols-outlined" aria-hidden="true">${f.icon}</span>${esc(f.label)}</button>`).join('');
-  const demo = `<div class="module-demo-frame reveal">
+  const demo = `<div class="module-demo-frame product-shot reveal" data-reveal="scale">
         <div class="module-shell">
           <div class="module-sidebar" id="modSidebar" aria-label="Sample screens">${sidebar}</div>
           <div class="module-panel">
@@ -460,97 +761,202 @@ for (const m of modules) {
         </div>
         <p class="module-demo-note">Sample screens with sample data. Pick a screen on the left to switch.</p>
       </div>`;
-  const others = modules.filter((o) => o.id !== m.id).map((o) => [o.short, `/modules/${o.id}`]);
+  const group = MODULE_GROUPS.find((g) => g[2].includes(m.id));
+  const used = (m.usedBy || []).map((s) => industries.find((x) => x.slug === s)).filter(Boolean);
   const body = [
-    hero({ crumbs: [['Modules', 'modules'], [m.short, path]], eyebrow: m.eyebrow, h1Lead: m.h1Lead, h1Accent: m.h1Accent, lede: esc(m.lede) }),
-    section({ id: 'demo', alt: true, eyebrow: 'See it', title: m.demoTitle || `See ${m.short.toLowerCase()} in Qelvix`, inner: demo }),
+    hero({ crumbs, variant: 'center', eyebrow: m.eyebrow, h1Lead: m.h1Lead, h1Accent: m.h1Accent, lede: esc(m.lede), note: false, after: demo }),
     `  <section class="section section-tight" aria-label="In short">
-    <div class="wrap">${answerBox(m.answerTitle, m.answer, m.answerPoints)}</div>
+    <div class="wrap answer-split">
+      <div class="reveal" data-reveal="left">${answerBox(m.answerTitle, m.answer)}</div>
+      <ul class="icon-list reveal-group">${(m.answerPoints || []).map((p, i) => `<li style="--i:${i}"><span class="fact-icon">${check}</span><span>${p}</span></li>`).join('')}</ul>
+    </div>
   </section>`,
-    section({ id: 'features', alt: true, eyebrow: 'Features', title: m.rowsTitle, inner: featureRows(m.rows) }),
-    m.usedBy ? section({ id: 'used-by', eyebrow: 'Who uses it', title: `Who uses the ${m.short.toLowerCase()} module`, inner: chips(m.usedBy.map((s) => { const i = industries.find((x) => x.slug === s); return [i.label, `/industries/${s}`]; })) }) : '',
-    offerBand(),
-    section({ id: 'faq', alt: true, eyebrow: 'FAQ', title: `${m.short}: common questions`, inner: faqBlock(m.faqs) }),
-    section({ id: 'related', eyebrow: 'Connected modules', title: 'Works with the rest of Qelvix', inner: `${m.related ? chips(m.related) : ''}<div class="also"><h3 class="also-title">Other modules</h3>${chips(others)}</div>` }),
+    section({ id: 'features', alt: true, eyebrow: 'Features', title: m.rowsTitle, inner: tiles(m.rows) }),
+    used.length ? section({ id: 'used-by', eyebrow: 'Who uses it', title: `Who uses the ${m.short.toLowerCase()} module`, center: true,
+      inner: `<div class="used-by reveal-group">${used.map((i, n) => `<a class="used-by-item" href="/industries/${i.slug}" style="--i:${n}"><span class="module-icon">${icon(i.icon)}</span>${esc(i.label)}</a>`).join('')}</div>` }) : '',
+    faqSplit(m.faqs, `${m.short}: common questions`, { alt: !used.length }),
+    section({ id: 'related', alt: true, tight: true, eyebrow: 'Connected modules', title: 'Works with the rest of Qelvix', inner: linkCols([
+      { title: 'Related', links: m.related || [] },
+      { title: group ? `${group[0]} modules` : 'Modules', links: (group ? group[2] : []).filter((id) => id !== m.id).map((id) => { const o = modules.find((z) => z.id === id); return [o.short, `/modules/${id}`]; }) },
+      { title: 'Platform', links: platform.map((p) => [p.short, `/platform/${p.slug}`]) },
+    ]) }),
+    endCta({ title: `Try ${m.short.toLowerCase()} free for 30 days.` }),
   ].filter(Boolean).join('\n\n');
-  emit(path, renderPage({ path, title: m.title, description: m.description, crumbs: [['Modules', 'modules'], [m.short, path]], body, faqs: m.faqs,
+  emit(path, renderPage({ path, title: m.title, description: m.description, crumbs, body, faqs: m.faqs, bodyClass: 'page-module',
     head: '<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0" rel="stylesheet">\n',
     foot: demoScript(m.id), extraLd: [softwareLd(`Qelvix ${m.short}`, m.description, urlOf(path))] }), 0.8);
 }
 {
   const path = 'modules';
+  const groups = `<div class="module-groups">
+${MODULE_GROUPS.map(([title, sub, ids], gi) => `        <div class="module-group reveal" data-reveal="${['left', 'scale', 'right'][gi]}">
+          <p class="eyebrow">${esc(title)}</p>
+          <p class="module-group-sub">${esc(sub)}</p>
+          <ul>${ids.map((id) => { const o = modules.find((z) => z.id === id); return `<li><a href="/modules/${id}"><span class="nav-link-icon">${icon(o.icon)}</span><span><strong>${esc(o.short)}</strong><span>${esc(o.card)}</span></span></a></li>`; }).join('')}</ul>
+        </div>`).join('\n')}
+      </div>`;
   const body = [
-    hero({ crumbs: [['Modules', path]], eyebrow: 'Modules', h1Lead: 'Fifteen connected modules.', h1Accent: 'Switch on what you need.',
+    hero({ crumbs: [['Modules', path]], variant: 'center', eyebrow: 'Modules', h1Lead: 'Fifteen connected modules.', h1Accent: 'Switch on what you need.',
       lede: 'Every Qelvix module shares the same customers, staff and accounts, so nothing is typed twice. Start with the few you need and add more as you grow.' }),
-    section({ id: 'list', alt: true, eyebrow: 'All modules', title: 'Front desk, shop floor and back office.', inner: cardGrid(modules.map((m) => ({ icon: m.icon, title: m.short, text: m.card, href: `/modules/${m.id}`, link: 'See the module' }))) }),
-    offerBand(),
+    `  <section class="section section-tight" aria-label="All modules">
+    <div class="wrap">
+      ${groups}
+    </div>
+  </section>`,
+    section({ id: 'how-they-connect', alt: true, eyebrow: 'Connected', title: 'One job, every module.', center: true, sub: 'A job card becomes an invoice, the invoice posts to your accounts, the parts come out of stock, and the technician’s work counts towards payroll. No retyping.',
+      inner: timeline([
+        { title: 'Job card', text: 'Complaint, labour and parts recorded on the floor.' },
+        { title: 'Invoice', text: 'Lines carried into a GST invoice with e-invoice support.' },
+        { title: 'Stock and accounts', text: 'Parts leave stock and the bill posts to your ledger.' },
+        { title: 'Payroll and reports', text: 'Attendance and work feed payroll; owners see it all in reports.' },
+      ]).replace('class="timeline"', 'class="timeline timeline-row"') }),
+    endCta(),
   ].join('\n\n');
-  emit(path, renderPage({ path, title: 'ERP Modules: Job Cards, Billing, Inventory, Payroll | Qelvix', description: 'All 15 Qelvix ERP modules: job cards, GST invoicing, inventory, purchasing, payroll and HR, accounting, CRM, reminders, reports and more.', crumbs: [['Modules', path]], body }), 0.8);
+  emit(path, renderPage({ path, title: 'ERP Modules: Job Cards, Billing, Inventory, Payroll | Qelvix', description: 'All 15 Qelvix ERP modules: job cards, GST invoicing, inventory, purchasing, payroll and HR, accounting, CRM, reminders, reports and more.', crumbs: [['Modules', path]], body, bodyClass: 'page-hub' }), 0.8);
 }
 
-// ---- Platform
+// ---- Platform: centred heroes, a wide answer, pillars as a bento, reasons in a zigzag.
 {
   const path = 'platform';
   const p = platformIndex;
   const body = [
-    hero({ crumbs: [['Platform', path]], eyebrow: p.eyebrow, h1Lead: p.h1Lead, h1Accent: p.h1Accent, lede: esc(p.lede),
-      aside: `<div class="reveal">${answerBox(p.answerTitle, p.answer, p.answerPoints)}</div>` }),
-    section({ id: 'pillars', alt: true, eyebrow: 'The platform', title: p.cardsTitle, inner: cardGrid(platform.map((x) => ({ icon: x.icon, title: x.short, text: x.card, href: `/platform/${x.slug}`, link: 'Learn more' }))) }),
-    section({ id: 'why', eyebrow: 'Why it matters', title: p.rowsTitle, inner: featureRows(p.rows) }),
-    offerBand(),
-    section({ id: 'faq', alt: true, eyebrow: 'FAQ', title: 'Platform questions', inner: faqBlock(p.faqs) }),
+    hero({ crumbs: [['Platform', path]], variant: 'center', eyebrow: p.eyebrow, h1Lead: p.h1Lead, h1Accent: p.h1Accent, lede: esc(p.lede), note: false }),
+    `  <section class="section section-tight" aria-label="In short">
+    <div class="wrap"><div class="reveal">${answerBox(p.answerTitle, p.answer, p.answerPoints).replace('class="answer"', 'class="answer answer-wide answer-cols"')}</div></div>
+  </section>`,
+    section({ id: 'pillars', alt: true, eyebrow: 'The platform', title: p.cardsTitle, inner: bento(platform.map((x) => ({ icon: x.icon, title: x.short, text: x.card, href: `/platform/${x.slug}`, points: x.answerPoints }))) }),
+    section({ id: 'why', eyebrow: 'Why it matters', title: p.rowsTitle, inner: zigzag(p.rows) }),
+    faqSplit(p.faqs, 'Platform questions', { alt: true }),
+    endCta(),
   ].join('\n\n');
-  emit(path, renderPage({ path, title: p.title, description: p.description, crumbs: [['Platform', path]], body, faqs: p.faqs }), 0.8);
+  emit(path, renderPage({ path, title: p.title, description: p.description, crumbs: [['Platform', path]], body, faqs: p.faqs, bodyClass: 'page-platform' }), 0.8);
 }
 for (const x of platform) {
   const path = `platform/${x.slug}`;
+  const crumbs = [['Platform', 'platform'], [x.short, path]];
   const others = platform.filter((o) => o.slug !== x.slug).map((o) => [o.short, `/platform/${o.slug}`]);
+  const badge = `<div class="platform-badge reveal" data-reveal="right" aria-hidden="true"><span class="platform-badge-icon">${icon(x.icon)}</span>${(x.answerPoints || []).slice(0, 3).map((pt, i) => `<span class="platform-badge-chip" style="--i:${i}">${check}${pt}</span>`).join('')}</div>`;
   const body = [
-    hero({ crumbs: [['Platform', 'platform'], [x.short, path]], eyebrow: x.eyebrow, h1Lead: x.h1Lead, h1Accent: x.h1Accent, lede: esc(x.lede),
-      aside: `<div class="reveal">${answerBox(x.answerTitle, x.answer, x.answerPoints)}</div>` }),
-    section({ id: 'features', alt: true, eyebrow: 'How it works', title: x.rowsTitle, inner: featureRows(x.rows) }),
-    offerBand(),
-    section({ id: 'faq', alt: true, eyebrow: 'FAQ', title: `${x.short}: common questions`, inner: faqBlock(x.faqs) }),
-    section({ id: 'related', eyebrow: 'Keep exploring', title: 'Related pages', inner: `${x.related ? chips(x.related) : ''}<div class="also"><h3 class="also-title">More of the platform</h3>${chips(others)}</div>` }),
+    hero({ crumbs, eyebrow: x.eyebrow, h1Lead: x.h1Lead, h1Accent: x.h1Accent, lede: esc(x.lede), aside: badge, note: false }),
+    `  <section class="section section-tight section-alt" aria-label="In short">
+    <div class="wrap"><div class="reveal">${answerBox(x.answerTitle, x.answer).replace('class="answer"', 'class="answer answer-wide"')}</div></div>
+  </section>`,
+    section({ id: 'features', eyebrow: 'How it works', title: x.rowsTitle, inner: zigzag(x.rows) }),
+    faqSplit(x.faqs, `${x.short}: common questions`, { alt: true }),
+    section({ id: 'related', tight: true, eyebrow: 'Keep exploring', title: 'Related pages', inner: linkCols([{ title: 'Related', links: x.related || [] }, { title: 'More of the platform', links: others }]) }),
+    endCta(),
   ].join('\n\n');
-  emit(path, renderPage({ path, title: x.title, description: x.description, crumbs: [['Platform', 'platform'], [x.short, path]], body, faqs: x.faqs }), 0.7);
+  emit(path, renderPage({ path, title: x.title, description: x.description, crumbs, body, faqs: x.faqs, bodyClass: 'page-platform' }), 0.7);
 }
 
-// ---- Keyword landing pages
+// ---- Keyword landing pages: built to convert. Trial form in the hero, trust bar, before/after, features, the 30-day plan.
+function trialPage({ path, crumbs, eyebrow = '30-day free trial', h1Lead, h1Accent, lede, pains, gains, rows, rowsTitle, rowsEyebrow, compare, steps, stepsTitle, prose, faqs, faqTitle, related, postSlugs, type, formTitle }) {
+  return [
+    trialHero({ crumbs, eyebrow, h1Lead, h1Accent, lede, checks: trialChecks, source: path, type, formTitle }),
+    trustBar(),
+    pains ? section({ id: 'why-switch', eyebrow: 'Sound familiar?', title: 'What changes when you switch', center: true, inner: versus(pains, gains, { before: 'Today', after: 'With Qelvix' }) }) : '',
+    compare ? section({ id: 'compare', alt: true, eyebrow: 'Side by side', title: compare.title, sub: compare.sub, inner: compareTable(compare) }) : '',
+    rows ? section({ id: 'features', alt: !compare, eyebrow: rowsEyebrow || 'What you get', title: rowsTitle, inner: zigzag(rows) }) : '',
+    midCta(),
+    steps ? splitSection({ id: 'how', eyebrow: 'How it works', title: stepsTitle, inner: timeline(steps) }) : '',
+    prose ? `  <section class="section" aria-label="More detail"><div class="wrap"><div class="prose reveal">${prose}</div></div></section>` : '',
+    trialTimeline(),
+    faqs ? faqSplit(faqs, faqTitle || 'Common questions', { alt: true }) : '',
+    related ? section({ id: 'related', tight: true, eyebrow: 'Keep exploring', title: 'Related pages', inner: linkCols([
+      { title: 'Related', links: related },
+      { title: 'Guides', links: postSlugs ? relatedPosts(postSlugs).map((p) => [p.short || p.title, `/blog/${p.slug}`]) : [] },
+    ]) }) : '',
+    `  <section class="section lp-final" aria-labelledby="final-title">
+    <div class="wrap lp-final-grid">
+      <div class="reveal" data-reveal="left">
+        <p class="eyebrow">Ready when you are</p>
+        <h2 id="final-title">Start your 30 days free today.</h2>
+        <p class="section-sub">No card. We set it up with you and help load your data. Pricing is quoted for the modules you keep: <a class="accent" href="/pricing">contact us for pricing</a>.</p>
+        <ul class="hero-checks">${trustFacts.slice(0, 4).map(([, s, t]) => `<li>${check}<span><strong>${esc(s)}.</strong> ${esc(t)}</span></li>`).join('')}</ul>
+      </div>
+      <div class="reveal" data-reveal="right"><a class="lp-final-card" href="#start">
+        <span class="lp-final-icon">${icon('calendar')}</span>
+        <span class="lp-final-copy"><strong>Back to the trial form</strong><span>Name and number. It takes a minute.</span></span>
+        ${arrow}
+      </a>
+      <a class="lp-final-card" href="https://wa.me/919947919201" target="_blank" rel="noopener">
+        <span class="lp-final-icon">${icon('chat')}</span>
+        <span class="lp-final-copy"><strong>Prefer to talk first?</strong><span>WhatsApp +91 99479 19201</span></span>
+        ${arrow}
+      </a></div>
+    </div>
+  </section>`,
+  ].filter(Boolean).join('\n\n');
+}
+const LANDING_TYPE = { 'two-wheeler-service-center-software': 'Two-wheeler service centre', 'car-detailing-software': 'Car wash or detailing', 'salon-billing-software': 'Salon or beauty parlour', 'erp-for-small-business': 'Other' };
 for (const l of landings) {
   const path = l.path;
-  const crumbs = l.path.startsWith('compare/') ? [['Compare', 'compare/garageplug-alternative'], [l.short, path]] : [[l.short, path]];
-  const crumbList = l.path.startsWith('compare/') ? [[l.short, path]] : crumbs;
-  const body = [
-    hero({ crumbs: crumbList, eyebrow: l.eyebrow, h1Lead: l.h1Lead, h1Accent: l.h1Accent, lede: esc(l.lede),
-      aside: `<div class="reveal">${answerBox(l.answerTitle, l.answer, l.answerPoints)}</div>` }),
-    l.compare ? section({ id: 'compare', alt: true, eyebrow: 'Side by side', title: l.compare.title, sub: l.compare.sub, inner: `<div class="compare-wrap reveal"><table class="compare">
-          <thead><tr>${l.compare.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
-          <tbody>${l.compare.rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
-        </table></div>
-        <p class="compare-note">${l.compare.note}</p>` }) : '',
-    l.rows ? section({ id: 'features', alt: !l.compare, eyebrow: l.rowsEyebrow || 'What you get', title: l.rowsTitle, inner: featureRows(l.rows) }) : '',
-    l.steps ? section({ id: 'how', alt: !!l.compare, eyebrow: 'How it works', title: l.stepsTitle, inner: stepList(l.steps, l.steps.length === 4) }) : '',
-    l.prose ? `  <section class="section" aria-label="More detail"><div class="wrap"><div class="prose reveal">${l.prose}</div></div></section>` : '',
-    offerBand(),
-    section({ id: 'faq', alt: true, eyebrow: 'FAQ', title: l.faqTitle || 'Common questions', inner: faqBlock(l.faqs) }),
-    section({ id: 'related', eyebrow: 'Keep exploring', title: 'Related pages', inner: `${chips(l.related)}${l.posts ? `<div class="also"><h3 class="also-title">Guides</h3>${postGrid(relatedPosts(l.posts))}</div>` : ''}` }),
-  ].filter(Boolean).join('\n\n');
-  emit(path, renderPage({ path, title: l.title, description: l.description, crumbs: crumbList, body, faqs: l.faqs,
+  const crumbList = [[l.short, path]];
+  const pains = landingExtras[path];
+  if (!pains) throw new Error(`extras.mjs has no landing ${path}`);
+  const body = trialPage({ path, crumbs: crumbList, eyebrow: l.compare ? 'Switch and try it free for 30 days' : '30-day free trial · set up with you', h1Lead: l.h1Lead, h1Accent: l.h1Accent, lede: esc(l.lede),
+    pains, gains: [...l.answerPoints, ONE_SYSTEM].slice(0, 4), rows: l.rows, rowsTitle: l.rowsTitle, rowsEyebrow: l.rowsEyebrow, compare: l.compare,
+    steps: l.steps, stepsTitle: l.stepsTitle, prose: l.prose ? `<div class="answer"><p class="answer-title">${esc(l.answerTitle)}</p><p>${l.answer}</p></div>${l.prose}` : null,
+    faqs: [{ q: l.answerTitle, a: l.answer }, ...l.faqs].filter((f, i, a) => a.findIndex((g) => g.q === f.q) === i), faqTitle: l.faqTitle, related: l.related, postSlugs: l.posts, type: LANDING_TYPE[path] });
+  const faqs = [{ q: l.answerTitle, a: l.answer }, ...l.faqs].filter((f, i, a) => a.findIndex((g) => g.q === f.q) === i);
+  emit(path, renderPage({ path, title: l.title, description: l.description, crumbs: crumbList, body, faqs, bodyClass: 'page-landing', foot: stickyCta,
     extraLd: l.compare ? [] : [softwareLd(`Qelvix ERP: ${l.short}`, l.description, urlOf(path))] }), l.priority || 0.8);
 }
+{
+  // The free trial page uses the same conversion layout.
+  const path = 'free-trial';
+  const faqs = generalFaqs.filter((f) => /trial|cost|import|phone|data safe/i.test(f.q));
+  const body = trialPage({ path, crumbs: [['Free trial', path]], eyebrow: 'Free for 30 days · no card', h1Lead: 'Try Qelvix free', h1Accent: 'for 30 days.', formTitle: 'Claim your 30 days free',
+    lede: 'Run your real jobs, bills and staff on Qelvix for a month. We set it up for your business and help you load your data. No card needed.',
+    rowsEyebrow: 'What you can try', rowsTitle: 'Everything is switched on for your trial.',
+    rows: [
+      { title: 'Job cards, bookings and live status', text: 'Open jobs, assign technicians or stylists, and send customers a no-login status link.', points: ['<a href="/modules/jobcards">Job cards</a> from intake to delivery', 'Bookings and estimates', '<a href="/platform/whatsapp-updates">WhatsApp updates</a> to customers'] },
+      { title: 'GST billing, stock and purchasing', text: 'Turn finished work into GST invoices and keep stock right without counting at night.', points: ['<a href="/modules/invoices">GST invoices</a> with e-invoice and e-way bill', '<a href="/modules/inventory">Stock</a> with low-stock alerts', 'Purchase orders and vendors'] },
+      { title: 'Staff, payroll and accounts', text: 'Attendance, salaries with PF and ESI, and accounts that post themselves.', points: ['<a href="/modules/payroll">Payroll</a> and payslips', 'Staff self-service portal', '<a href="/modules/accounting">Accounting</a> and reports'] },
+    ],
+    faqs, faqTitle: 'Free trial questions', related: [['Pricing', '/pricing'], ['All modules', '/modules'], ['All industries', '/industries'], ['Contact', '/contact']] });
+  emit(path, renderPage({ path, title: 'Start Your 30-Day Free Trial of Qelvix ERP', description: 'Try Qelvix ERP free for 30 days: job cards, GST billing, inventory, payroll and WhatsApp updates, set up for your business. No card needed.',
+    crumbs: [['Free trial', path]], body, faqs, bodyClass: 'page-landing', foot: stickyCta }), 0.9);
+}
 
-// ---- Blog
+// ---- Blog: featured guide, topic filter and the grid. Posts keep the reading layout with a sticky side card.
 {
   const path = 'blog';
   const tags = [...new Set(posts.map((p) => p.tag))];
+  const [lead, ...rest] = posts;
   const body = [
-    hero({ crumbs: [['Blog', path]], eyebrow: 'Blog and guides', h1Lead: 'Practical guides for', h1Accent: 'Indian service businesses.',
-      lede: 'Formats, checklists and how-tos for garages, car washes, salons and clinics: how to run the shop floor, bill correctly and bring customers back.', note: false, second: { label: 'Contact us', href: '/contact' } }),
-    section({ id: 'posts', alt: true, eyebrow: `${posts.length} guides`, title: 'Latest guides', sub: `Topics: ${tags.map(esc).join(', ')}.`, inner: postGrid(posts) }),
-    offerBand(),
+    hero({ crumbs: [['Blog', path]], variant: 'center', eyebrow: 'Blog and guides', h1Lead: 'Practical guides for', h1Accent: 'Indian service businesses.',
+      lede: 'Formats, checklists and how-tos for garages, car washes, salons and clinics: how to run the shop floor, bill correctly and bring customers back.', buttons: false, note: false }),
+    `  <section class="section section-tight" aria-labelledby="featured-title">
+    <div class="wrap">
+      <a class="post-featured reveal" data-reveal="scale" href="/blog/${lead.slug}">
+        <span class="post-featured-art" aria-hidden="true"><span class="post-featured-icon">${icon('clipboard')}</span><span class="post-featured-lines"><i></i><i></i><i></i><i></i></span></span>
+        <span class="post-featured-copy">
+          <span class="post-tag">Featured · ${esc(lead.tag)}</span>
+          <h2 id="featured-title">${esc(lead.title)}</h2>
+          <p>${esc(lead.excerpt)}</p>
+          <span class="module-link">Read the guide ${arrow}</span>
+        </span>
+      </a>
+    </div>
+  </section>`,
+    `  <section class="section section-alt" id="posts" aria-labelledby="posts-title">
+    <div class="wrap">
+      <div class="blog-head reveal">
+        <h2 id="posts-title">All guides</h2>
+        <div class="topic-filter" role="group" aria-label="Filter by topic" data-topic-filter>
+          <button class="chip" type="button" aria-pressed="true" data-topic="">All</button>
+          ${tags.map((t) => `<button class="chip" type="button" aria-pressed="false" data-topic="${esc(t)}">${esc(t)}</button>`).join('\n          ')}
+        </div>
+      </div>
+      <div class="post-grid reveal-group" data-topic-grid>
+${rest.map((p, i) => postCard(p, i).replace('<a class="post-card"', `<a class="post-card" data-topic="${esc(p.tag)}"`)).join('\n')}
+      </div>
+    </div>
+  </section>`,
+    endCta({ title: 'Put these guides to work.', text: 'Qelvix runs job cards, GST billing, reminders and payroll for you. Try it free for 30 days. Pricing is quoted for the modules you choose.' }),
   ].join('\n\n');
-  emit(path, renderPage({ path, title: 'Blog: Garage, Car Wash, Salon & Clinic Business Guides | Qelvix', description: 'Free guides for Indian service businesses: vehicle job card format, garage GST invoice format, starting a car wash, salon commission and more.', crumbs: [['Blog', path]], body,
+  emit(path, renderPage({ path, title: 'Blog: Garage, Car Wash, Salon & Clinic Business Guides | Qelvix', description: 'Free guides for Indian service businesses: vehicle job card format, garage GST invoice format, starting a car wash, salon commission and more.', crumbs: [['Blog', path]], body, bodyClass: 'page-blog',
     extraLd: [{ '@type': 'Blog', '@id': `${SITE}/blog#blog`, name: 'Qelvix blog', url: `${SITE}/blog`, publisher: ORG, blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: `${SITE}/blog/${p.slug}`, datePublished: p.date })) }] }), 0.7);
 }
 for (const p of posts) {
@@ -560,7 +966,8 @@ for (const p of posts) {
   const minutes = Math.max(3, Math.round(words / 200));
   const more = posts.filter((o) => o.slug !== p.slug).slice(0, 3);
   const body = [
-    `  <section class="hero page-hero" aria-labelledby="hero-title">
+    `  <div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>
+  <section class="hero page-hero post-hero" aria-labelledby="hero-title">
     <div class="wrap">
       ${crumbNav([['Blog', 'blog'], [p.short || p.title, path]])}
       <p class="eyebrow">${esc(p.tag)}</p>
@@ -569,35 +976,39 @@ for (const p of posts) {
       <p class="prose-meta"><span>By the Qelvix team</span><span>Published <time datetime="${p.date}">${new Date(p.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</time></span><span>${minutes} min read</span></p>
     </div>
   </section>`,
-    `  <section class="section section-alt" aria-label="Article">
+    `  <section class="section section-alt post-body" aria-label="Article">
     <div class="wrap layout-aside">
       <article class="prose">
         <div class="answer"><p class="answer-title">Quick answer</p><p>${p.answer}</p></div>
 ${p.body}
       </article>
       <aside class="aside-card" aria-label="Try Qelvix">
-        <h2>${esc(p.asideTitle || 'Run this in Qelvix')}</h2>
-        <p>${esc(p.asideText || 'Qelvix ERP does this for you, with WhatsApp updates for your customers. Try it free for 30 days.')}</p>
-        <button class="pill pill-accent js-open-demo" data-intent="trial" type="button">Start free trial</button>
-        <a class="pill pill-outline" href="${p.cta.href}">${esc(p.cta.label)}</a>
         ${toc ? `<nav class="toc" aria-label="On this page"><p>On this page</p><ol>${toc}</ol></nav>` : ''}
+        <div class="aside-try">
+          <h2>${esc(p.asideTitle || 'Run this in Qelvix')}</h2>
+          <p>${esc(p.asideText || 'Qelvix ERP does this for you, with WhatsApp updates for your customers. Try it free for 30 days.')}</p>
+          <button class="pill pill-accent js-open-demo" data-intent="trial" type="button">Start free trial</button>
+          <a class="pill pill-outline" href="${p.cta.href}">${esc(p.cta.label)}</a>
+        </div>
       </aside>
     </div>
   </section>`,
-    p.faqs ? section({ id: 'faq', eyebrow: 'FAQ', title: 'Common questions', inner: faqBlock(p.faqs) }) : '',
-    section({ id: 'more', alt: !p.faqs ? false : true, eyebrow: 'Keep reading', title: 'More guides', inner: postGrid(more) }),
+    p.faqs ? faqSplit(p.faqs, 'Common questions') : '',
+    section({ id: 'more', alt: !!p.faqs, eyebrow: 'Keep reading', title: 'More guides', inner: postGrid(more) }),
+    endCta({ title: 'Stop doing this by hand.', text: 'Qelvix runs it for you, with WhatsApp updates for your customers. Try it free for 30 days. Pricing is quoted for the modules you choose.', second: { label: p.cta.label, href: p.cta.href } }),
   ].filter(Boolean).join('\n\n');
-  emit(path, renderPage({ path, title: p.seoTitle || p.title, description: p.description, crumbs: [['Blog', 'blog'], [p.short || p.title, path]], body, faqs: p.faqs, ogType: 'article',
+  emit(path, renderPage({ path, title: p.seoTitle || p.title, description: p.description, crumbs: [['Blog', 'blog'], [p.short || p.title, path]], body, faqs: p.faqs, ogType: 'article', bodyClass: 'page-post',
     head: `<meta property="article:published_time" content="${p.date}">\n`,
     extraLd: [{ '@type': 'BlogPosting', '@id': `${urlOf(path)}#article`, headline: p.title, description: p.description, datePublished: p.date, dateModified: p.date, inLanguage: 'en-IN',
       author: { '@type': 'Organization', name: 'Qelvix', url: `${SITE}/` }, publisher: ORG, mainEntityOfPage: { '@id': `${urlOf(path)}#webpage` }, image: `${SITE}/branding/og-image.png`, wordCount: words, keywords: p.keywords }] }), 0.6);
 }
 
 // ---- Company and legal pages
-const blocks = { hero, section, answerBox, cardGrid, featureRows, stepList, faqBlock, chips, offerBand, postGrid, esc, icon, check, arrow, generalFaqs, industries, modules, landings };
+const blocks = { hero, section, splitSection, answerBox, cardGrid, featureRows, stepList, faqBlock, faqSplit, chips, offerBand, postGrid, bento, zigzag, tiles, timeline, versus, factStrip, linkCols, endCta, leadForm, trustFacts, esc, icon, check, arrow, generalFaqs, industries, modules, landings };
 for (const pg of pages) {
+  if (pg.path === 'free-trial') continue; // built above with the landing layout
   const body = pg.body(blocks);
-  emit(pg.path, renderPage({ path: pg.path, title: pg.title, description: pg.description, crumbs: pg.crumbs, body, faqs: pg.faqs, noindex: pg.noindex, extraLd: pg.extraLd || [] }), pg.noindex ? null : (pg.priority || 0.6));
+  emit(pg.path, renderPage({ path: pg.path, title: pg.title, description: pg.description, crumbs: pg.crumbs, body, faqs: pg.faqs, noindex: pg.noindex, extraLd: pg.extraLd || [], bodyClass: `page-${pg.kind || 'company'}` }), pg.noindex ? null : (pg.priority || 0.6));
 }
 
 /* ------------------------------------------------------------------ write */

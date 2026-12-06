@@ -47,7 +47,7 @@
 <link rel="stylesheet" href="/site.css">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0" rel="stylesheet">
 </head>
-<body class="home">
+<body class="home page-module">
 <a class="skip-link" href="#main">Skip to main content</a>
 
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
@@ -97,12 +97,122 @@
     </a>
 
     <nav class="primary-nav" id="primaryNav" aria-label="Primary">
-      <a href="/industries">Industries</a>
-      <a href="/modules" aria-current="page">Modules</a>
-      <a href="/platform">Platform</a>
-      <a href="/pricing">Pricing</a>
-      <a href="/blog">Blog</a>
-      <a href="/contact">Contact</a>
+      <!-- The menus between these markers are written by scripts/build-site.mjs. -->
+      <!-- nav:start -->
+        <div class="nav-item">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-industries">Industries<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button>
+          <div class="nav-menu" id="menu-industries">
+            <div class="nav-menu-intro">
+              <p class="nav-menu-title">Built for your trade</p>
+              <p>One platform with a setup for each kind of business.</p>
+              <a class="nav-menu-all" href="/industries">All industries <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="nav-group">
+              <p class="nav-group-title">Industries</p>
+              <ul>
+                <li><a class="nav-link" href="/industries/garage"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg></span>Garages &amp; workshops</a></li>
+                <li><a class="nav-link" href="/industries/automotive"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg></span>Automotive businesses</a></li>
+                <li><a class="nav-link" href="/industries/car-wash"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg></span>Car wash &amp; detailing</a></li>
+                <li><a class="nav-link" href="/industries/doctor-clinic"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-medical"/></svg></span>Doctor clinics</a></li>
+                <li><a class="nav-link" href="/industries/salon-beauty-parlour"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-scissors"/></svg></span>Salons &amp; beauty parlours</a></li>
+                <li><a class="nav-link" href="/industries/retail-showroom"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-package"/></svg></span>Retail &amp; showrooms</a></li>
+                <li><a class="nav-link" href="/industries/logistics"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-truck"/></svg></span>Logistics companies</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-product" data-current="true">Product<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button>
+          <div class="nav-menu nav-menu-wide" id="menu-product">
+            <div class="nav-menu-intro">
+              <p class="nav-menu-title">Fifteen connected modules</p>
+              <p>Switch on what you need today and add the rest as you grow.</p>
+              <a class="nav-menu-all" href="/modules">All modules <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="nav-group">
+              <p class="nav-group-title">Popular modules</p>
+              <ul>
+                <li><a class="nav-link" href="/modules/jobcards"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard"/></svg></span>Job cards</a></li>
+                <li><a class="nav-link" href="/modules/invoices"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-receipt"/></svg></span>Invoicing and billing</a></li>
+                <li><a class="nav-link" href="/modules/inventory"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-package"/></svg></span>Inventory and warranties</a></li>
+                <li><a class="nav-link" href="/modules/payroll"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-users"/></svg></span>Payroll and HR</a></li>
+                <li><a class="nav-link" href="/modules/accounting"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-landmark"/></svg></span>Accounting</a></li>
+                <li><a class="nav-link" href="/modules/tracking"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg></span>Live vehicle tracking</a></li>
+                <li><a class="nav-link" href="/modules/customers"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-users"/></svg></span>Customers and vehicles</a></li>
+                <li><a class="nav-link" href="/modules/reports"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg></span>Reports and BI</a></li>
+              </ul>
+            </div>
+            <div class="nav-group">
+              <p class="nav-group-title">Platform</p>
+              <ul>
+                <li><a class="nav-link" href="/platform"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg></span>Platform overview</a></li>
+                <li><a class="nav-link" href="/platform/whatsapp-updates"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg></span>WhatsApp customer updates</a></li>
+                <li><a class="nav-link" href="/platform/multi-branch"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg></span>Multi-branch management</a></li>
+                <li><a class="nav-link" href="/platform/cloud-and-mobile"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></span>Cloud and mobile access</a></li>
+                <li><a class="nav-link" href="/platform/security"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-checks"/></svg></span>Security and access control</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-solutions">Solutions<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button>
+          <div class="nav-menu nav-menu-wide" id="menu-solutions">
+            <div class="nav-menu-intro">
+              <p class="nav-menu-title">Start free for 30 days</p>
+              <p>Software for the job you search for, set up with you.</p>
+              <a class="nav-menu-all" href="/free-trial">Start free trial <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="nav-group">
+              <p class="nav-group-title">Solutions</p>
+              <ul>
+                <li><a class="nav-link" href="/garage-billing-software"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-receipt"/></svg></span>Garage billing software</a></li>
+                <li><a class="nav-link" href="/job-card-software"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard"/></svg></span>Job card software</a></li>
+                <li><a class="nav-link" href="/two-wheeler-service-center-software"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg></span>Two-wheeler service centre software</a></li>
+                <li><a class="nav-link" href="/vehicle-service-reminder-software"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg></span>Vehicle service reminders</a></li>
+                <li><a class="nav-link" href="/car-detailing-software"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span>Car detailing software</a></li>
+                <li><a class="nav-link" href="/salon-billing-software"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-scissors"/></svg></span>Salon billing software</a></li>
+                <li><a class="nav-link" href="/erp-for-small-business"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg></span>ERP for small business</a></li>
+              </ul>
+            </div>
+            <div class="nav-group">
+              <p class="nav-group-title">Compare</p>
+              <ul>
+                <li><a class="nav-link" href="/compare/garageplug-alternative"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-checks"/></svg></span>GaragePlug alternative</a></li>
+                <li><a class="nav-link" href="/compare/autorox-alternative"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-checks"/></svg></span>Autorox alternative</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-resources">Resources<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button>
+          <div class="nav-menu nav-menu-wide" id="menu-resources">
+            <div class="nav-menu-intro">
+              <p class="nav-menu-title">Guides and answers</p>
+              <p>Formats, checklists and how-tos for service businesses.</p>
+              <a class="nav-menu-all" href="/blog">Read the blog <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="nav-group">
+              <p class="nav-group-title">Popular guides</p>
+              <ul>
+                <li><a class="nav-link" href="/blog/job-card-format-for-vehicle-service"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard"/></svg></span>Vehicle job card format</a></li>
+                <li><a class="nav-link" href="/blog/garage-gst-invoice-format"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard"/></svg></span>Garage GST invoice format</a></li>
+                <li><a class="nav-link" href="/blog/how-to-start-a-car-wash-business-in-india"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard"/></svg></span>Start a car wash business</a></li>
+                <li><a class="nav-link" href="/blog/how-to-increase-garage-profit"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard"/></svg></span>Increase garage profit</a></li>
+              </ul>
+            </div>
+            <div class="nav-group">
+              <p class="nav-group-title">Company</p>
+              <ul>
+                <li><a class="nav-link" href="/blog"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard"/></svg></span>Blog and guides</a></li>
+                <li><a class="nav-link" href="/faq"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg></span>FAQ</a></li>
+                <li><a class="nav-link" href="/about"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-users"/></svg></span>About us</a></li>
+                <li><a class="nav-link" href="/contact"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></span>Contact</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <a class="nav-plain" href="/pricing">Pricing</a>
+        <!-- nav:end -->
       <button class="pill pill-accent nav-menu-cta js-open-demo" data-intent="trial" type="button">Start free trial</button>
     </nav>
 
@@ -123,9 +233,9 @@
 
 <main id="main">
 
-  <section class="hero page-hero" aria-labelledby="hero-title">
+  <section class="hero page-hero page-hero-center" aria-labelledby="hero-title">
     <div class="wrap">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/modules">Modules</a><span aria-hidden="true">/</span><span aria-current="page">Enquiries, bookings and estimates</span></nav>
+      <div class="page-hero-copy"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/modules">Modules</a><span aria-hidden="true">/</span><span aria-current="page">Enquiries, bookings and estimates</span></nav>
       <p class="eyebrow">Enquiries, bookings and estimates</p>
       <h1 id="hero-title">Turn enquiries into bookings <span class="accent">and estimates into jobs.</span></h1>
       <p class="lede">Log every walk-in, call and WhatsApp enquiry, follow up on time, book a slot when a bay is free, and send an estimate the customer approves.</p>
@@ -133,18 +243,8 @@
         <button class="pill pill-accent pill-lg js-open-demo" data-intent="trial" type="button">Start 30-day free trial</button>
         <button class="pill pill-outline pill-lg js-open-demo" type="button">Request a demo</button>
       </div>
-      <p class="hero-note"><strong>30 days free.</strong> Pricing is quoted for your setup: <a class="accent" href="/pricing">contact us for pricing</a>.</p>
-    </div>
-  </section>
-
-  <section class="section section-alt" id="demo" aria-labelledby="demo-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">See it</p>
-        <h2 id="demo-title">See enquiries, bookings and estimates in Qelvix</h2>
-        
       </div>
-      <div class="module-demo-frame reveal">
+      <div class="module-demo-frame product-shot reveal" data-reveal="scale">
         <div class="module-shell">
           <div class="module-sidebar" id="modSidebar" aria-label="Sample screens"><button type="button" class="module-sidebar-item active" aria-pressed="true" data-feature-id="enquiries"><span class="material-symbols-outlined" aria-hidden="true">phone_in_talk</span>Enquiries</button><button type="button" class="module-sidebar-item" aria-pressed="false" data-feature-id="bookings"><span class="material-symbols-outlined" aria-hidden="true">event_available</span>Bookings</button><button type="button" class="module-sidebar-item" aria-pressed="false" data-feature-id="baycapacity"><span class="material-symbols-outlined" aria-hidden="true">speed</span>Bay Availability</button><button type="button" class="module-sidebar-item" aria-pressed="false" data-feature-id="estimates"><span class="material-symbols-outlined" aria-hidden="true">request_quote</span>Estimates</button></div>
           <div class="module-panel">
@@ -165,11 +265,13 @@
   </section>
 
   <section class="section section-tight" aria-label="In short">
-    <div class="wrap"><div class="answer">
+    <div class="wrap answer-split">
+      <div class="reveal" data-reveal="left"><div class="answer">
         <p class="answer-title">What does this module do?</p>
         <p>It covers everything before the job card: the enquiry and its follow-up, the booking for a time slot, bay availability for that day, and the estimate. Approved estimates become jobs without retyping.</p>
-        <ul><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Enquiry source and follow-up date</li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Bookings with bay availability</li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Estimates: draft, sent, approved</li></ul>
       </div></div>
+      <ul class="icon-list reveal-group"><li style="--i:0"><span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span><span>Enquiry source and follow-up date</span></li><li style="--i:1"><span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span><span>Bookings with bay availability</span></li><li style="--i:2"><span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span><span>Estimates: draft, sent, approved</span></li></ul>
+    </div>
   </section>
 
   <section class="section section-alt" id="features" aria-labelledby="features-title">
@@ -179,17 +281,23 @@
         <h2 id="features-title">No lead left behind</h2>
         
       </div>
-      <div class="feature-rows">
-        <div class="feature-row reveal">
-          <div><h3>Enquiries</h3><p>Know where customers come from and who to call back.</p></div>
+      <div class="tiles reveal-group">
+        <div class="tile" style="--i:0">
+          <span class="tile-num" aria-hidden="true">01</span>
+          <h3>Enquiries</h3>
+          <p>Know where customers come from and who to call back.</p>
           <ul class="module-points"><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Source: walk-in, WhatsApp, website</span></li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Interested-in and follow-up date</span></li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Open, follow-up due, converted</span></li></ul>
         </div>
-        <div class="feature-row reveal">
-          <div><h3>Bookings</h3><p>Spread the day across your bays.</p></div>
+        <div class="tile" style="--i:1">
+          <span class="tile-num" aria-hidden="true">02</span>
+          <h3>Bookings</h3>
+          <p>Spread the day across your bays.</p>
           <ul class="module-points"><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Upcoming slots by day</span></li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Bay utilisation for the day</span></li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Booking turns into a job card</span></li></ul>
         </div>
-        <div class="feature-row reveal">
-          <div><h3>Estimates</h3><p>Quote clearly, then do the work.</p></div>
+        <div class="tile" style="--i:2">
+          <span class="tile-num" aria-hidden="true">03</span>
+          <h3>Estimates</h3>
+          <p>Quote clearly, then do the work.</p>
           <ul class="module-points"><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Estimate number, vehicle and amount</span></li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Draft, sent and approved status</span></li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Ready service catalogue to pick from</span></li></ul>
         </div>
       </div>
@@ -198,49 +306,28 @@
 
   <section class="section" id="used-by" aria-labelledby="used-by-title">
     <div class="wrap">
-      <div class="section-head reveal">
+      <div class="section-head reveal center">
         <p class="eyebrow">Who uses it</p>
         <h2 id="used-by-title">Who uses the enquiries, bookings and estimates module</h2>
         
       </div>
-      <ul class="chip-list">
-        <li><a class="chip" href="/industries/garage">Garages &amp; workshops</a></li>
-        <li><a class="chip" href="/industries/automotive">Automotive businesses</a></li>
-        <li><a class="chip" href="/industries/car-wash">Car wash &amp; detailing</a></li>
-      </ul>
+      <div class="used-by reveal-group"><a class="used-by-item" href="/industries/garage" style="--i:0"><span class="module-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg></span>Garages &amp; workshops</a><a class="used-by-item" href="/industries/automotive" style="--i:1"><span class="module-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg></span>Automotive businesses</a><a class="used-by-item" href="/industries/car-wash" style="--i:2"><span class="module-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg></span>Car wash &amp; detailing</a></div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="offer-title">
-    <div class="wrap">
-      <div class="offer reveal">
-        <div>
-          <p class="eyebrow">Free trial</p>
-          <h2 id="offer-title">Try it free for 30 days. Pricing quoted for your setup.</h2>
-          <p>We set up Qelvix for your business and you use it free for 30 days. After that it is a monthly subscription for the modules you choose. Contact us for pricing any time.</p>
-          <div class="cta-row">
-            <button class="pill pill-accent pill-lg js-open-demo" data-intent="trial" type="button">Start free trial</button>
-            <a class="pill pill-outline pill-lg" href="/pricing">Contact for pricing</a>
-          </div>
-        </div>
-        <ul class="offer-list">
-          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>30 days free, full access</li>
-          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Setup and data import help</li>
-          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>WhatsApp customer updates included</li>
-          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Works on phone, tablet and computer</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-alt" id="faq" aria-labelledby="faq-title">
-    <div class="wrap">
-      <div class="section-head reveal">
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap split-sticky">
+      <div class="split-head reveal" data-reveal="left">
         <p class="eyebrow">FAQ</p>
         <h2 id="faq-title">Enquiries, bookings and estimates: common questions</h2>
         
+        <div class="split-ask">
+          <p>Still have a question?</p>
+          <a class="pill pill-outline" href="https://wa.me/919947919201" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>Ask on WhatsApp</a>
+        </div>
       </div>
-      <div class="faq reveal">
+      <div class="split-body">
+      <div class="faq reveal-group">
         <details>
           <summary>Can customers book from a WhatsApp reminder?<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary>
           <div class="faq-answer"><p>Yes. Service reminders on WhatsApp carry a Book button so the customer can pick a slot.</p></div>
@@ -254,52 +341,46 @@
           <div class="faq-answer"><p><a href="/pricing">Contact us for pricing</a>. Try it free for 30 days.</p></div>
         </details>
       </div>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="related" aria-labelledby="related-title">
+  <section class="section section-alt section-tight" id="related" aria-labelledby="related-title">
     <div class="wrap">
       <div class="section-head reveal">
         <p class="eyebrow">Connected modules</p>
         <h2 id="related-title">Works with the rest of Qelvix</h2>
         
       </div>
-      <ul class="chip-list">
-        <li><a class="chip" href="/modules/jobcards">Job cards</a></li>
-        <li><a class="chip" href="/modules/customers">Customers and vehicles</a></li>
-      </ul><div class="also"><h3 class="also-title">Other modules</h3><ul class="chip-list">
-        <li><a class="chip" href="/modules/jobcards">Job cards</a></li>
-        <li><a class="chip" href="/modules/customers">Customers and vehicles</a></li>
-        <li><a class="chip" href="/modules/tracking">Live vehicle tracking</a></li>
-        <li><a class="chip" href="/modules/invoices">Invoicing and billing</a></li>
-        <li><a class="chip" href="/modules/inventory">Inventory and warranties</a></li>
-        <li><a class="chip" href="/modules/purchasing">Purchasing and vendors</a></li>
-        <li><a class="chip" href="/modules/payroll">Payroll and HR</a></li>
-        <li><a class="chip" href="/modules/employeeportal">Employee self-service</a></li>
-        <li><a class="chip" href="/modules/accounting">Accounting</a></li>
-        <li><a class="chip" href="/modules/reports">Reports and BI</a></li>
-        <li><a class="chip" href="/modules/assets">Asset management</a></li>
-        <li><a class="chip" href="/modules/marketing">Marketing and reminders</a></li>
-        <li><a class="chip" href="/modules/delivery">Delivery</a></li>
-        <li><a class="chip" href="/modules/security">Security and multi-tenancy</a></li>
-      </ul></div>
+      <div class="link-cols reveal-group">
+        <div class="link-col" style="--i:0">
+          <h3>Related</h3>
+          <ul><li><a href="/modules/jobcards">Job cards<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li><li><a href="/modules/customers">Customers and vehicles<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li></ul>
+        </div>
+        <div class="link-col" style="--i:1">
+          <h3>Front desk modules</h3>
+          <ul><li><a href="/modules/customers">Customers and vehicles<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li><li><a href="/modules/tracking">Live vehicle tracking<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li><li><a href="/modules/marketing">Marketing and reminders<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li></ul>
+        </div>
+        <div class="link-col" style="--i:2">
+          <h3>Platform</h3>
+          <ul><li><a href="/platform/whatsapp-updates">WhatsApp customer updates<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li><li><a href="/platform/multi-branch">Multi-branch management<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li><li><a href="/platform/cloud-and-mobile">Cloud and mobile access<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li><li><a href="/platform/security">Security and access control<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li></ul>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="cta" id="contact" aria-labelledby="cta-title">
+  <section class="end-cta-section" aria-labelledby="end-cta-title">
     <div class="wrap">
-      <h2 id="cta-title">Try Qelvix free for 30 days.</h2>
-      <p class="cta-sub">Tell us about your business and we'll set up the modules that fit. Pricing is quoted for your setup: contact us and we'll send it. No generic demo, no sales runaround.</p>
-      <div class="cta-actions">
-        <button class="pill pill-ink pill-lg js-open-demo" data-intent="trial" id="openDemoForm" type="button">Start free trial</button>
-        <button class="pill pill-ink-outline pill-lg js-open-demo" type="button">Request a demo</button>
-        <a class="pill pill-ink-outline pill-lg" id="talkToUsLink" href="https://wa.me/919947919201" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>Talk to us on WhatsApp</a>
-        <a class="pill pill-ink-outline pill-lg" href="#contact" data-contact-email><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>Email us</a>
+      <div class="end-cta reveal" data-reveal="scale">
+        <div>
+          <h2 id="end-cta-title">Try enquiries, bookings and estimates free for 30 days.</h2>
+          <p>Start your 30-day free trial. We set it up with you and help you load your data. Pricing is quoted for the modules you choose.</p>
+        </div>
+        <div class="end-cta-actions">
+          <button class="pill pill-ink pill-lg js-open-demo" data-intent="trial" type="button">Start 30-day free trial</button>
+          <a class="pill pill-ink-outline pill-lg" href="/contact">Talk to us</a>
+        </div>
       </div>
-      <p class="cta-phones">
-        <a href="tel:+919947919201"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>+91 99479 19201</a>
-        <a href="tel:+919744735749"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>+91 97447 35749</a>
-      </p>
     </div>
   </section>
 
@@ -511,8 +592,37 @@
   }
   navToggle.addEventListener('click', () => setNavOpen(!navLinks.classList.contains('open')));
   navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setNavOpen(false)));
+
+  // ---- Dropdown menus ------------------------------------------------------------------------
+  // Each menu is a button (aria-expanded) and a panel. Click or Enter toggles it; on a wide screen with a mouse,
+  // hovering opens it too. Escape or a click elsewhere closes it. In the narrow layout the panels open inline.
+  const navTriggers = [...document.querySelectorAll('.nav-trigger')];
+  const hoverNav = window.matchMedia('(min-width: 1101px) and (hover: hover)');
+  function setMenu(trigger, isOpen) {
+    trigger.setAttribute('aria-expanded', String(isOpen));
+    trigger.parentElement.classList.toggle('is-open', isOpen);
+  }
+  function closeMenus(except) {
+    navTriggers.forEach(t => { if (t !== except) setMenu(t, false); });
+  }
+  navTriggers.forEach(trigger => {
+    const item = trigger.parentElement;
+    trigger.addEventListener('click', () => {
+      const isOpen = trigger.getAttribute('aria-expanded') !== 'true';
+      closeMenus(trigger);
+      setMenu(trigger, isOpen);
+    });
+    item.addEventListener('mouseenter', () => { if (hoverNav.matches) { closeMenus(trigger); setMenu(trigger, true); } });
+    item.addEventListener('mouseleave', () => { if (hoverNav.matches) setMenu(trigger, false); });
+    item.addEventListener('focusout', (e) => { if (hoverNav.matches && !item.contains(e.relatedTarget)) setMenu(trigger, false); });
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.nav-item')) closeMenus(); });
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+    if (e.key !== 'Escape') return;
+    const openTrigger = navTriggers.find(t => t.getAttribute('aria-expanded') === 'true');
+    if (openTrigger) { setMenu(openTrigger, false); openTrigger.focus(); return; }
+    if (navLinks.classList.contains('open')) {
       setNavOpen(false);
       navToggle.focus();
     }
@@ -628,6 +738,7 @@
     fTypeOther.required = false;
   });
 </script>
+<script src="/site.js" defer></script>
 <script src="/modules-data.js"></script>
 <script>
   // Sample screens for this module (modules-data.js). The first screen is in the HTML already; this makes the list clickable.

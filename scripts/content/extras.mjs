@@ -1,0 +1,141 @@
+// Page-specific extras for the redesigned layouts: the "before Qelvix" pains, the hero sample screen of each industry
+// page, the quick-facts strip, and the pains on each keyword landing page.
+//
+// Rules: pains describe common problems in the trade, not claims about competitors. Sample screens carry SAMPLE DATA
+// labels and made-up names. Facts only repeat things the product does (see /channel notes and product-facts).
+
+// Quick facts shared by most pages (all confirmed by the owner).
+export const trustFacts = [
+  ['calendar', '30 days free', 'Full access, set up with you'],
+  ['checks', 'No card needed', 'Decide after you have used it'],
+  ['users', 'Setup and import help', 'We load your customers and stock'],
+  ['chat', 'WhatsApp built in', 'Updates and reminders to customers'],
+  ['phone', 'App and browser', 'Phone, tablet and computer'],
+];
+
+export const industryExtras = {
+  garage: {
+    pains: [
+      'Paper job cards that go missing between the advisor and the bay',
+      'Parts fitted but never added to the bill',
+      'Customers calling all day to ask if the car is ready',
+      'Salaries and overtime worked out in a notebook',
+    ],
+    mock: {
+      url: 'app.qelvix.in/job-cards', title: 'Today in the workshop',
+      kpis: [['Jobs today', '14'], ['In progress', '6'], ['Ready', '4', 'ready']],
+      rows: [['KL-07 CD 2231', 'JC-1042 · Maruti Swift', 'Ready', 'ready'], ['KL-01 AB 9087', 'JC-1041 · Hyundai Creta', 'In progress', 'progress'], ['KL-05 XY 4410', 'JC-1039 · Honda City', 'Quality check', 'check']],
+      float: ['WhatsApp sent', 'Your Swift is ready for pickup.'],
+    },
+    facts: [['clipboard', 'Job cards', 'Intake to delivery'], ['pin', 'Live tracking', 'No-login status link'], ['receipt', 'GST invoices', 'e-invoice and e-way bill'], ['briefcase', 'Payroll', 'PF and ESI']],
+  },
+  automotive: {
+    pains: [
+      'Accessories and spares stock counted by hand',
+      'Service history spread across old registers',
+      'Offers sent to everyone instead of the right customers',
+      'Bills and job cards in different apps that never match',
+    ],
+    mock: {
+      url: 'app.qelvix.in/vehicles', title: 'Vehicles due this week',
+      kpis: [['Due for service', '23'], ['Booked', '9'], ['Reminders sent', '18', 'ready']],
+      rows: [['TN-09 BK 4471', 'Periodic service · 10,000 km', 'Booked', 'ready'], ['TN-22 CX 1180', 'Brake check · reminder sent', 'Waiting', 'progress'], ['TN-10 AZ 3320', 'Insurance renewal', 'Due', 'check']],
+      float: ['Booking confirmed', 'Saturday 10:30 AM, Bay 2'],
+    },
+    facts: [['wrench', 'Service catalogue', 'Ready-made, editable'], ['package', 'Spares stock', 'Low-stock alerts'], ['bell', 'Reminders', 'On WhatsApp'], ['receipt', 'GST billing', 'e-invoice ready']],
+  },
+  'car-wash': {
+    pains: [
+      'Queues at the gate with no idea which bay is free',
+      'Packages and memberships tracked on paper',
+      'Customers waiting at the counter to ask for status',
+      'Washers paid without a clear count of jobs done',
+    ],
+    mock: {
+      url: 'app.qelvix.in/wash-bays', title: 'Wash bays right now',
+      kpis: [['Washes today', '38'], ['In bays', '5'], ['Ready', '3', 'ready']],
+      rows: [['Bay 1 · KA-03 MN 5521', 'Foam wash + interior', 'Drying', 'progress'], ['Bay 2 · KA-51 PQ 0912', 'Ceramic coating, day 2', 'In progress', 'progress'], ['Bay 3 · KA-05 HJ 7781', 'Express wash', 'Ready', 'ready']],
+      float: ['Status link opened', 'Customer is checking from home'],
+    },
+    facts: [['grid', 'Bay board', 'See every bay'], ['clipboard', 'Job per vehicle', 'With photos and notes'], ['pin', 'Live status', 'No calls needed'], ['star', 'Packages', 'Loyalty and offers']],
+  },
+  'doctor-clinic': {
+    pains: [
+      'Appointment book full of crossings-out and double bookings',
+      'Patient history in files that take minutes to find',
+      'Bills written by hand at the end of a long OPD',
+      'Staff attendance and salaries in a separate register',
+    ],
+    mock: {
+      url: 'app.qelvix.in/appointments', title: 'OPD today',
+      kpis: [['Appointments', '42'], ['Waiting', '7'], ['Seen', '29', 'ready']],
+      rows: [['10:40 · Patient P-2208', 'Dr. Menon · Follow-up', 'Waiting', 'check'], ['10:50 · Patient P-1934', 'Dr. Menon · New visit', 'In consult', 'progress'], ['11:00 · Patient P-2311', 'Dr. Iyer · Review', 'Checked in', 'ready']],
+      float: ['Reminder sent', 'Appointment tomorrow at 11:00 AM'],
+    },
+    facts: [['users', 'Patient records', 'Visit history'], ['calendar', 'Appointments', 'Doctor calendar'], ['receipt', 'Clinic billing', 'Consults and pharmacy'], ['briefcase', 'Staff payroll', 'PF and ESI']],
+  },
+  'salon-beauty-parlour': {
+    pains: [
+      'Walk-ins and bookings clashing on the same chair',
+      'Stylist commission worked out at month end with a calculator',
+      'Clients forgetting the products and services they had last time',
+      'Packages and memberships that nobody can find',
+    ],
+    mock: {
+      url: 'app.qelvix.in/salon/calendar', title: 'Chairs this afternoon',
+      kpis: [['Bookings', '26'], ['In chair', '4'], ['Billed', '15', 'ready']],
+      rows: [['2:00 PM · Riya S.', 'Hair spa · Stylist Anu', 'In chair', 'progress'], ['2:30 PM · Meera K.', 'Bridal trial · Stylist Joy', 'Confirmed', 'ready'], ['3:00 PM · Walk-in', 'Haircut · First free stylist', 'Waiting', 'check']],
+      float: ['Commission updated', 'Anu: 6 services today'],
+    },
+    facts: [['calendar', 'Stylist calendar', 'Bookings and walk-ins'], ['receipt', 'Beauty POS', 'Services and products'], ['star', 'Memberships', 'Packages and loyalty'], ['briefcase', 'Commission', 'Worked out for you']],
+  },
+  'retail-showroom': {
+    pains: [
+      'Stock in the system never matches the shelf',
+      'Purchase orders and supplier bills on WhatsApp threads',
+      'Branch sales reported on phone calls at night',
+      'GST filing that starts with a pile of paper bills',
+    ],
+    mock: {
+      url: 'app.qelvix.in/inventory', title: 'Stock watch',
+      kpis: [['Items', '1,240'], ['Low stock', '12'], ['POs open', '4', 'ready']],
+      rows: [['SKU-4471 · LED TV 43"', 'Main showroom · 3 left', 'Low', 'late'], ['SKU-2210 · Mixer grinder', 'Branch 2 · 18 in stock', 'OK', 'ready'], ['SKU-3302 · Air cooler', 'PO-118 · arriving Friday', 'On order', 'progress']],
+      float: ['Reorder suggested', '12 items below minimum'],
+    },
+    facts: [['package', 'Stock', 'Across branches'], ['landmark', 'Purchasing', 'POs and vendors'], ['receipt', 'GST invoices', 'e-invoice and e-way bill'], ['grid', 'Reports', 'Sales and margins']],
+  },
+  logistics: {
+    pains: [
+      'Driver and staff attendance on paper at every depot',
+      'Payroll with trip allowances done in spreadsheets',
+      'Vehicles and assets with no service or document history',
+      'Invoices and e-way bills prepared in separate tools',
+    ],
+    mock: {
+      url: 'app.qelvix.in/attendance', title: 'Depot attendance',
+      kpis: [['Staff', '64'], ['Present', '58', 'ready'], ['On leave', '4']],
+      rows: [['Kochi depot', '22 of 24 present', 'On track', 'ready'], ['Coimbatore depot', '19 of 21 present', 'On track', 'ready'], ['Madurai depot', '17 of 19 present', '1 late', 'check']],
+      float: ['Payroll ready', 'March salaries with PF and ESI'],
+    },
+    facts: [['users', 'Attendance', 'Every depot'], ['briefcase', 'Payroll', 'PF and ESI'], ['receipt', 'Invoicing', 'e-way bill ready'], ['truck', 'Assets', 'Vehicles and documents']],
+  },
+};
+
+// "Before" pains on the keyword landing pages, plus the line that sums up the switch.
+export const landingExtras = {
+  'garage-billing-software': ['Parts fitted on the floor but missed on the bill', 'Typing every line again at the counter', 'GST invoices checked by hand before filing', 'No idea which bills are still unpaid'],
+  'job-card-software': ['Paper job cards that get oily, torn or lost', 'Technicians unsure what to do next', 'No record of who did which job', 'Customers calling for status all day'],
+  'two-wheeler-service-center-software': ['A queue of bikes at 9 AM and one register', 'Mechanics shouting job numbers across the floor', 'Service-due customers never called back', 'Spares counted at night'],
+  'vehicle-service-reminder-software': ['Service-due lists that nobody has time to call', 'Customers going to the garage down the road', 'Reminders sent from a personal phone', 'No way to see which reminder brought a booking'],
+  'car-detailing-software': ['Multi-day coating jobs tracked on a whiteboard', 'Packages and warranties written on paper', 'Customers asking for photos and status', 'Detailers paid without a job count'],
+  'salon-billing-software': ['Commission worked out at month end with a calculator', 'Bookings and walk-ins on the same chair', 'Packages that nobody can find', 'Product sales not linked to the stylist'],
+  'erp-for-small-business': ['Billing in one app, stock in another, salaries in a notebook', 'Numbers that never match at month end', 'Software built for big companies and big budgets', 'Data stuck on one computer in the office'],
+  'compare/garageplug-alternative': ['Payroll and attendance in a separate tool', 'Accounts kept in another system', 'Paying for features your garage does not use', 'Data split across apps'],
+  'compare/autorox-alternative': ['Staff, salaries and accounts outside the workshop software', 'More tools to learn for a small team', 'Data typed twice between apps', 'Paying for features your workshop does not use'],
+};
+
+export const landingIcons = {
+  'garage-billing-software': 'receipt', 'job-card-software': 'clipboard', 'two-wheeler-service-center-software': 'wrench',
+  'vehicle-service-reminder-software': 'bell', 'car-detailing-software': 'star', 'salon-billing-software': 'scissors',
+  'erp-for-small-business': 'grid', 'compare/garageplug-alternative': 'checks', 'compare/autorox-alternative': 'checks',
+};
