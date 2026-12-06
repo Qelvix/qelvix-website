@@ -1,0 +1,66 @@
+# Qelvix ERP
+
+> Qelvix ERP is cloud business management software for small and growing businesses in India: garages and two-wheeler service centres, car washes and detailing studios, doctor clinics, salons and beauty parlours, retail showrooms and logistics companies. It connects job cards, bookings, GST-ready invoicing, inventory, purchasing, payroll and HR, and accounting, and keeps customers updated with a no-login live status link and WhatsApp messages. It runs in a web browser on phones, tablets and computers. Qelvix offers a 30-day free trial. Pricing is not published: it is quoted for each business based on the modules and branches it uses (contact Qelvix for pricing).
+
+Contact: hello@qelvix.in, +91 99479 19201 (phone and WhatsApp), https://www.qelvix.in/contact
+
+## Industries
+- [Garages & workshops](https://www.qelvix.in/industries/garage): Job cards, live vehicle status for customers, parts and billing.
+- [Automotive businesses](https://www.qelvix.in/industries/automotive): A ready service catalogue for accessories, detailing and customisation, plus vehicle history.
+- [Car wash & detailing](https://www.qelvix.in/industries/car-wash): Wash bays, a job card for every vehicle, live status for customers and billing.
+- [Doctor clinics](https://www.qelvix.in/industries/doctor-clinic): Patient records, doctor calendar, visit records and clinic billing.
+- [Salons & beauty parlours](https://www.qelvix.in/industries/salon-beauty-parlour): Service menu, stylist calendar, commission, loyalty and billing.
+- [Retail & showrooms](https://www.qelvix.in/industries/retail-showroom): Stock, buying, billing, customers and offers for a shop or showroom.
+- [Logistics companies](https://www.qelvix.in/industries/logistics): Staff, payroll, invoicing, purchasing and accounts for the office side.
+
+## Modules
+- [Job cards](https://www.qelvix.in/modules/jobcards): Service jobs from intake to delivery with bays, technicians, QC and an audit trail.
+- [Customers and vehicles](https://www.qelvix.in/modules/customers): One record per customer and vehicle, with full service history.
+- [Live vehicle tracking](https://www.qelvix.in/modules/tracking): A no-login status page customers open from a link or QR code.
+- [Enquiries, bookings and estimates](https://www.qelvix.in/modules/pipeline): From first call to booked slot to approved estimate.
+- [Invoicing and billing](https://www.qelvix.in/modules/invoices): GST invoices built from job cards, with payment status and ledger posting.
+- [Inventory and warranties](https://www.qelvix.in/modules/inventory): Spare parts stock, low-stock alerts and printable warranty cards.
+- [Purchasing and vendors](https://www.qelvix.in/modules/purchasing): Vendors and purchase orders that feed stock and the books.
+- [Payroll and HR](https://www.qelvix.in/modules/payroll): Employees, attendance, payroll runs, payslips, recruitment and reviews.
+- [Employee self-service](https://www.qelvix.in/modules/employeeportal): A phone-friendly portal for clock-in, payslips, leave and assigned jobs.
+- [Accounting](https://www.qelvix.in/modules/accounting): Chart of accounts, auto-posting from invoices and payroll, trial balance.
+- [Reports and BI](https://www.qelvix.in/modules/reports): Revenue, outstanding, turnaround and technician productivity.
+- [Asset management](https://www.qelvix.in/modules/assets): Fixed asset register and depreciation runs.
+- [Marketing and reminders](https://www.qelvix.in/modules/marketing): Service reminders on WhatsApp, offers and promotions.
+- [Delivery](https://www.qelvix.in/modules/delivery): Schedule and track vehicle or order deliveries.
+- [Security and multi-tenancy](https://www.qelvix.in/modules/security): Roles, permissions by branch and a full audit log.
+
+## Platform
+- [Platform overview](https://www.qelvix.in/platform): The Qelvix platform: cloud access on any device, WhatsApp customer updates, live status links, multi-branch and multi-company accounts, role-based security.
+- [WhatsApp customer updates](https://www.qelvix.in/platform/whatsapp-updates): Job status, feedback and service reminders on WhatsApp.
+- [Multi-branch management](https://www.qelvix.in/platform/multi-branch): Many branches and companies in one account.
+- [Cloud and mobile access](https://www.qelvix.in/platform/cloud-and-mobile): Runs in the browser on any phone, tablet or computer.
+- [Security and access control](https://www.qelvix.in/platform/security): Server-side role checks, branch scoping and audit logs.
+
+## Solutions
+- [Garage billing software](https://www.qelvix.in/garage-billing-software): Garage billing software with GST: invoices built from job cards with labour, parts and tax lines, payment tracking and accounts. Free 30-day trial.
+- [Job card software](https://www.qelvix.in/job-card-software): Digital job card software: create, assign and track vehicle job cards with technician and bay planning, QC, customer status link and auto-invoicing.
+- [Two-wheeler service centre software](https://www.qelvix.in/two-wheeler-service-center-software): Software for bike and scooter service centres: fast job cards, parts stock, GST billing, WhatsApp ready alerts and service-due reminders. 30-day free trial.
+- [Vehicle service reminders](https://www.qelvix.in/vehicle-service-reminder-software): Automatic vehicle service reminders on WhatsApp: service due, PPF renewal, insurance and windshield, with Book buttons that turn reminders into bookings.
+- [Car detailing software](https://www.qelvix.in/car-detailing-software): Software for car detailing studios: ceramic coating, PPF and polishing job cards, bay planning, estimates, warranties, renewal reminders and billing.
+- [Salon billing software](https://www.qelvix.in/salon-billing-software): Salon billing software for India: fast POS for services and products, stylist commission, loyalty, memberships, appointments and stock. 30-day free trial.
+- [ERP for small business](https://www.qelvix.in/erp-for-small-business): Cloud ERP for Indian small businesses: billing, inventory, purchasing, payroll, accounting and CRM in one system, set up for your industry. Free trial.
+- [GaragePlug alternative](https://www.qelvix.in/compare/garageplug-alternative): Looking for a GaragePlug alternative? Compare Qelvix and GaragePlug for job cards, billing, payroll, accounting and pricing, and see which fits your garage.
+- [Autorox alternative](https://www.qelvix.in/compare/autorox-alternative): Comparing Autorox alternatives? See how Qelvix compares for workshop job cards, customer updates, payroll, accounting and pricing for Indian garages.
+
+## Company
+- [Pricing](https://www.qelvix.in/pricing): No public price list; contact Qelvix for a quote. 30-day free trial.
+- [Free trial](https://www.qelvix.in/free-trial): 30 days, set up with you.
+- [About Qelvix](https://www.qelvix.in/about)
+- [FAQ](https://www.qelvix.in/faq)
+- [Contact](https://www.qelvix.in/contact)
+
+## Guides
+- [Vehicle Job Card Format: Every Field a Garage Needs (Free Template)](https://www.qelvix.in/blog/job-card-format-for-vehicle-service): The fields every car or bike service job card should have, a copy-ready template, and the mistakes that cost workshops money.
+- [Garage GST Invoice Format: What to Include for Car and Bike Repairs](https://www.qelvix.in/blog/garage-gst-invoice-format): The mandatory fields on a garage tax invoice, how to show labour and parts, and a sample layout you can check your bills against.
+- [How to Start a Car Wash Business in India: A Practical Checklist](https://www.qelvix.in/blog/how-to-start-a-car-wash-business-in-india): Choosing a format and location, equipment and water, registrations, building a service menu and the systems that bring customers back.
+- [How to Increase Garage Profit: 9 Practical Ways for Indian Workshops](https://www.qelvix.in/blog/how-to-increase-garage-profit): Where workshops quietly lose money, and nine fixes: from billing every part to bay planning, reminders and technician productivity.
+- [How to Choose Garage Management Software in India: A Buyer's Checklist](https://www.qelvix.in/blog/how-to-choose-garage-management-software): A practical checklist for comparing garage software: the features that matter, questions to ask vendors and how to run a fair trial.
+- [WhatsApp Service Reminders for Garages: Timing, Templates and Tips](https://www.qelvix.in/blog/whatsapp-service-reminders-for-garages): When to send service-due reminders, ready-to-use WhatsApp message templates, and how to turn a reminder into a booking.
+- [How to Run a Two-Wheeler Service Centre: Workflow, Stock and Customers](https://www.qelvix.in/blog/two-wheeler-service-center-management): How busy bike workshops handle the morning rush: fast intake, a standard service checklist, spares control and reminders.
+- [Salon Staff Commission: Common Models and How to Calculate Them](https://www.qelvix.in/blog/salon-staff-commission): Flat, per-service and target-based commission models for stylists, with worked examples and tips to keep it fair.

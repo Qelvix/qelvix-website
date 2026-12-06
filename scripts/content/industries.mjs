@@ -1,0 +1,247 @@
+// Industry landing pages: the base facts (cards, which modules each business type switches on) live in
+// ../industries-data.mjs with their sources. This file adds the SEO copy: keyword titles, the "in short" answer,
+// the workflow, reasons, FAQs and related links. Same rule: describe only what the product does. No prices
+// (always "contact for pricing"), no invented customers, ratings or counts.
+// VERIFY marks a line that is likely true but not confirmed against the app; the PR lists them.
+import { industries as base } from '../industries-data.mjs';
+
+const extra = {
+  garage: {
+    title: 'Garage Management Software & GST Billing for Workshops | Qelvix',
+    description: 'Garage and workshop management software for India: job cards, GST billing, parts inventory, bay planning, WhatsApp updates and payroll. 30-day free trial.',
+    eyebrow: 'Garage management software',
+    h1Lead: 'Garage management software',
+    h1Accent: 'from job card to GST invoice.',
+    lede: 'Open a job card in a minute, assign the bay and technician, use parts from stock, and turn the finished job into a GST invoice without typing it again. Customers follow the job on a live link and get WhatsApp updates, so the phone stops ringing.',
+    answerTitle: 'What is garage management software?',
+    answer: 'Garage management software runs a car or bike workshop in one place: vehicle intake and job cards, technician and bay assignment, parts used, estimates, billing and customer history. Qelvix adds GST-ready invoices, parts stock with warranties, payroll for your technicians and accounting, all connected.',
+    answerPoints: ['Job cards with QC sign-off and an audit trail', 'GST line items on every invoice', 'Live status link and WhatsApp updates for customers'],
+    workflowTitle: 'One job, start to finish',
+    workflowSub: 'This is how a vehicle moves through a garage on Qelvix.',
+    workflow: [
+      { title: 'Intake', text: 'Search the customer by phone or registration number, record complaints and inspection notes, and open the job card.' },
+      { title: 'Assign and work', text: 'Pick a free bay and a technician. Labour and parts are added to the job as the work happens, and parts come out of stock.' },
+      { title: 'Quality check', text: 'A supervisor approves the work. The customer sees every status change on their live link and on WhatsApp.' },
+      { title: 'Bill and deliver', text: 'The closed job card becomes an invoice with labour, parts and GST lines. Record payment, hand over the vehicle and post to the books.' },
+    ],
+    rowsTitle: 'Why workshop owners move to Qelvix',
+    rows: [
+      { title: 'Fewer "is my car ready?" calls', text: 'Every customer gets a no-login tracking link and WhatsApp messages as the job moves.', points: ['Status by registration number or job card number', 'QR code on the job card receipt', 'Service-due reminders that turn into bookings'] },
+      { title: 'Billing that matches the job', text: 'Invoices are built from the job card, so nothing done on the floor is forgotten at the counter.', points: ['Labour, parts and GST lines from the job card', 'Paid, partial and unpaid status on every bill', 'Invoices post to the general ledger'] },
+      { title: 'Know your parts and your people', text: 'Stock goes down as parts are used, and technician time is on record.', points: ['Low-stock alerts and purchase orders', 'Printable warranty card per part sold', 'Attendance, payroll and technician productivity reports'] },
+    ],
+    faqs: [
+      { q: 'What is the best garage management software in India?', a: 'The best fit depends on what you need beyond billing. If you want job cards, bay planning, parts stock, GST billing, customer WhatsApp updates, payroll and accounts in one system, Qelvix covers all of it and you can test it on your own jobs with a 30-day free trial. Compare it with others using our <a href="/blog/how-to-choose-garage-management-software">buyer\'s checklist</a>.' },
+      { q: 'Does Qelvix create GST invoices for garages?', a: 'Yes. A closed job card becomes an invoice with labour, parts and GST tax lines, and you can print it or save it as a PDF. Payments are tracked as paid, partial or unpaid, and invoices post straight to your accounts.' },
+      { q: 'Can I use Qelvix for a two-wheeler service centre?', a: 'Yes. Job cards, bays, parts and reminders work the same for bikes and scooters as for cars. See <a href="/two-wheeler-service-center-software">two-wheeler service centre software</a>.' },
+      { q: 'Can customers check their vehicle status without calling?', a: 'Yes. Each job has a live status page that needs no login or app. Customers open it from a link or by scanning the QR code on their receipt, and they also get WhatsApp messages when the job moves.' },
+      { q: 'How much does garage software cost?', a: 'Qelvix pricing depends on the modules and number of branches you use, so we quote it for your garage. <a href="/pricing">Contact us for pricing</a>, and start with a 30-day free trial.' },
+      { q: 'Can I manage more than one workshop?', a: 'Yes. One account can hold many branches, with staff limited to the branch they work in and owners seeing everything.' },
+    ],
+    related: [['Garage billing software', '/garage-billing-software'], ['Job card software', '/job-card-software'], ['Vehicle service reminders', '/vehicle-service-reminder-software'], ['Two-wheeler service centre software', '/two-wheeler-service-center-software'], ['GaragePlug alternative', '/compare/garageplug-alternative'], ['Autorox alternative', '/compare/autorox-alternative']],
+    posts: ['job-card-format-for-vehicle-service', 'garage-gst-invoice-format', 'how-to-increase-garage-profit'],
+  },
+
+  automotive: {
+    title: 'Car Accessories Shop & Auto Service Software | Qelvix ERP',
+    description: 'Software for car accessories shops, customisation and auto service businesses: ready service catalogue, job cards, spares stock, billing and reminders.',
+    eyebrow: 'Car accessories and auto service software',
+    lede: 'Car service, accessories fitment, customisation and detailing in one system: a ready-made service catalogue, job cards, vehicle history, spares and accessories stock, billing and reminders that bring cars back.',
+    answerTitle: 'Who is the automotive setup for?',
+    answer: 'Businesses that sell and fit car accessories, do customisation, detailing or protection work alongside servicing. Qelvix starts you with ten groups of automotive services already listed, plus brands and part categories for an accessories and spares counter.',
+    answerPoints: ['Ready catalogue: accessories, electronics, detailing, wheels and tyres, sunroof and more', 'Accessories and spares stock with warranties', 'Reminders for PPF, windshield, servicing and insurance'],
+    workflowTitle: 'From enquiry to fitted and billed',
+    workflowSub: 'A typical accessories or customisation job on Qelvix.',
+    workflow: [
+      { title: 'Enquiry', text: 'Log the walk-in, call or WhatsApp enquiry with what the customer wants and set a follow-up.' },
+      { title: 'Estimate', text: 'Pick services from the ready catalogue and parts from stock. The estimate moves from draft to sent to approved.' },
+      { title: 'Job card', text: 'The approved job gets a bay and a fitter. Parts are taken from stock and the customer can follow the status.' },
+      { title: 'Invoice and remind', text: 'Bill the job, print the warranty card, and let reminders bring the car back for the next PPF check or service.' },
+    ],
+    rowsTitle: 'Built for accessories and customisation work',
+    rows: [
+      { title: 'Start with a full service list', text: 'No blank screens on day one.', points: ['Car accessories, electronics and safety', 'Detailing and protection, vehicle modification', 'Wheels and tyres, sunroof services, installation, custom packages'] },
+      { title: 'Sell from stock with warranties', text: 'Your counter and your workshop share the same stock.', points: ['Brands and part categories set up for an accessories shop', 'Low-stock alerts and purchase orders', 'A printable warranty card for each part sold'] },
+      { title: 'Bring customers back', text: 'Reminders are sent a set number of days after the last matching job.', points: ['PPF, windshield, servicing and insurance reminders', 'Offers with a valid-till date', 'Offers shown on the customer tracking page'] },
+    ],
+    faqs: [
+      { q: 'Is Qelvix suitable for a car accessories shop?', a: 'Yes. The automotive setup comes with brands and part categories for an accessories and spares counter, a service catalogue for fitment work, stock with low-stock alerts, and billing with printable warranties.' },
+      { q: 'Can I bill both products and fitting labour on one invoice?', a: 'Yes. Invoices carry parts and labour lines together, with GST lines, and are built from the job card so nothing is typed twice.' },
+      { q: 'Does it send reminders for PPF or ceramic coating renewals?', a: 'Yes. Reminder rules for PPF, windshield, servicing, insurance and offers are sent a set number of days after the vehicle\'s last matching completed job.' },
+      { q: 'How is this different from the garage setup?', a: 'It is the same platform and the same Automotive Workshop business type. This page focuses on accessories, customisation and detailing work; the <a href="/industries/garage">garage page</a> focuses on servicing and repairs.' },
+      { q: 'What does it cost?', a: 'Pricing depends on the modules and branches you use. <a href="/pricing">Contact us for pricing</a> and try it free for 30 days first.' },
+    ],
+    related: [['Car detailing software', '/car-detailing-software'], ['Job card software', '/job-card-software'], ['Vehicle service reminders', '/vehicle-service-reminder-software'], ['Garage billing software', '/garage-billing-software']],
+    posts: ['whatsapp-service-reminders-for-garages', 'how-to-increase-garage-profit', 'garage-gst-invoice-format'],
+  },
+
+  'car-wash': {
+    title: 'Car Wash Management Software in India | Qelvix ERP',
+    description: 'Car wash and detailing management software for India: wash bays, a job card per vehicle, live status links, bookings, billing, reminders and crew payroll.',
+    eyebrow: 'Car wash management software',
+    h1Lead: 'Car wash management software',
+    h1Accent: 'from drive-in to delivery.',
+    lede: 'Wash bays, a job card for every vehicle, a live status link customers check instead of calling, and billing at the counter. Your crew\'s attendance and payroll run in the same system.',
+    answerTitle: 'What does car wash software do?',
+    answer: 'Car wash software tracks each vehicle from arrival to handover, shows which wash bay is free, records the services done, bills the customer and brings them back. Qelvix does all of this, plus staff attendance and payroll, and works for wash-only, detailing and full-service studios.',
+    answerPoints: ['Wash bays with their own bay type', 'Ready list of wash, detailing and coating services', 'Live status link and WhatsApp updates'],
+    workflowTitle: 'A car through your wash, on Qelvix',
+    workflowSub: 'Each car gets its own job card, so nothing is lost when the bays are full.',
+    workflow: [
+      { title: 'Book or drive in', text: 'Take a booking for a slot, or open a job card for a walk-in by registration number.' },
+      { title: 'Assign a bay', text: 'See which wash bay is free and assign the car and crew member.' },
+      { title: 'Live status', text: 'The customer gets a link to follow the job and a WhatsApp message when the car is ready.' },
+      { title: 'Bill and remind', text: 'Bill the services done, take payment, and send a reminder when the next wash or coating check is due.' },
+    ],
+    rowsTitle: 'Why car wash owners choose Qelvix',
+    rows: [
+      { title: 'A busy Saturday under control', text: 'Bays and job cards show exactly what is waiting, washing and ready.', points: ['Wash bays shown next to general and detailing bays', 'Bay availability and utilisation', 'Bookings so the queue is spread through the day'] },
+      { title: 'Every service on the list', text: 'Pick services instead of typing them.', points: ['Exterior, steam and foam wash, engine bay cleaning', 'Interior, leather and upholstery cleaning, polishing', 'Ceramic and graphene coating, PPF, window tint'] },
+      { title: 'Customers who come back', text: 'Repeat visits are where a car wash makes its money.', points: ['Reminders a set number of days after the last wash', 'Offers with a valid-till date', 'Feedback request on WhatsApp after delivery'] },
+    ],
+    faqs: [
+      { q: 'What is the best car wash management software in India?', a: 'Look for job cards per vehicle, bay planning, a customer status link, billing and reminders in one system, at a price that fits your volume. Qelvix covers all of these and you can run your own wash on it free for 30 days before deciding.' },
+      { q: 'Can Qelvix handle detailing and ceramic coating jobs too?', a: 'Yes. The service list includes polishing, clay bar, headlight restoration, scratch removal, ceramic and graphene coating, PPF and window tint film. See <a href="/car-detailing-software">car detailing software</a>.' },
+      { q: 'Does Qelvix support car wash memberships or monthly packages?', a: 'Not as a car wash feature today. Memberships with a set number of sessions exist in the salon setup. If memberships matter to your wash, tell us during your trial.' },
+      { q: 'Can my customers see when their car is ready?', a: 'Yes. Each job has a live status page with no login, opened from a link or a QR code, and customers get a WhatsApp message when the car is ready.' },
+      { q: 'How much does car wash software cost?', a: 'We quote based on the modules and branches you use. <a href="/pricing">Contact us for pricing</a> and start with a 30-day free trial.' },
+    ],
+    related: [['Car detailing software', '/car-detailing-software'], ['Vehicle service reminders', '/vehicle-service-reminder-software'], ['Job card software', '/job-card-software'], ['WhatsApp customer updates', '/platform/whatsapp-updates']],
+    posts: ['how-to-start-a-car-wash-business-in-india', 'whatsapp-service-reminders-for-garages', 'job-card-format-for-vehicle-service'],
+  },
+
+  'doctor-clinic': {
+    title: 'Clinic Management Software for Doctors in India | Qelvix ERP',
+    description: 'Clinic management software for doctors: patient records, appointments, doctor calendar, visit records, consultation billing, pharmacy stock and payroll.',
+    eyebrow: 'Clinic management software',
+    h1Lead: 'Clinic management software',
+    h1Accent: 'from appointment to bill.',
+    lede: 'Patient records, doctor schedules, visit notes and consultation billing in one system, with pharmacy stock, staff attendance, payroll and accounts behind it.',
+    answerTitle: 'What does Qelvix do for a clinic?',
+    answer: 'Qelvix runs the front desk and back office of a doctor\'s clinic: patient profiles, appointments against each doctor\'s availability, a record of every visit, and billing for consultation and procedures. Clinics with a pharmacy counter add stock and purchasing. It is practice management and billing, not a full hospital EMR.',
+    answerPoints: ['Patient profile with allergies and chronic conditions', 'Doctor calendar and weekly availability', 'Visit record to draft invoice in one step'],
+    workflowTitle: 'A patient visit on Qelvix',
+    workflow: [
+      { title: 'Book', text: 'Pick the doctor and a free slot on the calendar for a new or returning patient.' },
+      { title: 'Check in', text: 'Open the patient\'s profile: date of birth, blood group, allergies, chronic conditions and emergency contact.' },
+      { title: 'Record the visit', text: 'The doctor notes diagnosis, medications, procedures and the consultation fee on the visit record.' },
+      { title: 'Bill', text: 'A draft invoice is created from the visit with consultation and procedure lines, and posts to your accounts.' },
+    ],
+    rowsTitle: 'Why clinics use Qelvix',
+    rows: [
+      { title: 'A calm front desk', text: 'Appointments follow each doctor\'s real hours.', points: ['Weekly availability per doctor: days and hours', 'Calendar grid to pick doctor and slot', 'Patient history on one screen'] },
+      { title: 'Billing that follows the visit', text: 'No retyping charges from a paper slip.', points: ['Consultation and procedure line items', 'Draft invoice from the visit record', 'Payment status and accounts posting'] },
+      { title: 'Pharmacy and staff in the same place', text: 'For clinics that dispense and employ.', points: ['Stock and purchasing with the Clinic + Pharmacy setup', 'Prescription items taken from stock', 'Attendance, leave and payroll for doctors and staff'] },
+    ],
+    faqs: [
+      { q: 'Is Qelvix a hospital management system?', a: 'No. Qelvix is built for doctor clinics and polyclinics that need appointments, patient records, visit notes, billing, pharmacy stock and staff payroll. It is not a full hospital information system or EMR.' },
+      { q: 'Can patients book with a specific doctor?', a: 'Yes. Each doctor has weekly availability, and the booking calendar shows only the slots when that doctor is in.' },
+      { q: 'Can I bill consultation and procedures on one invoice?', a: 'Yes. The visit record carries the consultation fee and procedures with prices, and a draft invoice is created from it.' },
+      { q: 'We have a pharmacy counter. Is that covered?', a: 'Yes. Choose the Clinic + Pharmacy setup to add stock and purchasing; prescription items are taken from stock with dosage instructions and quantity.' },
+      { q: 'How much does clinic software cost?', a: 'We quote based on the modules and branches you use. <a href="/pricing">Contact us for pricing</a>, and try it free for 30 days.' },
+    ],
+    related: [['Payroll and HR', '/modules/payroll'], ['Invoicing and billing', '/modules/invoices'], ['Inventory', '/modules/inventory'], ['Security and access control', '/platform/security']],
+    posts: [],
+  },
+
+  'salon-beauty-parlour': {
+    title: 'Salon & Beauty Parlour Software with Billing | Qelvix ERP',
+    description: 'Salon and beauty parlour software for India: appointments, stylist calendar, fast billing, commission, loyalty, memberships and stock. 30-day free trial.',
+    eyebrow: 'Salon and beauty parlour software',
+    h1Lead: 'Salon software',
+    h1Accent: 'from booking to commission.',
+    lede: 'Appointments with the right stylist, fast counter billing for services and products, stylist commission worked out from invoices, and loyalty and memberships that bring clients back. Staff attendance and payroll run alongside.',
+    answerTitle: 'What does salon software do?',
+    answer: 'Salon software books clients with stylists, bills services and retail products at the counter, keeps each client\'s service history, and calculates stylist commission. Qelvix does all of that and adds loyalty tiers, session-based memberships, product stock and payroll.',
+    answerPoints: ['Service menu with prices and durations', 'Beauty POS for services and retail products', 'Commission per stylist, optionally per service'],
+    workflowTitle: 'A client visit on Qelvix',
+    workflow: [
+      { title: 'Book', text: 'Choose the service and the stylist the client wants, at a time that stylist is working.' },
+      { title: 'Serve', text: 'The stylist sees the client\'s history: past services, notes and products used.' },
+      { title: 'Bill', text: 'Add services and retail products at the counter, apply the loyalty discount and record the payment method.' },
+      { title: 'Pay commission', text: 'Commission records are created from the invoice for each stylist and marked pending or paid.' },
+    ],
+    rowsTitle: 'Why salons and parlours choose Qelvix',
+    rows: [
+      { title: 'Billing in seconds', text: 'The Beauty POS is built for a busy counter.', points: ['Services and retail products on one bill', 'Search clients by name or phone', 'Payment method recorded on every bill'] },
+      { title: 'Commission without the notebook', text: 'Fair, visible commission keeps stylists happy.', points: ['A percentage per stylist, optionally per service', 'Created from invoices automatically', 'Pending and paid status'] },
+      { title: 'Regulars who stay regular', text: 'Rewards and packages that work.', points: ['Loyalty tiers with a discount percentage', 'Memberships with a number of sessions', 'Sessions remaining tracked per client'] },
+    ],
+    faqs: [
+      { q: 'What is the best salon billing software in India?', a: 'Choose software that bills services and products quickly, handles stylist commission and memberships, and includes customer messaging without costly add-ons. Qelvix covers these and you can try it free for 30 days. See <a href="/salon-billing-software">salon billing software</a>.' },
+      { q: 'Can Qelvix calculate stylist commission?', a: 'Yes. Set a commission percentage per stylist, optionally per service. Commission records are created from invoices and marked pending or paid. Our guide to <a href="/blog/salon-staff-commission">salon staff commission</a> explains common models.' },
+      { q: 'Does it support memberships and packages?', a: 'Yes. Sell packages of several services at one price, and memberships where a client buys a number of sessions; sessions remaining are tracked.' },
+      { q: 'Can I sell retail products and track their stock?', a: 'Yes. Retail products are billed in the Beauty POS and stock and purchasing from vendors keep the shelf counted.' },
+      { q: 'How much does salon software cost?', a: 'Pricing depends on modules and branches. <a href="/pricing">Contact us for pricing</a> and start with a 30-day free trial.' },
+    ],
+    related: [['Salon billing software', '/salon-billing-software'], ['Payroll and HR', '/modules/payroll'], ['Marketing and offers', '/modules/marketing'], ['WhatsApp customer updates', '/platform/whatsapp-updates']],
+    posts: ['salon-staff-commission'],
+  },
+
+  'retail-showroom': {
+    title: 'Retail Shop & Showroom Billing and Inventory Software | Qelvix',
+    description: 'Retail and showroom software for India: stock and low-stock alerts, purchasing, GST invoicing, customers, offers, accounting and staff payroll in one system.',
+    eyebrow: 'Retail and showroom software',
+    lede: 'Stock, buying from vendors, GST invoicing, customers and offers in one system, with accounts and staff payroll connected, for one shop or many.',
+    answerTitle: 'What does Qelvix do for a shop?',
+    answer: 'Qelvix keeps a retail shop or showroom\'s stock, purchasing, invoicing, customers and accounts in one place, and runs staff attendance and payroll. It suits showrooms and shops that want their back office connected. It is not a barcode-scanning supermarket POS.',
+    answerPoints: ['Stock with low-stock alerts', 'Vendors and purchase orders', 'Invoices post to the ledger'],
+    workflowTitle: 'From vendor to customer',
+    workflow: [
+      { title: 'Buy', text: 'Raise a purchase order to a vendor and receive the stock.' },
+      { title: 'Stock', text: 'Stock levels update and low-stock alerts warn you before you run out.' },
+      { title: 'Sell', text: 'Bill the customer with GST lines and keep their record for the next visit.' },
+      { title: 'Account', text: 'Sales and purchases post to the general ledger; reports show the business at a glance.' },
+    ],
+    rowsTitle: 'Why showrooms use Qelvix',
+    rows: [
+      { title: 'Stock you can trust', text: 'Every sale and purchase moves the count.', points: ['Catalog and stock adjustments', 'Low-stock alerts', 'Purchase orders to vendors'] },
+      { title: 'Customers you can reach', text: 'Offers that bring buyers back.', points: ['A customer record for every buyer', 'Enquiries logged with follow-ups', 'Offers with a discount and valid-till date'] },
+      { title: 'A back office that adds up', text: 'Accounts and staff in the same system.', points: ['Auto-posting from invoices and payroll', 'Trial balance and business overview report', 'Employees, attendance and payroll across branches'] },
+    ],
+    faqs: [
+      { q: 'Is Qelvix a POS for retail shops?', a: 'Qelvix handles invoicing, stock, purchasing and customers for showrooms and shops. It is not built as a high-speed barcode POS for supermarkets. If you need that, tell us about your counter during the trial.' },
+      { q: 'Can I manage stock across branches?', a: 'Yes. One account holds many branches, and staff see only the branch they work in.' },
+      { q: 'Does it make GST invoices?', a: 'Yes, invoices include tax (GST) lines and show payment status, and they post to your accounts.' },
+      { q: 'How much does it cost?', a: '<a href="/pricing">Contact us for pricing</a>; we quote for your setup. Try it free for 30 days.' },
+    ],
+    related: [['Inventory', '/modules/inventory'], ['Purchasing and vendors', '/modules/purchasing'], ['Invoicing and billing', '/modules/invoices'], ['ERP for small business', '/erp-for-small-business']],
+    posts: [],
+  },
+
+  logistics: {
+    title: 'ERP for Logistics Companies: Payroll, Billing & Accounts | Qelvix',
+    description: 'Back-office ERP for Indian logistics companies: driver and staff attendance, payroll, invoicing, purchasing, assets, accounting and reports across branches.',
+    eyebrow: 'Logistics back-office ERP',
+    lede: 'Staff attendance with branch check-in, payroll, invoicing, purchasing, fixed assets and accounting for a logistics business with one branch or many.',
+    answerTitle: 'What does Qelvix cover for logistics?',
+    answer: 'Qelvix runs the office side of a logistics company: drivers and staff, attendance, payroll, customer invoicing, purchasing, vehicles as fixed assets with depreciation, and accounts. It does not do route planning, consignment tracking or fleet GPS; use it alongside your TMS or GPS tool.',
+    answerPoints: ['Geofenced check-in per branch', 'Payroll with employee self-service', 'Asset register and depreciation runs'],
+    workflowTitle: 'The month on Qelvix',
+    workflow: [
+      { title: 'Attendance', text: 'Drivers and staff check in on their phones inside the branch radius.' },
+      { title: 'Billing', text: 'Raise invoices to customers and track what is paid.' },
+      { title: 'Payroll', text: 'Run payroll from attendance; employees view payslips themselves.' },
+      { title: 'Close the books', text: 'Invoices, payroll and depreciation post to the ledger.' },
+    ],
+    rowsTitle: 'Why logistics firms use Qelvix',
+    rows: [
+      { title: 'Staff across branches', text: 'Know who is where.', points: ['Check-in geofence per branch', 'Leave and attendance', 'Self-service on a phone'] },
+      { title: 'Money in and out', text: 'Billing and buying in one place.', points: ['Invoices with payment status', 'Vendors and purchase orders', 'Auto-posting to accounts'] },
+      { title: 'Vehicles as assets', text: 'Your fleet on the balance sheet.', points: ['Asset register', 'Depreciation runs', 'Business overview report'] },
+    ],
+    faqs: [
+      { q: 'Does Qelvix track vehicles or routes?', a: 'No. Qelvix covers staff, payroll, billing, purchasing, assets and accounts. It does not do GPS tracking, route planning or consignment tracking.' },
+      { q: 'Can drivers mark attendance from the road?', a: 'Attendance uses a check-in radius per branch, so staff check in when they are inside the branch area. Talk to us about your setup during the trial.' },
+      { q: 'How much does it cost?', a: '<a href="/pricing">Contact us for pricing</a>; we quote for your setup. Try it free for 30 days.' },
+    ],
+    related: [['Payroll and HR', '/modules/payroll'], ['Asset management', '/modules/assets'], ['Accounting', '/modules/accounting'], ['Multi-branch management', '/platform/multi-branch']],
+    posts: [],
+  },
+};
+
+export const industries = base.map((ind) => {
+  const x = extra[ind.slug];
+  if (!x) throw new Error(`content/industries.mjs has no copy for ${ind.slug}`);
+  return { ...ind, ...x };
+});
