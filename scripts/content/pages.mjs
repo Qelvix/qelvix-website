@@ -32,9 +32,15 @@ const contactLd = {
   mainEntity: { '@id': 'https://www.qelvix.in/#organization' },
 };
 
-const legalWrap = (b, html) => `  <section class="section section-alt" aria-label="Policy text">
-    <div class="wrap"><div class="prose">${html}</div></div>
+const legalWrap = (b, html) => {
+  const toc = [...html.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)].map((m) => `<li><a href="#${m[1]}">${m[2]}</a></li>`).join('');
+  return `  <section class="section section-alt" aria-label="Policy text">
+    <div class="wrap layout-aside">
+      <div class="prose">${html}</div>
+      <aside class="aside-card" aria-label="Contents"><nav class="toc toc-only" aria-label="Contents"><p>Contents</p><ol>${toc}</ol></nav></aside>
+    </div>
   </section>`;
+};
 
 export const pages = [
   {
@@ -43,19 +49,19 @@ export const pages = [
     description: 'Qelvix builds cloud ERP for Indian small businesses: garages, car washes, clinics, salons and shops. Why we built it, what we believe and how we work.',
     crumbs: [['About', 'about']],
     body: (b) => [
-      b.hero({ crumbs: [['About', 'about']], eyebrow: 'About Qelvix', h1Lead: 'Software for the businesses', h1Accent: 'that keep India moving.', lede: 'Garages, car washes, clinics, salons and shops run on long days and thin margins. Qelvix gives them one connected system that is set up for their trade and simple enough to use on a phone.', second: { label: 'Contact us', href: '/contact' } }),
-      b.section({ id: 'why', alt: true, eyebrow: 'Why we built Qelvix', title: 'Small businesses deserve connected software too.', inner: `<div class="prose reveal"><p>Most small service businesses in India run on a mix of paper job cards, a billing app, a spreadsheet for stock, a notebook for salaries and WhatsApp for everything else. Every handover between them loses something: a part not billed, a customer not called back, a salary calculated wrong.</p><p>Large companies solve this with ERP software, but those systems are built for big teams and need consultants to set up. We built Qelvix to give a one-bay garage or a neighbourhood clinic the same connected system, set up for their kind of business, on any device, with a mobile app and browser access.</p><p>Qelvix is one platform with fifteen modules. Each business type switches on the screens it needs and hides the rest, so a salon never sees a bay planner and a garage never sees a stylist calendar.</p></div>` }),
-      b.section({ id: 'beliefs', eyebrow: 'What we believe', title: 'How we build and how we work.', inner: b.stepList([
-        { title: 'Built for owners', text: 'Every screen should make sense to a business owner, not just to an accountant or an IT team.' },
-        { title: 'Customers come first', text: 'Live status links and WhatsApp updates exist because your customers should not have to call you to find out what is happening.' },
-        { title: 'Honest selling', text: 'Try it free for 30 days on your own work. We quote for the modules you use, with no one-size plans and no lock-in.' },
+      b.hero({ crumbs: [['About', 'about']], variant: 'center', eyebrow: 'About Qelvix', h1Lead: 'Software for the businesses', h1Accent: 'that keep India moving.', lede: 'Garages, car washes, clinics, salons and shops run on long days and thin margins. Qelvix gives them one connected system that is set up for their trade and simple enough to use on a phone.', note: false, second: { label: 'Contact us', href: '/contact' } }),
+      b.splitSection({ id: 'why', alt: true, eyebrow: 'Why we built Qelvix', title: 'Small businesses deserve connected software too.', inner: `<div class="prose reveal"><p>Most small service businesses in India run on a mix of paper job cards, a billing app, a spreadsheet for stock, a notebook for salaries and WhatsApp for everything else. Every handover between them loses something: a part not billed, a customer not called back, a salary calculated wrong.</p><p>Large companies solve this with ERP software, but those systems are built for big teams and need consultants to set up. We built Qelvix to give a one-bay garage or a neighbourhood clinic the same connected system, set up for their kind of business, on any device, with a mobile app and browser access.</p><p>Qelvix is one platform with fifteen modules. Each business type switches on the screens it needs and hides the rest, so a salon never sees a bay planner and a garage never sees a stylist calendar.</p></div>` }),
+      b.section({ id: 'beliefs', eyebrow: 'What we believe', title: 'How we build and how we work.', inner: b.zigzag([
+        { title: 'Built for owners', text: 'Every screen should make sense to a business owner, not just to an accountant or an IT team.', points: ['Set up for your trade', 'Works on a phone', 'Plain words, not jargon'] },
+        { title: 'Customers come first', text: 'Live status links and WhatsApp updates exist because your customers should not have to call you to find out what is happening.', points: ['No-login status link', 'WhatsApp updates and reminders', 'Feedback after every job'] },
+        { title: 'Honest selling', text: 'Try it free for 30 days on your own work. We quote for the modules you use, with no one-size plans and no lock-in.', points: ['30 days free, no card', 'Monthly subscription by module', 'Your data is yours'] },
       ]) }),
-      b.section({ id: 'numbers', alt: true, eyebrow: 'Qelvix at a glance', title: 'What you get.', inner: b.cardGrid([
-        { icon: 'grid', title: '15 connected modules', text: 'Job cards to payroll to the general ledger, in one system.', href: '/modules', link: 'See the modules' },
+      b.section({ id: 'numbers', alt: true, eyebrow: 'Qelvix at a glance', title: 'What you get.', inner: b.bento([
+        { icon: 'grid', title: '15 connected modules', text: 'Job cards to payroll to the general ledger, in one system.', href: '/modules', link: 'See the modules', points: ['Job cards and bookings', 'GST invoices with e-invoice and e-way bill', 'Payroll with PF and ESI'] },
         { icon: 'wrench', title: '7 industry setups', text: 'Garages, automotive, car wash, clinics, salons, retail and logistics.', href: '/industries', link: 'See the industries' },
         { icon: 'chat', title: 'WhatsApp built in', text: 'Status updates, feedback and reminders for your customers.', href: '/platform/whatsapp-updates', link: 'See WhatsApp updates' },
       ]) }),
-      b.offerBand(),
+      b.endCta({ title: 'See if Qelvix fits your business.' }),
     ].join('\n\n'),
     extraLd: [{ '@type': 'AboutPage', name: 'About Qelvix', url: 'https://www.qelvix.in/about', mainEntity: { '@id': 'https://www.qelvix.in/#organization' } }],
   },
@@ -70,20 +76,21 @@ export const pages = [
       { q: 'Can I get pricing without a demo?', a: 'Yes. Tell us your business type, the modules you need and the number of branches, and we will send a quote.' },
     ],
     body: (b) => [
-      b.hero({ crumbs: [['Contact', 'contact']], eyebrow: 'Contact', h1Lead: 'Talk to us about', h1Accent: 'your business.', lede: 'Ask for a demo, start your 30-day free trial or get pricing for your setup. WhatsApp is the fastest way to reach us.', note: false }),
-      `  <section class="section section-alt" aria-label="Ways to contact us">
+      b.hero({ crumbs: [['Contact', 'contact']], eyebrow: 'Contact', h1Lead: 'Talk to us about', h1Accent: 'your business.', lede: 'Ask for a demo, start your 30-day free trial or get pricing for your setup. WhatsApp is the fastest way to reach us.', note: false, buttons: false,
+        aside: `<div class="reveal" data-reveal="right">${b.leadForm({ source: 'contact', title: 'Send us a message', sub: 'Tell us about your business. We reply on WhatsApp or by phone.', button: 'Send on WhatsApp' }).replace('<p class="lead-badge">', '<p class="lead-badge" hidden>')}</div>` }),
+      `  <section class="section section-alt section-tight" aria-label="Ways to contact us">
     <div class="wrap">
-      <div class="contact-grid">
-        <div class="contact-card"><span class="module-icon">${b.icon('chat')}</span><h2>WhatsApp</h2><p>The fastest way to reach us for a demo, trial or price.</p><a class="pill pill-accent" href="https://wa.me/919947919201" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
-        <div class="contact-card"><span class="module-icon">${b.icon('phone')}</span><h2>Phone</h2><p>Call us during business hours.</p><p><a class="text-link" href="tel:+919947919201">+91 99479 19201</a><br><a class="text-link" href="tel:+919744735749">+91 97447 35749</a></p></div>
-        <div class="contact-card"><span class="module-icon">${b.icon('mail')}</span><h2>Email</h2><p>For detailed requirements, documents or billing questions.</p><p><a class="text-link" href="mailto:hello@qelvix.in">hello@qelvix.in</a></p></div>
+      <div class="contact-grid reveal-group">
+        <div class="contact-card" style="--i:0"><span class="module-icon">${b.icon('chat')}</span><h2>WhatsApp</h2><p>The fastest way to reach us for a demo, trial or price.</p><a class="pill pill-accent" href="https://wa.me/919947919201" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+        <div class="contact-card" style="--i:1"><span class="module-icon">${b.icon('phone')}</span><h2>Phone</h2><p>Call us during business hours.</p><p><a class="text-link" href="tel:+919947919201">+91 99479 19201</a><br><a class="text-link" href="tel:+919744735749">+91 97447 35749</a></p></div>
+        <div class="contact-card" style="--i:2"><span class="module-icon">${b.icon('mail')}</span><h2>Email</h2><p>For detailed requirements, documents or billing questions.</p><p><a class="text-link" href="mailto:hello@qelvix.in">hello@qelvix.in</a></p></div>
       </div>
     </div>
   </section>`,
-      b.section({ id: 'faq', eyebrow: 'FAQ', title: 'Before you get in touch', inner: b.faqBlock([
+      b.faqSplit([
         { q: 'How quickly will you reply?', a: 'We reply on WhatsApp or email, usually the same working day. <!-- VERIFY: response time -->' },
         { q: 'Can I get pricing without a demo?', a: 'Yes. Tell us your business type, the modules you need and the number of branches, and we will send a quote.' },
-      ]) }),
+      ], 'Before you get in touch'),
     ].join('\n\n'),
     extraLd: [contactLd],
   },
@@ -101,28 +108,28 @@ export const pages = [
       { q: 'Can I add modules or branches later?', a: 'Yes. Switch on modules or add branches any time; we update your quote.' },
     ],
     body: (b) => [
-      b.hero({ crumbs: [['Pricing', 'pricing']], eyebrow: 'Pricing', h1Lead: 'Pay for what you use.', h1Accent: 'Contact us for pricing.', lede: 'We quote Qelvix for the modules and branches your business needs, so you never pay for screens you will not use. Start with a 30-day free trial, then decide.', second: { label: 'Contact for pricing', href: '/contact' }, note: false }),
-      b.section({ id: 'how', alt: true, eyebrow: 'How pricing works', title: 'How your price is set.', inner: b.stepList([
+      b.hero({ crumbs: [['Pricing', 'pricing']], variant: 'center', eyebrow: 'Pricing', h1Lead: 'Pay for what you use.', h1Accent: 'Contact us for pricing.', lede: 'We quote Qelvix for the modules and branches your business needs, so you never pay for screens you will not use. Start with a 30-day free trial, then decide.', second: { label: 'Contact for pricing', href: '/contact' }, note: false }),
+      b.offerBand('Get your quote, or start free today.').replace('<section class="section"', '<section class="section section-tight pricing-offer"'),
+      b.splitSection({ id: 'how', alt: true, eyebrow: 'How pricing works', title: 'How your price is set.', sub: 'Three things decide your monthly subscription. Tell us about them and we send a quote.', inner: b.timeline([
         { title: 'Your modules', text: 'Start with the few you need, such as job cards and billing, and add payroll or accounting later.' },
         { title: 'Your branches', text: 'One location or many. Every branch shares the same customers, stock and accounts.' },
         { title: 'Monthly subscription', text: 'After the free trial you pay monthly for the modules you choose. Add or drop modules as your needs change.' },
       ]) }),
-      b.section({ id: 'included', eyebrow: 'Always included', title: 'What every Qelvix account gets.', inner: b.cardGrid([
-        { icon: 'chat', title: 'WhatsApp updates', text: 'Status, feedback and reminders for your customers. Meta messaging charges are paid directly to Meta.' },
+      b.section({ id: 'included', eyebrow: 'Always included', title: 'What every Qelvix account gets.', inner: b.bento([
+        { icon: 'chat', title: 'WhatsApp updates', text: 'Status, feedback and reminders for your customers. Meta messaging charges are paid directly to Meta.', points: ['Job status updates', 'Feedback requests', 'Service-due reminders'] },
         { icon: 'pin', title: 'Live status links', text: 'No-login tracking page for every job.' },
         { icon: 'checks', title: 'Role-based security', text: 'Server-side permissions and audit logs.' },
         { icon: 'phone', title: 'App and browser', text: 'Mobile app, or any browser on a phone, tablet or computer.' },
         { icon: 'replay', title: 'Updates', text: 'New features arrive without installing anything.' },
         { icon: 'users', title: 'Help from people', text: 'Support on WhatsApp, phone and email.' },
       ]) }),
-      b.offerBand('Get your quote, or start free today.'),
-      b.section({ id: 'faq', alt: true, eyebrow: 'FAQ', title: 'Pricing questions', inner: b.faqBlock([
+      b.faqSplit([
         { q: 'Why don\'t you publish prices?', a: 'Every business switches on a different set of modules and branches. A garage with three bays and a clinic with a pharmacy need different things, so we quote for your setup instead of forcing you into a plan.' },
         { q: 'How do I get a price?', a: 'Message us on WhatsApp, call or email with your business type, the modules you need and the number of branches. We send a quote, usually after a short call.' },
         { q: 'Is there a free trial?', a: 'Yes. 30 days free with full access and setup help. No card needed.' },
         { q: 'Are WhatsApp updates extra?', a: 'WhatsApp customer updates are a built-in feature. Meta\'s WhatsApp Business messaging charges apply and are paid directly to Meta.' },
         { q: 'Can I add modules or branches later?', a: 'Yes. Switch on modules or add branches any time; we update your quote.' },
-      ]) }),
+      ], 'Pricing questions', { alt: true }),
     ].join('\n\n'),
   },
 
@@ -158,9 +165,10 @@ export const pages = [
     description: 'Answers to common questions about Qelvix ERP: who it is for, pricing, the 30-day free trial, GST invoices, mobile use, WhatsApp updates, data and support.',
     crumbs: [['FAQ', 'faq']],
     body: (b) => [
-      b.hero({ crumbs: [['FAQ', 'faq']], eyebrow: 'FAQ', h1Lead: 'Questions and', h1Accent: 'straight answers.', lede: 'Everything owners usually ask before they switch to Qelvix. Cannot find yours? Ask us on WhatsApp.', second: { label: 'Contact us', href: '/contact' }, note: false }),
-      b.section({ id: 'faq', alt: true, eyebrow: 'All questions', title: 'Frequently asked questions', inner: b.faqBlock(b.generalFaqs) }),
-      b.section({ id: 'more', eyebrow: 'By industry', title: 'Questions about your industry', inner: b.chips(b.industries.map((i) => [i.label, `/industries/${i.slug}#faq`])) }),
+      b.hero({ crumbs: [['FAQ', 'faq']], variant: 'center', eyebrow: 'FAQ', h1Lead: 'Questions and', h1Accent: 'straight answers.', lede: 'Everything owners usually ask before they switch to Qelvix. Cannot find yours? Ask us on WhatsApp.', buttons: false, note: false }),
+      b.faqSplit(b.generalFaqs, 'Frequently asked questions', { alt: true, eyebrow: 'All questions' }),
+      b.section({ id: 'more', tight: true, eyebrow: 'By industry', title: 'Questions about your industry', center: true, inner: `<div class="center reveal">${b.chips(b.industries.map((i) => [i.label, `/industries/${i.slug}#faq`])).replace('chip-list', 'chip-list chip-list-center')}</div>` }),
+      b.endCta(),
     ].join('\n\n'),
   },
 
@@ -170,7 +178,7 @@ export const pages = [
     description: 'How Qelvix collects, uses and protects personal data on www.qelvix.in and in the Qelvix ERP service, and your rights under Indian data protection law.',
     crumbs: [['Privacy policy', 'privacy-policy']],
     body: (b) => [
-      b.hero({ crumbs: [['Privacy policy', 'privacy-policy']], eyebrow: 'Legal', h1Lead: 'Privacy policy', h1Accent: '', lede: 'Last updated 6 December 2026.', note: false, second: { label: 'Contact us', href: '/contact' } }).replace(/<div class="cta-row">[\s\S]*?<\/div>/, ''),
+      b.hero({ crumbs: [['Privacy policy', 'privacy-policy']], eyebrow: 'Legal', h1Lead: 'Privacy policy', h1Accent: '', lede: 'Last updated 6 December 2026.', note: false, buttons: false }),
       legalWrap(b, `
 <p>This policy explains how Qelvix ERP ("Qelvix", "we", "us") handles personal data when you visit www.qelvix.in (the "website") and when businesses use the Qelvix ERP application at app.qelvix.in (the "service"). We follow the Digital Personal Data Protection Act, 2023 and other applicable Indian law.</p>
 
@@ -224,7 +232,7 @@ export const pages = [
     description: 'The terms for using www.qelvix.in and the Qelvix ERP service, including the 30-day free trial, fees, acceptable use, your data and liability.',
     crumbs: [['Terms of service', 'terms']],
     body: (b) => [
-      b.hero({ crumbs: [['Terms of service', 'terms']], eyebrow: 'Legal', h1Lead: 'Terms of service', h1Accent: '', lede: 'Last updated 6 December 2026.', note: false, second: { label: 'Contact us', href: '/contact' } }).replace(/<div class="cta-row">[\s\S]*?<\/div>/, ''),
+      b.hero({ crumbs: [['Terms of service', 'terms']], eyebrow: 'Legal', h1Lead: 'Terms of service', h1Accent: '', lede: 'Last updated 6 December 2026.', note: false, buttons: false }),
       legalWrap(b, `
 <p>These terms apply to your use of www.qelvix.in and the Qelvix ERP service ("service") provided by Qelvix ERP ("Qelvix", "we", "us"). By using the service you agree to them on behalf of your business. Where you have signed an order or agreement with us, that document also applies and prevails if there is a conflict.</p>
 
@@ -272,8 +280,8 @@ export const pages = [
     description: 'The page you were looking for is not here. Find Qelvix industries, modules, pricing and guides from here.',
     crumbs: [],
     body: (b) => [
-      b.hero({ crumbs: [], eyebrow: '404', h1Lead: 'This page', h1Accent: 'is not here.', lede: 'The link may be old or mistyped. These pages are a good place to start.', note: false, second: { label: 'Go to the home page', href: '/' } }),
-      b.section({ id: 'start', alt: true, eyebrow: 'Popular pages', title: 'Where to next?', inner: b.chips([['Industries', '/industries'], ['Modules', '/modules'], ['Pricing', '/pricing'], ['Free trial', '/free-trial'], ['Blog', '/blog'], ['Contact', '/contact']]) }),
+      b.hero({ crumbs: [], variant: 'center', eyebrow: '404', h1Lead: 'This page', h1Accent: 'is not here.', lede: 'The link may be old or mistyped. These pages are a good place to start.', note: false, second: { label: 'Go to the home page', href: '/' } }),
+      b.section({ id: 'start', alt: true, center: true, eyebrow: 'Popular pages', title: 'Where to next?', inner: b.chips([['Industries', '/industries'], ['Modules', '/modules'], ['Pricing', '/pricing'], ['Free trial', '/free-trial'], ['Blog', '/blog'], ['Contact', '/contact']]) }),
     ].join('\n\n'),
   },
 ];

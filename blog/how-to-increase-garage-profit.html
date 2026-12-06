@@ -47,7 +47,7 @@
 <link rel="stylesheet" href="/site.css">
 <meta property="article:published_time" content="2026-12-06">
 </head>
-<body class="home">
+<body class="home page-post">
 <a class="skip-link" href="#main">Skip to main content</a>
 
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
@@ -97,12 +97,122 @@
     </a>
 
     <nav class="primary-nav" id="primaryNav" aria-label="Primary">
-      <a href="/industries">Industries</a>
-      <a href="/modules">Modules</a>
-      <a href="/platform">Platform</a>
-      <a href="/pricing">Pricing</a>
-      <a href="/blog" aria-current="page">Blog</a>
-      <a href="/contact">Contact</a>
+      <!-- The menus between these markers are written by scripts/build-site.mjs. -->
+      <!-- nav:start -->
+        <div class="nav-item">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-industries">Industries<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button>
+          <div class="nav-menu" id="menu-industries">
+            <div class="nav-menu-intro">
+              <p class="nav-menu-title">Built for your trade</p>
+              <p>One platform with a setup for each kind of business.</p>
+              <a class="nav-menu-all" href="/industries">All industries <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="nav-group">
+              <p class="nav-group-title">Industries</p>
+              <ul>
+                <li><a class="nav-link" href="/industries/garage"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg></span>Garages &amp; workshops</a></li>
+                <li><a class="nav-link" href="/industries/automotive"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg></span>Automotive businesses</a></li>
+                <li><a class="nav-link" href="/industries/car-wash"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg></span>Car wash &amp; detailing</a></li>
+                <li><a class="nav-link" href="/industries/doctor-clinic"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-medical"/></svg></span>Doctor clinics</a></li>
+                <li><a class="nav-link" href="/industries/salon-beauty-parlour"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-scissors"/></svg></span>Salons &amp; beauty parlours</a></li>
+                <li><a class="nav-link" href="/industries/retail-showroom"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-package"/></svg></span>Retail &amp; showrooms</a></li>
+                <li><a class="nav-link" href="/industries/logistics"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-truck"/></svg></span>Logistics companies</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-product">Product<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button>
+          <div class="nav-menu nav-menu-wide" id="menu-product">
+            <div class="nav-menu-intro">
+              <p class="nav-menu-title">Fifteen connected modules</p>
+              <p>Switch on what you need today and add the rest as you grow.</p>
+              <a class="nav-menu-all" href="/modules">All modules <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="nav-group">
+              <p class="nav-group-title">Popular modules</p>
+              <ul>
+                <li><a class="nav-link" href="/modules/jobcards"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard"/></svg></span>Job cards</a></li>
+                <li><a class="nav-link" href="/modules/invoices"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-receipt"/></svg></span>Invoicing and billing</a></li>
+                <li><a class="nav-link" href="/modules/inventory"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-package"/></svg></span>Inventory and warranties</a></li>
+                <li><a class="nav-link" href="/modules/payroll"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-users"/></svg></span>Payroll and HR</a></li>
+                <li><a class="nav-link" href="/modules/accounting"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-landmark"/></svg></span>Accounting</a></li>
+                <li><a class="nav-link" href="/modules/tracking"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg></span>Live vehicle tracking</a></li>
+                <li><a class="nav-link" href="/modules/customers"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-users"/></svg></span>Customers and vehicles</a></li>
+                <li><a class="nav-link" href="/modules/reports"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg></span>Reports and BI</a></li>
+              </ul>
+            </div>
+            <div class="nav-group">
+              <p class="nav-group-title">Platform</p>
+              <ul>
+                <li><a class="nav-link" href="/platform"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg></span>Platform overview</a></li>
+                <li><a class="nav-link" href="/platform/whatsapp-updates"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg></span>WhatsApp customer updates</a></li>
+                <li><a class="nav-link" href="/platform/multi-branch"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg></span>Multi-branch management</a></li>
+                <li><a class="nav-link" href="/platform/cloud-and-mobile"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></span>Cloud and mobile access</a></li>
+                <li><a class="nav-link" href="/platform/security"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-checks"/></svg></span>Security and access control</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-solutions">Solutions<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button>
+          <div class="nav-menu nav-menu-wide" id="menu-solutions">
+            <div class="nav-menu-intro">
+              <p class="nav-menu-title">Start free for 30 days</p>
+              <p>Software for the job you search for, set up with you.</p>
+              <a class="nav-menu-all" href="/free-trial">Start free trial <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="nav-group">
+              <p class="nav-group-title">Solutions</p>
+              <ul>
+                <li><a class="nav-link" href="/garage-billing-software"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-receipt"/></svg></span>Garage billing software</a></li>
+                <li><a class="nav-link" href="/job-card-software"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard"/></svg></span>Job card software</a></li>
+                <li><a class="nav-link" href="/two-wheeler-service-center-software"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg></span>Two-wheeler service centre software</a></li>
+                <li><a class="nav-link" href="/vehicle-service-reminder-software"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg></span>Vehicle service reminders</a></li>
+                <li><a class="nav-link" href="/car-detailing-software"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span>Car detailing software</a></li>
+                <li><a class="nav-link" href="/salon-billing-software"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-scissors"/></svg></span>Salon billing software</a></li>
+                <li><a class="nav-link" href="/erp-for-small-business"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg></span>ERP for small business</a></li>
+              </ul>
+            </div>
+            <div class="nav-group">
+              <p class="nav-group-title">Compare</p>
+              <ul>
+                <li><a class="nav-link" href="/compare/garageplug-alternative"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-checks"/></svg></span>GaragePlug alternative</a></li>
+                <li><a class="nav-link" href="/compare/autorox-alternative"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-checks"/></svg></span>Autorox alternative</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-resources" data-current="true">Resources<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button>
+          <div class="nav-menu nav-menu-wide" id="menu-resources">
+            <div class="nav-menu-intro">
+              <p class="nav-menu-title">Guides and answers</p>
+              <p>Formats, checklists and how-tos for service businesses.</p>
+              <a class="nav-menu-all" href="/blog">Read the blog <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="nav-group">
+              <p class="nav-group-title">Popular guides</p>
+              <ul>
+                <li><a class="nav-link" href="/blog/job-card-format-for-vehicle-service"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard"/></svg></span>Vehicle job card format</a></li>
+                <li><a class="nav-link" href="/blog/garage-gst-invoice-format"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard"/></svg></span>Garage GST invoice format</a></li>
+                <li><a class="nav-link" href="/blog/how-to-start-a-car-wash-business-in-india"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard"/></svg></span>Start a car wash business</a></li>
+                <li><a class="nav-link" href="/blog/how-to-increase-garage-profit" aria-current="page"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard"/></svg></span>Increase garage profit</a></li>
+              </ul>
+            </div>
+            <div class="nav-group">
+              <p class="nav-group-title">Company</p>
+              <ul>
+                <li><a class="nav-link" href="/blog"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard"/></svg></span>Blog and guides</a></li>
+                <li><a class="nav-link" href="/faq"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg></span>FAQ</a></li>
+                <li><a class="nav-link" href="/about"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-users"/></svg></span>About us</a></li>
+                <li><a class="nav-link" href="/contact"><span class="nav-link-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></span>Contact</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <a class="nav-plain" href="/pricing">Pricing</a>
+        <!-- nav:end -->
       <button class="pill pill-accent nav-menu-cta js-open-demo" data-intent="trial" type="button">Start free trial</button>
     </nav>
 
@@ -123,7 +233,8 @@
 
 <main id="main">
 
-  <section class="hero page-hero" aria-labelledby="hero-title">
+  <div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>
+  <section class="hero page-hero post-hero" aria-labelledby="hero-title">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog">Blog</a><span aria-hidden="true">/</span><span aria-current="page">Increase garage profit</span></nav>
       <p class="eyebrow">Garage operations</p>
@@ -133,7 +244,7 @@
     </div>
   </section>
 
-  <section class="section section-alt" aria-label="Article">
+  <section class="section section-alt post-body" aria-label="Article">
     <div class="wrap layout-aside">
       <article class="prose">
         <div class="answer"><p class="answer-title">Quick answer</p><p>Garages increase profit by billing every part and labour hour used, keeping bays busy with bookings, cutting comebacks with a quality check, tracking technician productivity, controlling parts stock, collecting dues on time, and bringing customers back with service reminders.</p></div>
@@ -172,11 +283,13 @@
 
       </article>
       <aside class="aside-card" aria-label="Try Qelvix">
-        <h2>Run this in Qelvix</h2>
-        <p>Qelvix ERP does this for you, with WhatsApp updates for your customers. Try it free for 30 days.</p>
-        <button class="pill pill-accent js-open-demo" data-intent="trial" type="button">Start free trial</button>
-        <a class="pill pill-outline" href="/industries/garage">See garage management software</a>
         <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#bill-everything">1. Bill every part and every hour</a></li><li><a href="#bays">2. Keep bays busy</a></li><li><a href="#estimates">3. Estimate before you work</a></li><li><a href="#qc">4. Quality check every job</a></li><li><a href="#technicians">5. Measure technician productivity</a></li><li><a href="#stock">6. Control parts stock</a></li><li><a href="#dues">7. Collect dues</a></li><li><a href="#reminders">8. Bring customers back</a></li><li><a href="#calls">9. Stop answering "is it ready?"</a></li><li><a href="#one-system">Put it in one system</a></li></ol></nav>
+        <div class="aside-try">
+          <h2>Run this in Qelvix</h2>
+          <p>Qelvix ERP does this for you, with WhatsApp updates for your customers. Try it free for 30 days.</p>
+          <button class="pill pill-accent js-open-demo" data-intent="trial" type="button">Start free trial</button>
+          <a class="pill pill-outline" href="/industries/garage">See garage management software</a>
+        </div>
       </aside>
     </div>
   </section>
@@ -211,20 +324,18 @@
     </div>
   </section>
 
-  <section class="cta" id="contact" aria-labelledby="cta-title">
+  <section class="end-cta-section" aria-labelledby="end-cta-title">
     <div class="wrap">
-      <h2 id="cta-title">Try Qelvix free for 30 days.</h2>
-      <p class="cta-sub">Tell us about your business and we'll set up the modules that fit. Pricing is quoted for your setup: contact us and we'll send it. No generic demo, no sales runaround.</p>
-      <div class="cta-actions">
-        <button class="pill pill-ink pill-lg js-open-demo" data-intent="trial" id="openDemoForm" type="button">Start free trial</button>
-        <button class="pill pill-ink-outline pill-lg js-open-demo" type="button">Request a demo</button>
-        <a class="pill pill-ink-outline pill-lg" id="talkToUsLink" href="https://wa.me/919947919201" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>Talk to us on WhatsApp</a>
-        <a class="pill pill-ink-outline pill-lg" href="#contact" data-contact-email><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>Email us</a>
+      <div class="end-cta reveal" data-reveal="scale">
+        <div>
+          <h2 id="end-cta-title">Stop doing this by hand.</h2>
+          <p>Qelvix runs it for you, with WhatsApp updates for your customers. Try it free for 30 days. Pricing is quoted for the modules you choose.</p>
+        </div>
+        <div class="end-cta-actions">
+          <button class="pill pill-ink pill-lg js-open-demo" data-intent="trial" type="button">Start 30-day free trial</button>
+          <a class="pill pill-ink-outline pill-lg" href="/industries/garage">See garage management software</a>
+        </div>
       </div>
-      <p class="cta-phones">
-        <a href="tel:+919947919201"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>+91 99479 19201</a>
-        <a href="tel:+919744735749"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>+91 97447 35749</a>
-      </p>
     </div>
   </section>
 
@@ -436,8 +547,37 @@
   }
   navToggle.addEventListener('click', () => setNavOpen(!navLinks.classList.contains('open')));
   navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setNavOpen(false)));
+
+  // ---- Dropdown menus ------------------------------------------------------------------------
+  // Each menu is a button (aria-expanded) and a panel. Click or Enter toggles it; on a wide screen with a mouse,
+  // hovering opens it too. Escape or a click elsewhere closes it. In the narrow layout the panels open inline.
+  const navTriggers = [...document.querySelectorAll('.nav-trigger')];
+  const hoverNav = window.matchMedia('(min-width: 1101px) and (hover: hover)');
+  function setMenu(trigger, isOpen) {
+    trigger.setAttribute('aria-expanded', String(isOpen));
+    trigger.parentElement.classList.toggle('is-open', isOpen);
+  }
+  function closeMenus(except) {
+    navTriggers.forEach(t => { if (t !== except) setMenu(t, false); });
+  }
+  navTriggers.forEach(trigger => {
+    const item = trigger.parentElement;
+    trigger.addEventListener('click', () => {
+      const isOpen = trigger.getAttribute('aria-expanded') !== 'true';
+      closeMenus(trigger);
+      setMenu(trigger, isOpen);
+    });
+    item.addEventListener('mouseenter', () => { if (hoverNav.matches) { closeMenus(trigger); setMenu(trigger, true); } });
+    item.addEventListener('mouseleave', () => { if (hoverNav.matches) setMenu(trigger, false); });
+    item.addEventListener('focusout', (e) => { if (hoverNav.matches && !item.contains(e.relatedTarget)) setMenu(trigger, false); });
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.nav-item')) closeMenus(); });
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+    if (e.key !== 'Escape') return;
+    const openTrigger = navTriggers.find(t => t.getAttribute('aria-expanded') === 'true');
+    if (openTrigger) { setMenu(openTrigger, false); openTrigger.focus(); return; }
+    if (navLinks.classList.contains('open')) {
       setNavOpen(false);
       navToggle.focus();
     }
@@ -553,6 +693,7 @@
     fTypeOther.required = false;
   });
 </script>
+<script src="/site.js" defer></script>
 
 </body>
 </html>
