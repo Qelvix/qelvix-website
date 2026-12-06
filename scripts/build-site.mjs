@@ -253,7 +253,7 @@ function renderPage({ path, title, description, crumbs = [], body, extraLd = [],
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">
 ${noindex ? '' : `<link rel="canonical" href="${url}">\n`}<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0A1019" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#060B16" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="Qelvix ERP">
 <meta property="og:locale" content="en_IN">
@@ -275,6 +275,7 @@ ${fontsAndIcons}
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/home.css">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/design.css">
 ${head}</head>
 <body class="home${bodyClass ? ' ' + bodyClass : ''}">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -309,9 +310,11 @@ const crumbNav = (crumbs) => crumbs.length
   : '';
 
 const ctaButtons = (second = { label: 'Request a demo' }) => `<div class="cta-row">
-        <button class="pill pill-accent pill-lg js-open-demo" data-intent="trial" type="button">Start 30-day free trial</button>
+        <button class="pill pill-accent pill-lg js-open-demo" data-intent="trial" type="button">Start 30-day free trial ${arrow}</button>
         ${second.href ? `<a class="pill pill-outline pill-lg" href="${second.href}">${esc(second.label)}</a>` : `<button class="pill pill-outline pill-lg js-open-demo" type="button">${esc(second.label)}</button>`}
       </div>`;
+
+const heroTrust = `<ul class="hero-trust" aria-label="What you get">${['30 days free', 'No card needed', 'We set it up with you'].map((t) => `<li>${check}${t}</li>`).join('')}</ul>`;
 
 const h1Html = (lead, accent) => `<h1 id="hero-title">${esc(lead)}${accent ? ` <span class="accent">${esc(accent)}</span>` : ''}</h1>`;
 
@@ -323,7 +326,8 @@ function hero({ crumbs, eyebrow, h1Lead, h1Accent, lede, second, note = true, as
       ${h1Html(h1Lead, h1Accent)}
       <p class="lede">${lede}</p>
       ${buttons ? ctaButtons(second) : ''}
-      ${note ? `<p class="hero-note"><strong>30 days free.</strong> Pricing is quoted for your setup: <a class="accent" href="/pricing">contact us for pricing</a>.</p>` : ''}`;
+      ${buttons ? heroTrust : ''}
+      ${note ? `<p class="hero-note">Pricing is quoted for your setup: <a class="accent" href="/pricing">contact us for pricing</a>.</p>` : ''}`;
   if (v === 'split') {
     return `  <section class="hero page-hero" aria-labelledby="hero-title">
     <div class="wrap page-hero-grid">

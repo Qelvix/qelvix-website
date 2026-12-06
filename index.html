@@ -13,7 +13,7 @@
 <!-- Browser UI colour. Keep in sync with --bg in styles.css (light and dark). The script at the
      bottom of the page updates these if the visitor overrides their OS theme with the toggle. -->
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0A1019" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#060B16" media="(prefers-color-scheme: dark)">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Qelvix ERP">
@@ -97,6 +97,7 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="design.css">
 <!-- FAQPage data for the FAQ section, written by scripts/build-site.mjs. -->
 <!-- home-faq-ld:start -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Qelvix ERP?","acceptedAnswer":{"@type":"Answer","text":"Qelvix ERP is cloud business management software for Indian small businesses. It connects job cards, bookings, GST-ready billing, inventory, purchasing, payroll and accounting, and keeps customers updated with a live status link and WhatsApp messages."}},{"@type":"Question","name":"Which businesses is Qelvix for?","acceptedAnswer":{"@type":"Answer","text":"Garages and two-wheeler service centres, car washes and detailing studios, car accessories shops, doctor clinics, salons and beauty parlours, retail showrooms and logistics companies. See all industries."}},{"@type":"Question","name":"How much does Qelvix cost?","acceptedAnswer":{"@type":"Answer","text":"We do not publish a price list, because every business switches on different modules and branches. Contact us for pricing and we will quote for your setup. You can start with a 30-day free trial."}},{"@type":"Question","name":"Is there a free trial?","acceptedAnswer":{"@type":"Answer","text":"Yes. You get 30 days free with full access. We set up your company for your kind of business and help you load your customers and parts. No card needed. See the free trial."}},{"@type":"Question","name":"Does Qelvix make GST invoices?","acceptedAnswer":{"@type":"Answer","text":"Yes. Invoices carry labour, parts and GST tax lines, support e-invoicing (IRN) and e-way bills, track paid and partial payments, and post to your accounts."}},{"@type":"Question","name":"Can I use Qelvix on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the Qelvix mobile app, or open Qelvix in the browser on any phone, tablet or computer. Staff have a mobile-friendly self-service portal."}}]}</script>
@@ -292,14 +293,20 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Cloud ERP for Indian small businesses</p>
+        <a class="hero-badge" href="/modules/invoices"><b>GST</b>E-invoice and e-way bill built in<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
         <h1 id="hero-title">Run your garage, clinic or shop on <span class="accent">one platform.</span></h1>
         <p class="lede">Qelvix ERP connects job cards, GST billing with e-invoice and e-way bill, inventory, payroll and accounting, and keeps your customers updated on WhatsApp. Built for garages and service centres, car washes, doctor clinics, salons, retail showrooms and logistics firms. Switch on what you need today and add the rest as you grow.</p>
         <div class="cta-row">
-          <button class="pill pill-accent pill-lg js-open-demo" data-intent="trial" type="button">Start 30-day free trial</button>
+          <button class="pill pill-accent pill-lg js-open-demo" data-intent="trial" type="button">Start 30-day free trial<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
           <button class="pill pill-outline pill-lg js-open-demo" type="button">Request a demo</button>
         </div>
-        <p class="hero-note"><strong>30 days free</strong>, set up with you. Pricing depends on the modules you use: <a class="accent" href="/pricing">contact us for pricing</a>.</p>
+        <ul class="hero-trust" aria-label="What you get">
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>30 days free</li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>No card needed</li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>We set it up with you</li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Mobile app and web</li>
+        </ul>
+        <p class="hero-note">Pricing depends on the modules you use: <a class="accent" href="/pricing">contact us for pricing</a>.</p>
       </div>
 
       <div class="hero-visual">
@@ -1012,6 +1019,7 @@
 
   <section class="cta" id="contact" aria-labelledby="cta-title">
     <div class="wrap">
+      <p class="eyebrow">30-day free trial</p>
       <h2 id="cta-title">Try Qelvix free for 30 days.</h2>
       <p class="cta-sub">Tell us about your business and we'll set up the modules that fit. Pricing is quoted for your setup: contact us and we'll send it. No generic demo, no sales runaround.</p>
       <div class="cta-actions">
@@ -1028,6 +1036,11 @@
   </section>
 
 </main>
+
+<div class="home-sticky" id="homeSticky">
+  <button class="pill pill-accent js-open-demo" data-intent="trial" type="button">Start 30-day free trial</button>
+  <a class="icon-btn" href="https://wa.me/919947919201" target="_blank" rel="noopener" aria-label="WhatsApp us"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg></a>
+</div>
 
 <footer class="site-footer">
   <div class="wrap">
@@ -1482,6 +1495,18 @@
     }, { threshold: 0.3 }).observe(waScreen);
   }
   waStart('status');
+
+  // ---- Home sticky trial bar (phones): hidden while the hero buttons or the closing call to action are on screen
+  const homeSticky = document.getElementById('homeSticky');
+  if (homeSticky && 'IntersectionObserver' in window) {
+    const watched = [document.querySelector('.hero .cta-row'), document.getElementById('contact')].filter(Boolean);
+    const onScreen = new Set();
+    const stickyObserver = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target)));
+      homeSticky.classList.toggle('is-hidden', onScreen.size > 0);
+    });
+    watched.forEach((el) => stickyObserver.observe(el));
+  }
 
   // ---- Mobile menu ---------------------------------------------------------------------------
   const navToggle = document.getElementById('navToggle');
