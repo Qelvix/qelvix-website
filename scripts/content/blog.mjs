@@ -112,7 +112,7 @@ export const posts = [
 <p>Header: your name, address, GSTIN, invoice number, date. Customer block: name, address, GSTIN if any, vehicle number, job card number. Footer: total taxable value, total tax, invoice total in figures and words, payment received and balance, signature.</p>
 
 <h2 id="e-invoicing">Do garages need e-invoicing?</h2>
-<p>E-invoicing (generating an IRN on the government portal) applies to B2B invoices of businesses above the notified turnover threshold, which has been ₹5 crore aggregate turnover since August 2023. Most independent garages are below it, but multi-branch groups and dealers may not be. Check with your CA.</p>
+<p>E-invoicing (generating an IRN on the government portal) applies to B2B invoices of businesses above the notified turnover threshold, which has been ₹5 crore aggregate turnover since August 2023. Most independent garages are below it, but multi-branch groups and dealers may not be. Check with your CA. Qelvix supports e-invoicing and e-way bills if you need them.</p>
 
 <h2 id="software">Make every bill right automatically</h2>
 <p>Typing the bill from a paper job card is where parts get missed and rates get wrong. <a href="/garage-billing-software">Qelvix garage billing</a> builds the invoice from the job card with labour, parts and GST lines, tracks paid and partial payments, and posts to your accounts. Start from a correct <a href="/blog/job-card-format-for-vehicle-service">job card format</a> and the invoice follows.</p>
@@ -255,7 +255,7 @@ export const posts = [
 <ol>
 <li>Can I try it free on my own jobs, and for how long?</li>
 <li>Will you help me import my customers, vehicles and parts?</li>
-<li>Does it work on a phone without installing anything?</li>
+<li>Does it work on a phone, through an app or the browser?</li>
 <li>How are GST invoices formatted, and can my CA get the data they need?</li>
 <li>What does it cost for my modules and branches, and what is extra (WhatsApp, users, support)?</li>
 <li>Who do I call when something goes wrong, and in which language?</li>

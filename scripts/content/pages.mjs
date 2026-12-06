@@ -10,8 +10,8 @@ export const homeFaqs = [
   { q: 'Which businesses is Qelvix for?', a: 'Garages and two-wheeler service centres, car washes and detailing studios, car accessories shops, doctor clinics, salons and beauty parlours, retail showrooms and logistics companies. See <a href="/industries">all industries</a>.' },
   { q: 'How much does Qelvix cost?', a: `We do not publish a price list, because every business switches on different modules and branches. ${P} and we will quote for your setup. You can start with a 30-day free trial.` },
   { q: 'Is there a free trial?', a: 'Yes. You get 30 days free with full access. We set up your company for your kind of business and help you load your customers and parts. No card needed. See the <a href="/free-trial">free trial</a>.' },
-  { q: 'Does Qelvix make GST invoices?', a: 'Yes. Invoices carry labour, parts and GST tax lines, can be printed or saved as PDF, track paid and partial payments, and post to your accounts.' },
-  { q: 'Can I use Qelvix on my phone?', a: 'Yes. Qelvix runs in the browser on any phone, tablet or computer, with nothing to install. Staff have a mobile-friendly self-service portal.' },
+  { q: 'Does Qelvix make GST invoices?', a: 'Yes. Invoices carry labour, parts and GST tax lines, support e-invoicing (IRN) and e-way bills, track paid and partial payments, and post to your accounts.' },
+  { q: 'Can I use Qelvix on my phone?', a: 'Yes. Use the Qelvix mobile app, or open Qelvix in the browser on any phone, tablet or computer. Staff have a mobile-friendly self-service portal.' },
 ];
 
 export const generalFaqs = [
@@ -21,7 +21,7 @@ export const generalFaqs = [
   { q: 'Can you import my existing data?', a: 'Yes. Bring your customers, vehicles and parts in Excel and we help you load them during your trial. <!-- VERIFY: import process -->' },
   { q: 'Is my data safe?', a: 'Access is role-based and enforced on the server, each company\'s data is separate, and changes are recorded in an audit log. See <a href="/platform/security">security</a> and our <a href="/privacy-policy">privacy policy</a>.' },
   { q: 'Who owns the data I put into Qelvix?', a: 'You do. We process it only to provide the service to you. See our <a href="/privacy-policy">privacy policy</a>.' },
-  { q: 'What happens after the 30-day trial?', a: `If Qelvix fits, we agree pricing for the modules you want to keep and your data carries on. If not, you simply stop. ${P}. <!-- VERIFY: what happens to trial data -->` },
+  { q: 'What happens after the 30-day trial?', a: `If Qelvix fits, you move to a monthly subscription for the modules you choose and keep working with your data. If not, you simply stop. ${P}.` },
   { q: 'How do I get support?', a: 'Call or WhatsApp +91 99479 19201 or email hello@qelvix.in.' },
 ];
 
@@ -44,7 +44,7 @@ export const pages = [
     crumbs: [['About', 'about']],
     body: (b) => [
       b.hero({ crumbs: [['About', 'about']], eyebrow: 'About Qelvix', h1Lead: 'Software for the businesses', h1Accent: 'that keep India moving.', lede: 'Garages, car washes, clinics, salons and shops run on long days and thin margins. Qelvix gives them one connected system that is set up for their trade and simple enough to use on a phone.', second: { label: 'Contact us', href: '/contact' } }),
-      b.section({ id: 'why', alt: true, eyebrow: 'Why we built Qelvix', title: 'Small businesses deserve connected software too.', inner: `<div class="prose reveal"><p>Most small service businesses in India run on a mix of paper job cards, a billing app, a spreadsheet for stock, a notebook for salaries and WhatsApp for everything else. Every handover between them loses something: a part not billed, a customer not called back, a salary calculated wrong.</p><p>Large companies solve this with ERP software, but those systems are built for big teams and need consultants to set up. We built Qelvix to give a one-bay garage or a neighbourhood clinic the same connected system, set up for their kind of business, with nothing to install.</p><p>Qelvix is one platform with fifteen modules. Each business type switches on the screens it needs and hides the rest, so a salon never sees a bay planner and a garage never sees a stylist calendar.</p></div>` }),
+      b.section({ id: 'why', alt: true, eyebrow: 'Why we built Qelvix', title: 'Small businesses deserve connected software too.', inner: `<div class="prose reveal"><p>Most small service businesses in India run on a mix of paper job cards, a billing app, a spreadsheet for stock, a notebook for salaries and WhatsApp for everything else. Every handover between them loses something: a part not billed, a customer not called back, a salary calculated wrong.</p><p>Large companies solve this with ERP software, but those systems are built for big teams and need consultants to set up. We built Qelvix to give a one-bay garage or a neighbourhood clinic the same connected system, set up for their kind of business, on any device, with a mobile app and browser access.</p><p>Qelvix is one platform with fifteen modules. Each business type switches on the screens it needs and hides the rest, so a salon never sees a bay planner and a garage never sees a stylist calendar.</p></div>` }),
       b.section({ id: 'beliefs', eyebrow: 'What we believe', title: 'How we build and how we work.', inner: b.stepList([
         { title: 'Built for owners', text: 'Every screen should make sense to a business owner, not just to an accountant or an IT team.' },
         { title: 'Customers come first', text: 'Live status links and WhatsApp updates exist because your customers should not have to call you to find out what is happening.' },
@@ -97,21 +97,21 @@ export const pages = [
       { q: 'Why don\'t you publish prices?', a: 'Every business switches on a different set of modules and branches. A garage with three bays and a clinic with a pharmacy need different things, so we quote for your setup instead of forcing you into a plan.' },
       { q: 'How do I get a price?', a: 'Message us on WhatsApp, call or email with your business type, the modules you need and the number of branches. We send a quote, usually after a short call.' },
       { q: 'Is there a free trial?', a: 'Yes. 30 days free with full access and setup help. No card needed.' },
-      { q: 'Are WhatsApp updates extra?', a: 'WhatsApp customer updates are part of Qelvix. Ask us about your volume when you request pricing. <!-- VERIFY: WhatsApp message charges -->' },
+      { q: 'Are WhatsApp updates extra?', a: 'WhatsApp customer updates are a built-in feature. Meta\'s WhatsApp Business messaging charges apply and are paid directly to Meta.' },
       { q: 'Can I add modules or branches later?', a: 'Yes. Switch on modules or add branches any time; we update your quote.' },
     ],
     body: (b) => [
       b.hero({ crumbs: [['Pricing', 'pricing']], eyebrow: 'Pricing', h1Lead: 'Pay for what you use.', h1Accent: 'Contact us for pricing.', lede: 'We quote Qelvix for the modules and branches your business needs, so you never pay for screens you will not use. Start with a 30-day free trial, then decide.', second: { label: 'Contact for pricing', href: '/contact' }, note: false }),
-      b.section({ id: 'how', alt: true, eyebrow: 'How pricing works', title: 'Three things decide your price.', inner: b.stepList([
+      b.section({ id: 'how', alt: true, eyebrow: 'How pricing works', title: 'How your price is set.', inner: b.stepList([
         { title: 'Your modules', text: 'Start with the few you need, such as job cards and billing, and add payroll or accounting later.' },
         { title: 'Your branches', text: 'One location or many. Every branch shares the same customers, stock and accounts.' },
-        { title: 'Your setup', text: 'Help loading your customers, vehicles and parts, and getting your team started.' },
+        { title: 'Monthly subscription', text: 'After the free trial you pay monthly for the modules you choose. Add or drop modules as your needs change.' },
       ]) }),
       b.section({ id: 'included', eyebrow: 'Always included', title: 'What every Qelvix account gets.', inner: b.cardGrid([
-        { icon: 'chat', title: 'WhatsApp updates', text: 'Status, feedback and reminders for your customers.' },
+        { icon: 'chat', title: 'WhatsApp updates', text: 'Status, feedback and reminders for your customers. Meta messaging charges are paid directly to Meta.' },
         { icon: 'pin', title: 'Live status links', text: 'No-login tracking page for every job.' },
         { icon: 'checks', title: 'Role-based security', text: 'Server-side permissions and audit logs.' },
-        { icon: 'phone', title: 'Any device', text: 'Browser-based: phone, tablet or computer.' },
+        { icon: 'phone', title: 'App and browser', text: 'Mobile app, or any browser on a phone, tablet or computer.' },
         { icon: 'replay', title: 'Updates', text: 'New features arrive without installing anything.' },
         { icon: 'users', title: 'Help from people', text: 'Support on WhatsApp, phone and email.' },
       ]) }),
@@ -120,7 +120,7 @@ export const pages = [
         { q: 'Why don\'t you publish prices?', a: 'Every business switches on a different set of modules and branches. A garage with three bays and a clinic with a pharmacy need different things, so we quote for your setup instead of forcing you into a plan.' },
         { q: 'How do I get a price?', a: 'Message us on WhatsApp, call or email with your business type, the modules you need and the number of branches. We send a quote, usually after a short call.' },
         { q: 'Is there a free trial?', a: 'Yes. 30 days free with full access and setup help. No card needed.' },
-        { q: 'Are WhatsApp updates extra?', a: 'WhatsApp customer updates are part of Qelvix. Ask us about your volume when you request pricing. <!-- VERIFY: WhatsApp message charges -->' },
+        { q: 'Are WhatsApp updates extra?', a: 'WhatsApp customer updates are a built-in feature. Meta\'s WhatsApp Business messaging charges apply and are paid directly to Meta.' },
         { q: 'Can I add modules or branches later?', a: 'Yes. Switch on modules or add branches any time; we update your quote.' },
       ]) }),
     ].join('\n\n'),
@@ -172,8 +172,7 @@ export const pages = [
     body: (b) => [
       b.hero({ crumbs: [['Privacy policy', 'privacy-policy']], eyebrow: 'Legal', h1Lead: 'Privacy policy', h1Accent: '', lede: 'Last updated 6 December 2026.', note: false, second: { label: 'Contact us', href: '/contact' } }).replace(/<div class="cta-row">[\s\S]*?<\/div>/, ''),
       legalWrap(b, `
-<!-- VERIFY: replace "Qelvix" with the registered legal name and add the registered address before relying on this policy. Have it reviewed by a lawyer. -->
-<p>This policy explains how Qelvix ("Qelvix", "we", "us") handles personal data when you visit www.qelvix.in (the "website") and when businesses use the Qelvix ERP application at app.qelvix.in (the "service"). We follow the Digital Personal Data Protection Act, 2023 and other applicable Indian law.</p>
+<p>This policy explains how Qelvix ERP ("Qelvix", "we", "us") handles personal data when you visit www.qelvix.in (the "website") and when businesses use the Qelvix ERP application at app.qelvix.in (the "service"). We follow the Digital Personal Data Protection Act, 2023 and other applicable Indian law.</p>
 
 <h2 id="website">1. Data we collect on the website</h2>
 <ul>
@@ -215,7 +214,7 @@ export const pages = [
 <p>We may update this policy. The date at the top shows the latest version.</p>
 
 <h2 id="contact">10. Contact</h2>
-<p>Qelvix, <a href="mailto:hello@qelvix.in">hello@qelvix.in</a>, +91 99479 19201.</p>`),
+<p>Qelvix ERP, <a href="mailto:hello@qelvix.in">hello@qelvix.in</a>, +91 99479 19201 or +91 97447 35749.</p>`),
     ].join('\n\n'),
   },
 
@@ -227,23 +226,22 @@ export const pages = [
     body: (b) => [
       b.hero({ crumbs: [['Terms of service', 'terms']], eyebrow: 'Legal', h1Lead: 'Terms of service', h1Accent: '', lede: 'Last updated 6 December 2026.', note: false, second: { label: 'Contact us', href: '/contact' } }).replace(/<div class="cta-row">[\s\S]*?<\/div>/, ''),
       legalWrap(b, `
-<!-- VERIFY: add the registered legal name, address and governing courts, and have these terms reviewed by a lawyer. -->
-<p>These terms apply to your use of www.qelvix.in and the Qelvix ERP service ("service") provided by Qelvix ("we", "us"). By using the service you agree to them on behalf of your business. Where you have signed an order or agreement with us, that document also applies and prevails if there is a conflict.</p>
+<p>These terms apply to your use of www.qelvix.in and the Qelvix ERP service ("service") provided by Qelvix ERP ("Qelvix", "we", "us"). By using the service you agree to them on behalf of your business. Where you have signed an order or agreement with us, that document also applies and prevails if there is a conflict.</p>
 
 <h2 id="service">1. The service</h2>
 <p>Qelvix is cloud business software. We provide the modules agreed for your account and may improve or change features over time without reducing the core functions you rely on.</p>
 
 <h2 id="trial">2. Free trial</h2>
-<p>New businesses can use the service free for 30 days unless we agree otherwise in writing. The trial is for evaluating the service. At the end of the trial you can move to a paid subscription; otherwise access ends. <!-- VERIFY: what happens to trial data and for how long it is kept. --></p>
+<p>New businesses can use the service free for 30 days unless we agree otherwise in writing. The trial is for evaluating the service. At the end of the trial you can move to a monthly subscription for the modules you choose; otherwise access ends.</p>
 
 <h2 id="fees">3. Fees</h2>
-<p>Fees are quoted for your modules and branches and set out in your quote or invoice. Fees are payable as stated there and are exclusive of GST and other taxes unless stated otherwise. We may suspend access for unpaid fees after giving notice.</p>
+<p>The service is a monthly subscription. Fees depend on the modules you choose and are set out in your quote or invoice. Fees are payable monthly as stated there and are exclusive of GST and other taxes unless stated otherwise. We may suspend access for unpaid fees after giving notice.</p>
 
 <h2 id="account">4. Your account</h2>
 <p>You are responsible for who you give access to, the roles you assign, keeping login details safe, and the activity under your account. Tell us promptly about any unauthorised use.</p>
 
 <h2 id="use">5. Acceptable use</h2>
-<p>Do not use the service to break the law, send spam or messages people have not agreed to receive, upload malicious code, try to access other businesses' data, or overload or reverse-engineer the service. Messages you send to your customers through the service, including WhatsApp, must follow the applicable rules and the recipients' consent.</p>
+<p>Do not use the service to break the law, send spam or messages people have not agreed to receive, upload malicious code, try to access other businesses' data, or overload or reverse-engineer the service. Messages you send to your customers through the service, including WhatsApp, must follow the applicable rules and the recipients' consent. WhatsApp Business messaging charges set by Meta are paid by you directly to Meta and are not part of Qelvix fees.</p>
 
 <h2 id="data">6. Your data</h2>
 <p>You own the data you put into the service. You give us permission to process it only to provide and support the service, as described in our <a href="/privacy-policy">privacy policy</a>. You are responsible for having the right to put personal data of your customers and employees into the service. You can ask for an export of your data while your account is active.</p>
@@ -261,7 +259,7 @@ export const pages = [
 <p>You may stop using the service at the end of your subscription period. We may suspend or end access for serious or repeated breach of these terms. After the service ends we will make your data available for export for a reasonable period, then delete it.</p>
 
 <h2 id="law">11. Governing law</h2>
-<p>These terms are governed by the laws of India. <!-- VERIFY: courts of the city where Qelvix is registered. --></p>
+<p>These terms are governed by the laws of India.</p>
 
 <h2 id="contact">12. Contact</h2>
 <p><a href="mailto:hello@qelvix.in">hello@qelvix.in</a>, +91 99479 19201.</p>`),

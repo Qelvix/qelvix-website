@@ -106,7 +106,7 @@ export const modules = [
     id: 'invoices', short: 'Invoicing and billing', icon: 'receipt',
     card: 'GST invoices built from job cards, with payment status and ledger posting.',
     title: 'GST Invoicing & Billing Software for Service Businesses | Qelvix',
-    description: 'GST billing software that builds invoices from job cards and visits: labour, parts and tax lines, PDF and print, paid/partial/unpaid tracking and auto-posting.',
+    description: 'GST billing software that builds invoices from job cards: labour, parts and tax lines, e-invoice and e-way bill support, payment tracking and auto-posting.',
     eyebrow: 'Invoicing and billing', h1Lead: 'GST invoices', h1Accent: 'without retyping a single line.',
     lede: 'Close the job and the invoice is ready: labour, parts and GST lines from the job card, a PDF to print or share, payment status, and posting to your books.',
     answerTitle: 'How does billing work in Qelvix?',
@@ -114,13 +114,13 @@ export const modules = [
     answerPoints: ['Auto-generated from closed job cards', 'Labour, parts and GST line items', 'Posts straight to the general ledger'],
     rowsTitle: 'Billing that matches the work',
     rows: [
-      { title: 'Invoice in one click', text: 'No re-entering at the counter.', points: ['Created from the job card or visit', 'Labour, parts and GST tax lines', 'PDF generation and print'] },
+      { title: 'Invoice in one click', text: 'No re-entering at the counter.', points: ['Created from the job card or visit', 'Labour, parts and GST tax lines', 'E-invoice (IRN) and e-way bill support', 'PDF generation and print'] },
       { title: 'Know who owes what', text: 'Collections at a glance.', points: ['Paid, partial and unpaid status', 'Total revenue and outstanding', 'Invoices this month'] },
       { title: 'Books that agree', text: 'Your counter and your accountant see the same numbers.', points: ['Auto-posting to the general ledger', 'Unposted-invoice tracking', 'Trial balance in the accounting module'] },
     ],
     usedBy: ['garage', 'automotive', 'car-wash', 'doctor-clinic', 'salon-beauty-parlour', 'retail-showroom', 'logistics'],
     faqs: [
-      { q: 'Are Qelvix invoices GST compliant?', a: 'Invoices carry tax (GST) lines for labour and parts. If you need e-invoicing (IRN), e-way bills or a Tally export, tell us during your trial and we will show you what fits your setup. <!-- VERIFY: e-invoice / e-way bill / Tally support -->' },
+      { q: 'Are Qelvix invoices GST compliant?', a: 'Yes. Invoices carry tax (GST) lines for labour and parts, and Qelvix supports e-invoicing (IRN) and e-way bills.' },
       { q: 'Can I record part payments?', a: 'Yes. Each invoice is marked paid, partial or unpaid, and the payment status screen shows what is outstanding.' },
       { q: 'What does a garage GST invoice need to show?', a: 'See our guide to the <a href="/blog/garage-gst-invoice-format">garage GST invoice format</a>.' },
       { q: 'What does the billing module cost?', a: `${P}. Try it free for 30 days.` },
@@ -187,12 +187,12 @@ export const modules = [
     rowsTitle: 'People and pay, handled',
     rows: [
       { title: 'Employees and attendance', text: 'Everyone in one list.', points: ['Departments and job titles', 'Clock-in, late arrivals and leave', 'Check-in radius per branch'] },
-      { title: 'Payroll runs', text: 'Gross, deductions and net in one run.', points: ['Statutory deductions', 'Payslip generation', 'Posts to the general ledger'] },
+      { title: 'Payroll runs', text: 'Gross, deductions and net in one run.', points: ['PF, ESI and other statutory deductions', 'Payslip generation', 'Posts to the general ledger'] },
       { title: 'Hiring and growth', text: 'Beyond the salary.', points: ['Recruitment with interview scheduling', 'Onboarding checklists', 'Performance reviews'] },
     ],
     usedBy: ['garage', 'car-wash', 'doctor-clinic', 'salon-beauty-parlour', 'retail-showroom', 'logistics'],
     faqs: [
-      { q: 'Does Qelvix handle PF and ESI?', a: 'Salary structures include statutory deductions. Tell us your setup during the trial and we will confirm how your PF, ESI and professional tax are handled. <!-- VERIFY: which statutory deductions are built in -->' },
+      { q: 'Does Qelvix handle PF and ESI?', a: 'Yes. Salary structures include statutory deductions such as PF and ESI, applied in every payroll run and shown on the payslip.' },
       { q: 'Can employees see their own payslips?', a: 'Yes. Payslips, attendance and leave requests are in the employee self-service portal on their phone.' },
       { q: 'What does payroll cost?', a: `${P}. Try it free for 30 days.` },
     ],
@@ -215,7 +215,7 @@ export const modules = [
       { title: 'Growth', text: 'Onboarding and reviews in one place.', points: ['Onboarding checklist', 'Performance review goals', 'Notifications'] },
     ],
     faqs: [
-      { q: 'Do employees need to install an app?', a: 'No. The portal is mobile-friendly and runs in the phone browser.' },
+      { q: 'Do employees need to install an app?', a: 'No. The portal is mobile-friendly and runs in the phone browser. Qelvix also has a mobile app if staff prefer one.' },
       { q: 'What does it cost?', a: `${P}. Try it free for 30 days.` },
     ],
     related: [['Payroll and HR', '/modules/payroll'], ['Cloud and mobile access', '/platform/cloud-and-mobile']],
@@ -237,7 +237,7 @@ export const modules = [
       { title: 'Checks and reports', text: 'Know your numbers.', points: ['Trial balance', 'Unposted-invoice tracking', 'Business overview report'] },
     ],
     faqs: [
-      { q: 'Can my CA work with Qelvix accounts?', a: 'Yes. Your CA can be given a login with the access they need. If they work in Tally, tell us during the trial and we will discuss export options. <!-- VERIFY: Tally export -->' },
+      { q: 'Can my CA work with Qelvix accounts?', a: 'Yes. Your CA can be given a login with the access they need to review invoices, payroll postings and the trial balance.' },
       { q: 'What does it cost?', a: `${P}. Try it free for 30 days.` },
     ],
     related: [['Invoicing', '/modules/invoices'], ['Reports', '/modules/reports']],
@@ -341,7 +341,7 @@ export const modules = [
     ],
     faqs: [
       { q: 'Can I stop staff from seeing financial reports?', a: 'Yes. Roles decide which screens each person can open; reports and accounts can be kept to owners and accountants.' },
-      { q: 'Where is my data stored?', a: 'Ask us during the trial and we will share our hosting and backup details. <!-- VERIFY: hosting region, backups, encryption -->' },
+      { q: 'Where is my data stored?', a: 'Hosting is arranged to suit your requirements. We discuss hosting and backups with you when we set up your account.' },
     ],
     related: [['Security on the platform', '/platform/security'], ['Multi-branch', '/platform/multi-branch']],
   },

@@ -343,7 +343,7 @@ function offerBand(heading = 'Try it free for 30 days. Pricing quoted for your s
         <div>
           <p class="eyebrow">Free trial</p>
           <h2 id="offer-title">${esc(heading)}</h2>
-          <p>We set up Qelvix for your business and you use it free for 30 days. Pricing depends on the modules and branches you use, so we quote it for you. Contact us for pricing any time.</p>
+          <p>We set up Qelvix for your business and you use it free for 30 days. After that it is a monthly subscription for the modules you choose. Contact us for pricing any time.</p>
           <div class="cta-row">
             <button class="pill pill-accent pill-lg js-open-demo" data-intent="trial" type="button">Start free trial</button>
             <a class="pill pill-outline pill-lg" href="/pricing">Contact for pricing</a>
@@ -372,7 +372,7 @@ const softwareLd = (name, description, url) => ({
   description,
   url,
   applicationCategory: 'BusinessApplication',
-  operatingSystem: 'Web browser (Android, iOS, Windows, macOS)',
+  operatingSystem: 'Web browser, mobile app',
   publisher: ORG,
   isPartOf: { '@id': `${SITE}/#software` },
 });
@@ -621,7 +621,7 @@ ${sitemap.map(([p, pr]) => `  <url><loc>${urlOf(p)}</loc><lastmod>${TODAY}</last
 const line = (title, path, note) => `- [${title}](${urlOf(path)})${note ? `: ${note}` : ''}`;
 writeFileSync(join(root, 'llms.txt'), `# Qelvix ERP
 
-> Qelvix ERP is cloud business management software for small and growing businesses in India: garages and two-wheeler service centres, car washes and detailing studios, doctor clinics, salons and beauty parlours, retail showrooms and logistics companies. It connects job cards, bookings, GST-ready invoicing, inventory, purchasing, payroll and HR, and accounting, and keeps customers updated with a no-login live status link and WhatsApp messages. It runs in a web browser on phones, tablets and computers. Qelvix offers a 30-day free trial. Pricing is not published: it is quoted for each business based on the modules and branches it uses (contact Qelvix for pricing).
+> Qelvix ERP is cloud business management software for small and growing businesses in India: garages and two-wheeler service centres, car washes and detailing studios, doctor clinics, salons and beauty parlours, retail showrooms and logistics companies. It connects job cards, bookings, GST-ready invoicing, inventory, purchasing, payroll and HR, and accounting, and keeps customers updated with a no-login live status link and WhatsApp messages. It supports GST invoicing with e-invoice (IRN) and e-way bills, and PF and ESI in payroll. It has a mobile app and also runs in a web browser on phones, tablets and computers. Qelvix offers a 30-day free trial, then a monthly subscription based on the modules a business chooses. Prices are not published: contact Qelvix for pricing. WhatsApp messaging charges set by Meta are paid directly to Meta.
 
 Contact: hello@qelvix.in, +91 99479 19201 (phone and WhatsApp), ${SITE}/contact
 
