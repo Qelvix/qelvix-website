@@ -871,3 +871,183 @@ a.bento-card:hover .module-link .icon { translate: 4px 0; }
   .hero-mock .dash-kpi-value { margin: 0; font-size: 22px; }
 }
 @media (max-width: 480px) { .fact-band .fact-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fact-band .fact-strip li { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; } }
+
+/* ---------- Garage page: a small car drives through the stages of a job ----------
+   One 14s loop: the car stops at each stage, the stage lights up, then it drives off. Paused until the road scrolls
+   into view, parked mid-road for reduced motion. */
+.road-section { padding-block: 8px clamp(48px, 6vw, 80px); }
+.road-title { margin-bottom: 18px; font: 600 clamp(1.2rem, 1rem + 0.6vw, 1.5rem)/1.3 var(--font-head); letter-spacing: -0.02em; text-align: center; color: var(--text-strong); }
+.road { --loop: 14s; position: relative; padding: 28px clamp(16px, 3vw, 32px) 0; border: 1px solid var(--border); border-radius: 28px; background: var(--surface); box-shadow: var(--shadow-card); overflow: hidden; }
+.road-stops { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.road-stop { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); transition: border-color 0.3s; }
+.road-stop-icon { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--surface-2); color: var(--accent-text); }
+.road-stop-icon .icon { width: 20px; height: 20px; }
+.road-stop-text { display: grid; gap: 2px; min-width: 0; }
+.road-stop-text strong { font-size: 0.95rem; color: var(--text-strong); }
+.road-stop-text span { font-size: 0.8rem; line-height: 1.3; color: var(--muted); }
+.road-track { position: relative; height: 92px; margin: 18px calc(-1 * clamp(16px, 3vw, 32px)) 0; background: linear-gradient(to bottom, transparent 46px, color-mix(in srgb, var(--text-strong) 82%, var(--surface)) 46px); }
+.road-lane { position: absolute; left: 0; right: 0; top: 67px; height: 4px; background: repeating-linear-gradient(to right, color-mix(in srgb, var(--surface) 80%, transparent) 0 28px, transparent 28px 56px); }
+.road-car { position: absolute; top: 6px; left: 38%; width: 120px; }
+.car { display: block; width: 120px; height: 48px; overflow: visible; }
+.car-body { fill: var(--accent); }
+.car-glass { fill: color-mix(in srgb, var(--surface) 75%, var(--accent)); }
+.car-light { fill: #FCD34D; }
+.car-stripe { fill: color-mix(in srgb, var(--on-accent) 18%, transparent); }
+.wheel circle { fill: #1F2937; stroke: #9CA3AF; stroke-width: 2; }
+.wheel .hub { fill: #D1D5DB; stroke: none; }
+.wheel path { stroke: #D1D5DB; stroke-width: 1.5; stroke-linecap: round; }
+.wheel { transform-box: fill-box; transform-origin: center; }
+.road-puff { position: absolute; left: -10px; bottom: 6px; display: flex; gap: 3px; }
+.road-puff i { display: block; width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--muted) 35%, transparent); opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .road-car { left: -140px; animation: car-drive var(--loop) cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+  .wheel { animation: wheel-roll var(--loop) cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+  .car { animation: car-bob 0.5s ease-in-out infinite alternate; }
+  .road-puff i { animation: puff 0.9s ease-out infinite; }
+  .road-puff i:nth-child(2) { animation-delay: 0.3s; }
+  .road-puff i:nth-child(3) { animation-delay: 0.6s; }
+  .road-stop { animation: var(--stop) var(--loop) linear infinite; }
+  .road-stop:nth-child(1) { --stop: stop-1; }
+  .road-stop:nth-child(2) { --stop: stop-2; }
+  .road-stop:nth-child(3) { --stop: stop-3; }
+  .road-stop:nth-child(4) { --stop: stop-4; }
+  .road-stop .road-stop-icon { animation: var(--stop-icon) var(--loop) linear infinite; }
+  .road-stop:nth-child(1) .road-stop-icon { --stop-icon: stop-icon-1; }
+  .road-stop:nth-child(2) .road-stop-icon { --stop-icon: stop-icon-2; }
+  .road-stop:nth-child(3) .road-stop-icon { --stop-icon: stop-icon-3; }
+  .road-stop:nth-child(4) .road-stop-icon { --stop-icon: stop-icon-4; }
+  /* Wait until the road is on screen (the reveal observer adds .is-visible). */
+  .reveal-ready .road:not(.is-visible) * { animation-play-state: paused; }
+}
+/* Positions: the stop centres sit at 12.5%, 37.5%, 62.5% and 87.5% of the road; the car is 120px wide. */
+@keyframes car-drive {
+  0% { left: -140px; }
+  10%, 18% { left: calc(12.5% - 60px); }
+  28%, 36% { left: calc(37.5% - 60px); }
+  46%, 54% { left: calc(62.5% - 60px); }
+  64%, 76% { left: calc(87.5% - 60px); }
+  92%, 100% { left: calc(100% + 20px); }
+}
+@keyframes wheel-roll {
+  0% { rotate: 0deg; }
+  10%, 18% { rotate: 540deg; }
+  28%, 36% { rotate: 1260deg; }
+  46%, 54% { rotate: 1980deg; }
+  64%, 76% { rotate: 2700deg; }
+  92%, 100% { rotate: 3240deg; }
+}
+@keyframes car-bob { to { translate: 0 -1.5px; } }
+@keyframes puff { 0% { opacity: 0.8; transform: translate(0, 0) scale(0.6); } 100% { opacity: 0; transform: translate(-18px, -6px) scale(1.4); } }
+@keyframes stop-1 { 0%, 9%, 19%, 100% { border-color: var(--border); } 10%, 18% { border-color: var(--accent-text); } }
+@keyframes stop-2 { 0%, 27%, 37%, 100% { border-color: var(--border); } 28%, 36% { border-color: var(--accent-text); } }
+@keyframes stop-3 { 0%, 45%, 55%, 100% { border-color: var(--border); } 46%, 54% { border-color: var(--accent-text); } }
+@keyframes stop-4 { 0%, 63%, 77%, 100% { border-color: var(--border); } 64%, 76% { border-color: var(--accent-text); } }
+@keyframes stop-icon-1 { 0%, 9%, 19%, 100% { background: var(--surface-2); color: var(--accent-text); } 10%, 18% { background: var(--accent); color: var(--on-accent); } }
+@keyframes stop-icon-2 { 0%, 27%, 37%, 100% { background: var(--surface-2); color: var(--accent-text); } 28%, 36% { background: var(--accent); color: var(--on-accent); } }
+@keyframes stop-icon-3 { 0%, 45%, 55%, 100% { background: var(--surface-2); color: var(--accent-text); } 46%, 54% { background: var(--accent); color: var(--on-accent); } }
+@keyframes stop-icon-4 { 0%, 63%, 77%, 100% { background: var(--surface-2); color: var(--accent-text); } 64%, 76% { background: var(--accent); color: var(--on-accent); } }
+@media (max-width: 800px) {
+  .road-stops { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .road-stop { flex-direction: column; justify-content: center; gap: 6px; padding: 10px 4px; text-align: center; }
+  .road-stop-text span { display: none; }
+  .road-stop-text strong { font-size: 0.78rem; line-height: 1.2; }
+  .road-car, .car { width: 84px; }
+  .car { height: 34px; }
+  .road-car { top: 14px; }
+}
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+  @keyframes car-drive {
+    0% { left: -100px; }
+    10%, 18% { left: calc(12.5% - 42px); }
+    28%, 36% { left: calc(37.5% - 42px); }
+    46%, 54% { left: calc(62.5% - 42px); }
+    64%, 76% { left: calc(87.5% - 42px); }
+    92%, 100% { left: calc(100% + 20px); }
+  }
+}
+
+/* ---------- Website assistant (chat.js), bottom left of every page ---------- */
+.qchat { position: fixed; left: 20px; bottom: 20px; z-index: 90; font-family: var(--font-body); }
+.qchat-launch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 22px 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--text-strong);
+  color: var(--bg);
+  font: 700 0.98rem/1 var(--font-body);
+  box-shadow: var(--shadow-float);
+  cursor: pointer;
+  transition: translate 0.2s, box-shadow 0.2s;
+}
+.qchat-launch:hover { translate: 0 -2px; }
+.qchat-launch svg { width: 26px; height: 26px; color: var(--accent); }
+.qchat.is-open .qchat-launch { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .qchat-launch { animation: rise-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 1.2s backwards; }
+  .qchat-launch::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); animation: qchat-ping 2.6s ease-out 2s 3; pointer-events: none; }
+}
+.qchat-launch { position: relative; }
+@keyframes qchat-ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); } 100% { box-shadow: 0 0 0 16px transparent; } }
+
+.qchat-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(380px, calc(100vw - 40px));
+  height: min(560px, calc(100vh - 120px));
+  height: min(560px, calc(100dvh - 120px));
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--shadow-dialog);
+  animation: rise-in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.qchat-panel[hidden] { display: none; }
+.qchat-head { display: flex; align-items: center; gap: 12px; padding: 16px 14px 16px 18px; background: var(--text-strong); color: var(--bg); }
+.qchat-avatar { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
+.qchat-avatar svg { width: 22px; height: 22px; }
+.qchat-head > div { flex: 1; min-width: 0; }
+.qchat-title { font: 600 1rem/1.2 var(--font-head); color: var(--bg); }
+.qchat-sub { margin-top: 2px; font-size: 0.78rem; line-height: 1.3; color: color-mix(in srgb, var(--bg) 75%, transparent); }
+.qchat-close { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--bg) 12%, transparent); color: var(--bg); cursor: pointer; }
+.qchat-close svg { width: 20px; height: 20px; }
+.qchat-head :focus-visible { outline-color: var(--accent); }
+.qchat-log { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 16px; overflow-y: auto; overscroll-behavior: contain; background: var(--bg-alt); }
+.qchat-msg { max-width: 88%; padding: 10px 14px; border-radius: 18px; font-size: 0.93rem; line-height: 1.5; animation: rise-in 0.25s ease-out; }
+.qchat-msg p + p, .qchat-msg p + ul, .qchat-msg ul + p { margin-top: 8px; }
+.qchat-msg ul { padding-left: 1.1em; list-style: disc; }
+.qchat-msg a { color: var(--accent-text); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.qchat-msg.is-bot { align-self: flex-start; border: 1px solid var(--border); border-bottom-left-radius: 6px; background: var(--surface); color: var(--text); }
+.qchat-msg.is-user { align-self: flex-end; border-bottom-right-radius: 6px; background: var(--accent); color: var(--on-accent); }
+.qchat-source { font-size: 0.8rem; color: var(--muted); }
+.qchat-msg a.qchat-wa { display: inline-flex; align-items: center; min-height: 36px; margin-top: 2px; padding: 0 14px; border-radius: 999px; background: var(--wa-header); color: var(--wa-header-text); text-decoration: none; }
+.qchat-msg.is-typing { display: flex; gap: 4px; padding: 14px; }
+.qchat-msg.is-typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: wa-dot 1s infinite; }
+.qchat-msg.is-typing span:nth-child(2) { animation-delay: 0.15s; }
+.qchat-msg.is-typing span:nth-child(3) { animation-delay: 0.3s; }
+.qchat-chips { display: flex; gap: 8px; padding: 10px 12px 0; overflow-x: auto; background: var(--surface); scrollbar-width: none; }
+.qchat-chips:empty { display: none; }
+.qchat-chip { flex: none; min-height: 34px; padding: 0 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font: 600 0.84rem/1 var(--font-body); color: var(--text-strong); cursor: pointer; white-space: nowrap; }
+.qchat-chip:hover { border-color: var(--accent-text); color: var(--accent-text); }
+.qchat-form { display: flex; gap: 8px; padding: 12px; background: var(--surface); }
+.qchat-form input { flex: 1; min-width: 0; min-height: 46px; padding: 0 16px; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--bg); font: 500 0.95rem/1 var(--font-body); color: var(--text-strong); }
+.qchat-form input:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.qchat-form button { display: grid; flex: none; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--accent); color: var(--on-accent); cursor: pointer; }
+.qchat-form button svg { width: 22px; height: 22px; }
+@media (max-width: 600px) {
+  .qchat { left: 12px; bottom: 12px; }
+  .qchat-launch { min-height: 52px; padding: 0 14px; }
+  .qchat-launch span { display: none; }
+  .qchat.is-open { left: 8px; right: 8px; bottom: 8px; }
+  .qchat-panel { width: 100%; height: min(600px, calc(100dvh - 80px)); }
+}
+/* Landing pages have a sticky trial bar on phones: sit above it. */
+@media (max-width: 800px) {
+  .page-landing:has(.sticky-cta.is-shown) .qchat:not(.is-open) { bottom: 84px; }
+  .qchat { transition: bottom 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+}

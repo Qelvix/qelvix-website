@@ -28,6 +28,11 @@ export const industryExtras = {
       float: ['WhatsApp sent', 'Your Swift is ready for pickup.'],
     },
     facts: [['clipboard', 'Job cards', 'Intake to delivery'], ['pin', 'Live tracking', 'No-login status link'], ['receipt', 'GST invoices', 'e-invoice and e-way bill'], ['briefcase', 'Payroll', 'PF and ESI']],
+    // The animated road under the hero: a car drives through the stages of a job.
+    road: {
+      title: 'Every car, every stage, on one screen.',
+      stops: [['clipboard', 'Intake', 'Job card opened'], ['wrench', 'In the bay', 'Technician assigned'], ['checks', 'Quality check', 'Supervisor approves'], ['receipt', 'Ready and billed', 'WhatsApp sent, GST invoice']],
+    },
   },
   automotive: {
     pains: [
