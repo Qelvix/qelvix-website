@@ -178,6 +178,42 @@ const extra = {
     posts: ['salon-staff-commission'],
   },
 
+  restaurant: {
+    title: 'Restaurant Management Software for India | Qelvix ERP',
+    description: 'Restaurant management software for India: order system, staff attendance and payroll with PF/ESI, GST billing and reports for one outlet or a chain.',
+    eyebrow: 'Restaurant management software',
+    h1Lead: 'Restaurant software',
+    h1Accent: 'for every order and every shift.',
+    lede: 'Take and track orders, manage kitchen and service staff with attendance and payroll, bill with GST, and see every outlet in one account. Built for a single restaurant or a growing restaurant chain.',
+    answerTitle: 'What is restaurant management software?',
+    answer: 'Restaurant management software runs the day-to-day of a restaurant in one place: orders, billing, staff and reports. Qelvix covers the order system and employee management, and connects them to GST billing, payroll with PF and ESI, and accounts, across one outlet or many.',
+    answerPoints: ['Order system for your outlet', 'Staff records, attendance, leave and payroll', 'Every outlet of a chain in one account'],
+    workflowTitle: 'A day at the restaurant on Qelvix',
+    workflowSub: 'How orders and staff come together in one system.',
+    workflow: [
+      { title: 'Staff check in', text: 'Kitchen and service staff mark attendance, so the manager knows who is on shift.' },
+      { title: 'Orders come in', text: 'Orders are recorded and their status is visible to the team until they are served.' },
+      { title: 'Bill', text: 'The order becomes a bill with GST lines and a payment status, without typing it again.' },
+      { title: 'Close the day', text: 'Sales and staff costs show up in reports, and bills and payroll post to your accounts.' },
+    ],
+    rowsTitle: 'Why restaurants and chains use Qelvix',
+    rows: [
+      { title: 'Orders without the chaos', text: 'One place for every order, from the counter to the bill.', points: ['Orders recorded as they come in', 'Status the whole team can see', 'Bills made from the order'] },
+      { title: 'Staff you can manage', text: 'Restaurants run on people, and people need clear records.', points: ['Staff records by outlet', 'Attendance, leave and shifts on record', 'Payroll with PF and ESI, payslips on the phone'] },
+      { title: 'A chain you can see', text: 'Owners see every outlet without phoning managers at night.', points: ['Many outlets in one account', 'Managers see only their outlet', 'Reports by outlet and for the whole business'] },
+    ],
+    faqs: [
+      { q: 'What is the best restaurant management software in India?', a: 'The best fit is the one that runs orders and staff together, not in separate apps. Qelvix combines an order system with employee management, GST billing, payroll and accounts, and you can try it on your own restaurant free for 30 days.' },
+      { q: 'Can Qelvix manage a restaurant chain with many outlets?', a: 'Yes. One account holds many outlets. Staff see only the outlet they work in and owners see everything. See <a href="/restaurant-chain-management-software">restaurant chain management software</a>.' },
+      { q: 'Does it handle restaurant staff payroll with PF and ESI?', a: 'Yes. Payroll runs from attendance and leave, applies PF and ESI deductions, and staff can see their payslips in the self-service portal. Our guide to <a href="/blog/restaurant-staff-management">restaurant staff management</a> covers the basics.' },
+      { q: 'Does it make GST bills?', a: 'Yes. Bills carry GST lines and a payment status, and they post to your accounts.' },
+      { q: 'Which restaurant features are included?', a: 'The order system and employee management are the core. Tell us how your restaurant works (dine-in, takeaway, delivery, number of outlets) and we will show you the setup that fits during your free trial.' },
+      { q: 'How much does restaurant software cost?', a: 'Pricing depends on the modules and outlets you use. <a href="/pricing">Contact us for pricing</a> and start with a 30-day free trial.' },
+    ],
+    related: [['Restaurant chain management software', '/restaurant-chain-management-software'], ['Payroll and HR', '/modules/payroll'], ['Employee self-service', '/modules/employeeportal'], ['Multi-branch management', '/platform/multi-branch']],
+    posts: ['restaurant-staff-management', 'how-to-manage-multiple-restaurant-outlets'],
+  },
+
   'retail-showroom': {
     title: 'Retail Billing & Inventory Software for Showrooms | Qelvix',
     description: 'Retail and showroom software for India: stock and low-stock alerts, purchasing, GST invoicing, customers, offers, accounting and staff payroll in one system.',

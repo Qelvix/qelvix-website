@@ -118,7 +118,7 @@ export const modules = [
       { title: 'Know who owes what', text: 'Collections at a glance.', points: ['Paid, partial and unpaid status', 'Total revenue and outstanding', 'Invoices this month'] },
       { title: 'Books that agree', text: 'Your counter and your accountant see the same numbers.', points: ['Auto-posting to the general ledger', 'Unposted-invoice tracking', 'Trial balance in the accounting module'] },
     ],
-    usedBy: ['garage', 'automotive', 'car-wash', 'doctor-clinic', 'salon-beauty-parlour', 'retail-showroom', 'logistics'],
+    usedBy: ['garage', 'automotive', 'car-wash', 'doctor-clinic', 'salon-beauty-parlour', 'restaurant', 'retail-showroom', 'logistics'],
     faqs: [
       { q: 'Are Qelvix invoices GST compliant?', a: 'Yes. Invoices carry tax (GST) lines for labour and parts, and Qelvix supports e-invoicing (IRN) and e-way bills.' },
       { q: 'Can I record part payments?', a: 'Yes. Each invoice is marked paid, partial or unpaid, and the payment status screen shows what is outstanding.' },
@@ -190,7 +190,7 @@ export const modules = [
       { title: 'Payroll runs', text: 'Gross, deductions and net in one run.', points: ['PF, ESI and other statutory deductions', 'Payslip generation', 'Posts to the general ledger'] },
       { title: 'Hiring and growth', text: 'Beyond the salary.', points: ['Recruitment with interview scheduling', 'Onboarding checklists', 'Performance reviews'] },
     ],
-    usedBy: ['garage', 'car-wash', 'doctor-clinic', 'salon-beauty-parlour', 'retail-showroom', 'logistics'],
+    usedBy: ['garage', 'car-wash', 'doctor-clinic', 'salon-beauty-parlour', 'restaurant', 'retail-showroom', 'logistics'],
     faqs: [
       { q: 'Does Qelvix handle PF and ESI?', a: 'Yes. Salary structures include statutory deductions such as PF and ESI, applied in every payroll run and shown on the payslip.' },
       { q: 'Can employees see their own payslips?', a: 'Yes. Payslips, attendance and leave requests are in the employee self-service portal on their phone.' },

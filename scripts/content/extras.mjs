@@ -110,6 +110,25 @@ export const industryExtras = {
       stops: [['calendar', 'Booked', 'Stylist and chair set'], ['scissors', 'In the chair', 'Services added'], ['star', 'Styled', 'Products noted'], ['receipt', 'Billed', 'Commission worked out']],
     },
   },
+  restaurant: {
+    pains: [
+      'Orders on paper slips that go missing in the rush',
+      'Staff attendance and overtime kept in a notebook',
+      'Payroll, PF and ESI worked out by hand every month',
+      'No clear view of how each outlet is doing',
+    ],
+    mock: {
+      url: 'app.qelvix.in/orders', title: 'Orders this evening',
+      kpis: [['Orders', '64'], ['In progress', '9'], ['Billed', '51', 'ready']],
+      rows: [['Order #1182 · Dine-in', '2 biryani, 1 lime soda', 'Preparing', 'progress'], ['Order #1181 · Takeaway', 'Paneer roll, masala chai', 'Ready', 'check'], ['Order #1179 · Dine-in', 'Thali for 3', 'Billed', 'ready']],
+      float: ['Shift started', '14 staff checked in at Outlet 2'],
+    },
+    facts: [['clipboard', 'Order system', 'Every order tracked'], ['users', 'Staff', 'Attendance and leave'], ['briefcase', 'Payroll', 'PF and ESI'], ['grid', 'Outlets', 'One account for a chain']],
+    road: {
+      theme: 'path', mover: 'utensils', title: 'Every order, from the counter to the books.',
+      stops: [['clipboard', 'Ordered', 'Recorded once'], ['utensils', 'Preparing', 'Status for the team'], ['receipt', 'Billed', 'GST lines filled'], ['grid', 'Reported', 'Sales by outlet']],
+    },
+  },
   'retail-showroom': {
     pains: [
       'Stock in the system never matches the shelf',
@@ -158,6 +177,7 @@ export const landingExtras = {
   'vehicle-service-reminder-software': ['Service-due lists that nobody has time to call', 'Customers going to the garage down the road', 'Reminders sent from a personal phone', 'No way to see which reminder brought a booking'],
   'car-detailing-software': ['Multi-day coating jobs tracked on a whiteboard', 'Packages and warranties written on paper', 'Customers asking for photos and status', 'Detailers paid without a job count'],
   'salon-billing-software': ['Commission worked out at month end with a calculator', 'Bookings and walk-ins on the same chair', 'Packages that nobody can find', 'Product sales not linked to the stylist'],
+  'restaurant-chain-management-software': ['Each outlet on a different app or register', 'Sales collected on phone calls every night', 'Staff and payroll handled separately at every outlet', 'No way to compare outlets fairly'],
   'erp-for-small-business': ['Billing in one app, stock in another, salaries in a notebook', 'Numbers that never match at month end', 'Software built for big companies and big budgets', 'Data stuck on one computer in the office'],
   'compare/garageplug-alternative': ['Payroll and attendance in a separate tool', 'Accounts kept in another system', 'Paying for features your garage does not use', 'Data split across apps'],
   'compare/autorox-alternative': ['Staff, salaries and accounts outside the workshop software', 'More tools to learn for a small team', 'Data typed twice between apps', 'Paying for features your workshop does not use'],
@@ -165,7 +185,7 @@ export const landingExtras = {
 
 export const landingIcons = {
   'garage-billing-software': 'receipt', 'job-card-software': 'clipboard', 'two-wheeler-service-center-software': 'wrench',
-  'vehicle-service-reminder-software': 'bell', 'car-detailing-software': 'star', 'salon-billing-software': 'scissors',
+  'vehicle-service-reminder-software': 'bell', 'car-detailing-software': 'star', 'salon-billing-software': 'scissors', 'restaurant-chain-management-software': 'utensils',
   'erp-for-small-business': 'grid', 'compare/garageplug-alternative': 'checks', 'compare/autorox-alternative': 'checks',
 };
 
@@ -238,6 +258,14 @@ export const landingVisuals = {
       float: ['Bill sent', 'Commission added for Anu'] },
     road: { theme: 'cut', mover: 'scissors', title: 'Every client, from booking to commission.',
       stops: [['calendar', 'Booked', 'Stylist and time'], ['scissors', 'In the chair', 'Services added'], ['receipt', 'Billed', 'GST bill shared'], ['users', 'Commission', 'Counted for payroll']] },
+  },
+  'restaurant-chain-management-software': {
+    mock: { url: 'app.qelvix.in/outlets', title: 'Outlets today',
+      kpis: [['Outlets', '6'], ['Orders', '412'], ['Staff present', '58', 'ready']],
+      rows: [['MG Road outlet', '96 orders · 11 staff in', 'Open', 'ready'], ['Kakkanad outlet', '74 orders · 9 staff in', 'Open', 'ready'], ['Airport kiosk', 'Shift change at 4 PM', 'Shift change', 'progress']],
+      float: ['Payroll ready', 'Attendance closed for all outlets'] },
+    road: { theme: 'path', mover: 'utensils', title: 'Every outlet, one view for the owner.',
+      stops: [['clipboard', 'Orders', 'At each outlet'], ['users', 'Staff', 'Attendance by outlet'], ['receipt', 'Bills', 'GST lines filled'], ['grid', 'Chain view', 'Outlets side by side']] },
   },
   'erp-for-small-business': {
     mock: { url: 'app.qelvix.in/dashboard', title: 'Business today',

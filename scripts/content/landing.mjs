@@ -5,6 +5,7 @@
 //   vehicle-service-reminder-software  "vehicle service reminder software", "service reminder WhatsApp"
 //   car-detailing-software             "car detailing software", "ceramic coating job card"
 //   salon-billing-software             "salon billing software", "salon software India"
+//   restaurant-chain-management-software "restaurant chain management software", "multi outlet restaurant software"
 //   erp-for-small-business             "ERP for small business India", "cloud ERP for SMEs"
 //   compare/garageplug-alternative     "GaragePlug alternative"
 //   compare/autorox-alternative        "Autorox alternative"
@@ -171,6 +172,36 @@ export const landings = [
     posts: ['salon-staff-commission'],
   },
   {
+    path: 'restaurant-chain-management-software', short: 'Restaurant chain software', footer: true, home: true, priority: 0.8,
+    title: 'Restaurant Chain Management Software | Qelvix ERP',
+    description: 'Multi-outlet restaurant chain software for India: orders, staff and payroll for every outlet, GST billing and outlet-wise reports in one account. Free trial.',
+    eyebrow: 'Restaurant chain management software', h1Lead: 'Restaurant chain software,', h1Accent: 'every outlet in one account.',
+    lede: 'Each outlet takes its own orders and manages its own staff. You see all of them together: sales, attendance and payroll by outlet, without collecting numbers on the phone every night.',
+    answerTitle: 'What is restaurant chain management software?',
+    answer: 'Restaurant chain management software lets a group of outlets run on one system while each outlet keeps its own orders, staff and bills. Qelvix gives every outlet the order system and employee management, keeps managers to their own outlet, and gives the owner one view of the whole chain, with payroll and accounts connected.',
+    answerPoints: ['Many outlets in one account', 'Managers limited to their outlet', 'Payroll with PF and ESI for every outlet'],
+    rowsTitle: 'Built for more than one outlet',
+    rows: [
+      { title: 'Same system at every outlet', text: 'Open a new outlet without new software.', points: ['Order system at each outlet', 'Same way of working everywhere', 'Browser and mobile app'] },
+      { title: 'Staff across the chain', text: 'Know who works where, and pay them right.', points: ['Staff records by outlet', 'Attendance and leave', 'Payroll with PF and ESI, payslips on the phone'] },
+      { title: 'One view for the owner', text: 'Compare outlets on facts, not phone calls.', points: ['Reports by outlet and for the chain', 'Role-based access', 'Bills and payroll post to the accounts'] },
+    ],
+    stepsTitle: 'Bring your chain onto Qelvix',
+    steps: [
+      { title: 'Tell us about your outlets', text: 'How many, what they serve and how many staff.' },
+      { title: 'We set up a trial', text: 'Your outlets, roles and staff.' },
+      { title: 'Run it free for 30 days', text: 'Then we quote for the modules and outlets you keep.' },
+    ],
+    faqs: [
+      { q: 'Can one owner see all outlets together?', a: 'Yes. All outlets sit in one account. The owner sees every outlet, and each manager sees only the outlet they run.' },
+      { q: 'Can staff move between outlets?', a: 'Staff records belong to an outlet and can be updated when someone moves. Tell us how your teams work during the trial. <!-- VERIFY: staff transfer between outlets -->' },
+      { q: 'Is this only for chains?', a: 'No. A single restaurant uses the same system. See <a href="/industries/restaurant">restaurant management software</a>.' },
+      { q: 'What does it cost?', a: `Start with a 30-day free trial, then ${P}. Pricing depends on modules and outlets.` },
+    ],
+    related: [['Restaurant management software', '/industries/restaurant'], ['Multi-branch management', '/platform/multi-branch'], ['Payroll and HR', '/modules/payroll'], ['Reports and BI', '/modules/reports']],
+    posts: ['how-to-manage-multiple-restaurant-outlets', 'restaurant-staff-management'],
+  },
+  {
     path: 'erp-for-small-business', short: 'ERP for small business', footer: true, home: true, priority: 0.9,
     title: 'Cloud ERP Software for Small Business in India | Qelvix ERP',
     description: 'Cloud ERP for Indian small businesses: billing, inventory, purchasing, payroll, accounting and CRM in one system, set up for your industry. Free trial.',
@@ -178,7 +209,7 @@ export const landings = [
     lede: 'Big ERPs are built for big companies. Qelvix gives a small business the same connected system (billing, stock, purchasing, payroll and accounts) without the consultants, with screens set up for your kind of business.',
     answerTitle: 'What is ERP for a small business?',
     answer: 'ERP (enterprise resource planning) software connects the parts of a business that usually live in separate apps and notebooks: sales and billing, stock, purchasing, staff and payroll, and accounts. For a small business that means one login, no double entry and numbers you can trust. Qelvix is cloud ERP made for Indian small businesses, from a single garage to many branches.',
-    answerPoints: ['15 modules, switched on as you need them', 'Industry setups: garage, car wash, clinic, salon, retail', 'Browser and mobile app'],
+    answerPoints: ['15 modules, switched on as you need them', 'Industry setups: garage, car wash, clinic, salon, restaurant, retail', 'Browser and mobile app'],
     rowsTitle: 'When a small business needs ERP',
     rows: [
       { title: 'You type the same thing twice', text: 'Job in one app, bill in another, stock in Excel.', points: ['One customer record', 'Bills from jobs', 'Stock from bills and purchases'] },
@@ -192,7 +223,7 @@ export const landings = [
       { title: 'Use it free for 30 days', text: 'Then we quote for the modules you kept.' },
     ],
     faqs: [
-      { q: 'What is the best ERP for a small business in India?', a: 'The best ERP is the one that fits your industry without heavy customisation. General ERPs need a consultant to set up; Qelvix comes with setups for garages, car washes, clinics, salons, retail and logistics, and you can test it free for 30 days.' },
+      { q: 'What is the best ERP for a small business in India?', a: 'The best ERP is the one that fits your industry without heavy customisation. General ERPs need a consultant to set up; Qelvix comes with setups for garages, car washes, clinics, salons, restaurants, retail and logistics, and you can test it free for 30 days.' },
       { q: 'How much does ERP cost for a small business?', a: `It depends on modules, users and branches. Qelvix does not use one-size plans: ${P} and we will quote for your setup.` },
       { q: 'Is ERP different from accounting software?', a: 'Accounting software records the money. ERP also runs the operations that create it (jobs, stock, purchases and staff) and posts to accounts automatically.' },
       { q: 'How long does it take to implement?', a: 'Most small businesses are running within the 30-day trial, with our help loading customers and parts. <!-- VERIFY: typical onboarding time -->' },
@@ -220,7 +251,7 @@ export const landings = [
         ['GST e-invoice and e-way bill', '<span class="yes">Yes</span>', 'Check with vendor'],
         ['Payroll and HR', '<span class="yes">Yes</span>: attendance, PF and ESI, payroll runs, payslips, hiring', 'Not a focus of its public pages'],
         ['General ledger accounting', '<span class="yes">Yes</span>: auto-posting, trial balance', 'Check with vendor'],
-        ['Other industries', 'Car wash, clinic, salon, retail, logistics', 'Automotive focused'],
+        ['Other industries', 'Car wash, clinic, salon, restaurant, retail, logistics', 'Automotive focused'],
         ['Pricing', 'Contact for pricing; 30-day free trial', 'Quote-based (not published)'],
       ],
       note: 'Sources: <a href="https://www.capterra.in/software/166660/garageplug" rel="nofollow noopener" target="_blank">GaragePlug on Capterra India</a> and GaragePlug\'s own website, viewed December 2026. GaragePlug is a trademark of its owner; Qelvix is not affiliated with it.',

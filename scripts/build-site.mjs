@@ -98,7 +98,8 @@ function industryHomeCards() {
           <span class="module-link">See the ${esc(ind.short)} setup ${arrow}</span>
         </a>`);
   const n = industries.length;
-  cards.push(`        <a class="module-card module-card-wide" href="/contact" aria-labelledby="ind-other" style="--i:${n}">
+  // The "something else" card spans two columns only when that fills the last row of the 3-column grid.
+  cards.push(`        <a class="module-card${n % 3 === 1 ? ' module-card-wide' : ''}" href="/contact" aria-labelledby="ind-other" style="--i:${n}">
           <div class="module-top">
             <span class="module-num" aria-hidden="true">${String(n + 1).padStart(2, '0')}</span>
             <span class="module-icon">${icon('chat')}</span>
@@ -242,7 +243,7 @@ function renderPage({ path, title, description, crumbs = [], body, extraLd = [],
   if (faqs && faqs.length) graph.push(faqLd(faqs));
   graph.push(...extraLd);
   const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
-  const ogAlt = 'Qelvix ERP: run your whole business on one platform. Garages, car wash, clinics, salons, retail and logistics.';
+  const ogAlt = 'Qelvix ERP: run your whole business on one platform. Garages, car wash, clinics, salons, restaurants, retail and logistics.';
 
   return `<!DOCTYPE html>
 <html lang="en-IN">
@@ -818,7 +819,7 @@ ${industries.map((i, n) => `        <a class="index-row" href="/industries/${i.s
       inner: `<div class="center reveal">${chips(landings.map((l) => [l.short, `/${l.path}`])).replace('chip-list', 'chip-list chip-list-center')}</div>` }),
     endCta(),
   ].join('\n\n');
-  emit(path, renderPage({ path, title: 'Garage, Car Wash, Clinic & Salon Software | Qelvix', description: 'Qelvix ERP setups for garages, automotive businesses, car washes, doctor clinics, salons, retail showrooms and logistics companies in India.', crumbs: [['Industries', path]], body, bodyClass: 'page-hub',
+  emit(path, renderPage({ path, title: 'Garage, Car Wash, Clinic & Salon Software | Qelvix', description: 'Qelvix ERP setups for garages, automotive businesses, car washes, doctor clinics, salons, restaurants, retail showrooms and logistics companies in India.', crumbs: [['Industries', path]], body, bodyClass: 'page-hub',
     extraLd: [{ '@type': 'ItemList', name: 'Qelvix industry setups', itemListElement: industries.map((i, n) => ({ '@type': 'ListItem', position: n + 1, name: i.label, url: `${SITE}/industries/${i.slug}` })) }] }), 0.8);
 }
 
@@ -1193,7 +1194,7 @@ ${sitemap.map(([p, pr]) => `  <url><loc>${urlOf(p)}</loc><lastmod>${TODAY}</last
 const line = (title, path, note) => `- [${title}](${urlOf(path)})${note ? `: ${note}` : ''}`;
 writeFileSync(join(root, 'llms.txt'), `# Qelvix ERP
 
-> Qelvix ERP is cloud business management software for small and growing businesses in India: garages and two-wheeler service centres, car washes and detailing studios, doctor clinics, salons and beauty parlours, retail showrooms and logistics companies. It connects job cards, bookings, GST-ready invoicing, inventory, purchasing, payroll and HR, and accounting, and keeps customers updated with a no-login live status link and WhatsApp messages. It supports GST invoicing with e-invoice (IRN) and e-way bills, and PF and ESI in payroll. It has a mobile app and also runs in a web browser on phones, tablets and computers. Qelvix offers a 30-day free trial, then a monthly subscription based on the modules a business chooses. Prices are not published: contact Qelvix for pricing. WhatsApp messaging charges set by Meta are paid directly to Meta.
+> Qelvix ERP is cloud business management software for small and growing businesses in India: garages and two-wheeler service centres, car washes and detailing studios, doctor clinics, salons and beauty parlours, restaurants and restaurant chains, retail showrooms and logistics companies. It connects job cards, bookings, GST-ready invoicing, inventory, purchasing, payroll and HR, and accounting, and keeps customers updated with a no-login live status link and WhatsApp messages. It supports GST invoicing with e-invoice (IRN) and e-way bills, and PF and ESI in payroll. It has a mobile app and also runs in a web browser on phones, tablets and computers. Qelvix offers a 30-day free trial, then a monthly subscription based on the modules a business chooses. Prices are not published: contact Qelvix for pricing. WhatsApp messaging charges set by Meta are paid directly to Meta.
 
 Contact: hello@qelvix.in, +91 99479 19201 (phone and WhatsApp), ${SITE}/contact
 

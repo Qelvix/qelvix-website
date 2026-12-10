@@ -1,6 +1,6 @@
 # Qelvix ERP
 
-> Qelvix ERP is cloud business management software for small and growing businesses in India: garages and two-wheeler service centres, car washes and detailing studios, doctor clinics, salons and beauty parlours, retail showrooms and logistics companies. It connects job cards, bookings, GST-ready invoicing, inventory, purchasing, payroll and HR, and accounting, and keeps customers updated with a no-login live status link and WhatsApp messages. It supports GST invoicing with e-invoice (IRN) and e-way bills, and PF and ESI in payroll. It has a mobile app and also runs in a web browser on phones, tablets and computers. Qelvix offers a 30-day free trial, then a monthly subscription based on the modules a business chooses. Prices are not published: contact Qelvix for pricing. WhatsApp messaging charges set by Meta are paid directly to Meta.
+> Qelvix ERP is cloud business management software for small and growing businesses in India: garages and two-wheeler service centres, car washes and detailing studios, doctor clinics, salons and beauty parlours, restaurants and restaurant chains, retail showrooms and logistics companies. It connects job cards, bookings, GST-ready invoicing, inventory, purchasing, payroll and HR, and accounting, and keeps customers updated with a no-login live status link and WhatsApp messages. It supports GST invoicing with e-invoice (IRN) and e-way bills, and PF and ESI in payroll. It has a mobile app and also runs in a web browser on phones, tablets and computers. Qelvix offers a 30-day free trial, then a monthly subscription based on the modules a business chooses. Prices are not published: contact Qelvix for pricing. WhatsApp messaging charges set by Meta are paid directly to Meta.
 
 Contact: hello@qelvix.in, +91 99479 19201 (phone and WhatsApp), https://www.qelvix.in/contact
 
@@ -10,6 +10,7 @@ Contact: hello@qelvix.in, +91 99479 19201 (phone and WhatsApp), https://www.qelv
 - [Car wash & detailing](https://www.qelvix.in/industries/car-wash): Wash bays, a job card for every vehicle, live status for customers and billing.
 - [Doctor clinics](https://www.qelvix.in/industries/doctor-clinic): Patient records, doctor calendar, visit records and clinic billing.
 - [Salons & beauty parlours](https://www.qelvix.in/industries/salon-beauty-parlour): Service menu, stylist calendar, commission, loyalty and billing.
+- [Restaurants & chains](https://www.qelvix.in/industries/restaurant): Order system, staff management, billing and outlets for restaurants and chains.
 - [Retail & showrooms](https://www.qelvix.in/industries/retail-showroom): Stock, buying, billing, customers and offers for a shop or showroom.
 - [Logistics companies](https://www.qelvix.in/industries/logistics): Staff, payroll, invoicing, purchasing and accounts for the office side.
 
@@ -44,6 +45,7 @@ Contact: hello@qelvix.in, +91 99479 19201 (phone and WhatsApp), https://www.qelv
 - [Vehicle service reminders](https://www.qelvix.in/vehicle-service-reminder-software): Automatic vehicle service reminders on WhatsApp: service due, PPF renewal, insurance and windshield, with Book buttons that turn reminders into bookings.
 - [Car detailing software](https://www.qelvix.in/car-detailing-software): Software for car detailing studios: ceramic coating, PPF and polishing job cards, bay planning, estimates, warranties, renewal reminders and billing.
 - [Salon billing software](https://www.qelvix.in/salon-billing-software): Salon billing software for India: fast POS for services and products, stylist commission, loyalty, memberships, appointments and stock. 30-day free trial.
+- [Restaurant chain software](https://www.qelvix.in/restaurant-chain-management-software): Multi-outlet restaurant chain software for India: orders, staff and payroll for every outlet, GST billing and outlet-wise reports in one account. Free trial.
 - [ERP for small business](https://www.qelvix.in/erp-for-small-business): Cloud ERP for Indian small businesses: billing, inventory, purchasing, payroll, accounting and CRM in one system, set up for your industry. Free trial.
 - [GaragePlug alternative](https://www.qelvix.in/compare/garageplug-alternative): Looking for a GaragePlug alternative? Compare Qelvix and GaragePlug for job cards, billing, payroll, accounting and pricing, and see which fits your garage.
 - [Autorox alternative](https://www.qelvix.in/compare/autorox-alternative): Comparing Autorox alternatives? See how Qelvix compares for workshop job cards, customer updates, payroll, accounting and pricing for Indian garages.
@@ -56,6 +58,8 @@ Contact: hello@qelvix.in, +91 99479 19201 (phone and WhatsApp), https://www.qelv
 - [Contact](https://www.qelvix.in/contact)
 
 ## Guides
+- [How to Manage Multiple Restaurant Outlets: A Practical Guide for Chain Owners](https://www.qelvix.in/blog/how-to-manage-multiple-restaurant-outlets): Standard processes, the right outlet managers, daily numbers and one system: how to run a restaurant chain without losing control.
+- [Restaurant Staff Management: Shifts, Attendance, Payroll and Retention](https://www.qelvix.in/blog/restaurant-staff-management): Roles, shifts, attendance, payroll with PF and ESI, and how to keep good kitchen and service staff.
 - [Vehicle Job Card Format: Every Field a Garage Needs (Free Template)](https://www.qelvix.in/blog/job-card-format-for-vehicle-service): The fields every car or bike service job card should have, a copy-ready template, and the mistakes that cost workshops money.
 - [Garage GST Invoice Format: What to Include for Car and Bike Repairs](https://www.qelvix.in/blog/garage-gst-invoice-format): The mandatory fields on a garage tax invoice, how to show labour and parts, and a sample layout you can check your bills against.
 - [How to Start a Car Wash Business in India: A Practical Checklist](https://www.qelvix.in/blog/how-to-start-a-car-wash-business-in-india): Choosing a format and location, equipment and water, registrations, building a service menu and the systems that bring customers back.

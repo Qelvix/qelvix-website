@@ -212,6 +212,46 @@ export const industries = [
   },
 
   {
+    slug: 'restaurant',
+    short: 'restaurant',
+    label: 'Restaurants & chains',
+    icon: 'utensils',
+    blurb: 'Order system, staff management, billing and outlets for restaurants and chains.',
+    // Source: the owner, 2026-12-10: Qelvix has restaurant and restaurant-chain management software with an order system
+    // and employee management. Payroll with PF/ESI, GST billing, multi-branch and reports are platform features already on
+    // this site. Nothing else (POS hardware, KOT printing, table maps, online aggregators, recipe stock) is claimed until
+    // the owner confirms it.
+    title: 'Restaurant Management Software — Qelvix ERP',
+    description: 'Qelvix ERP for restaurants and restaurant chains: order system, staff management, attendance and payroll, GST billing and reports across outlets.',
+    eyebrow: 'Qelvix ERP for restaurants and restaurant chains',
+    h1Lead: 'Run your restaurant',
+    h1Accent: 'from order to payroll.',
+    lede: 'An order system for your outlet, staff management with attendance and payroll, GST billing and reports, for one restaurant or a chain of outlets.',
+    cardsTitle: 'What a restaurant runs on Qelvix',
+    cardsSub: 'Start with orders and staff, then switch on the back office modules you need.',
+    cards: [
+      { icon: 'clipboard', title: 'Order system',
+        text: 'Take orders and follow each one until it is served and billed.', // VERIFY: order system details (dine-in, takeaway, delivery, KOT) not yet confirmed
+        points: ['Orders recorded in one place', 'Order status your team can see', 'Orders turned into bills without retyping'] },
+      { icon: 'users', title: 'Employee management', href: '/modules/payroll',
+        text: 'Kitchen, service and counter staff in one register.',
+        points: ['Staff records for every outlet', 'Attendance and leave', 'Payroll runs with PF and ESI'] },
+      { icon: 'briefcase', title: 'Staff self-service', href: '/modules/employeeportal',
+        text: 'Staff check their own attendance, leave and payslips on a phone.',
+        points: ['Leave requests and approval', 'Payslips for any month'] },
+      { icon: 'receipt', title: 'GST billing', href: '/modules/invoices',
+        text: 'Bills with GST lines and a payment status, posted to your accounts.',
+        points: ['Tax lines on every bill', 'Paid, partial and unpaid status', 'Shared as a PDF'] },
+      { icon: 'grid', title: 'Outlets and chains', href: '/platform/multi-branch',
+        text: 'One account for every outlet, with staff limited to the outlet they work in.',
+        points: ['Many branches in one account', 'Owners see every outlet', 'Role-based access'] },
+      { icon: 'landmark', title: 'Reports and accounts', href: '/modules/reports',
+        text: 'See sales and staff costs by outlet, with the books kept for you.',
+        points: ['Business overview report', 'Bills and payroll post to the ledger'] },
+    ],
+  },
+
+  {
     slug: 'retail-showroom',
     short: 'retail',
     label: 'Retail & showrooms',
