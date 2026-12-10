@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#060B16" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Qelvix ERP">
+<meta property="og:site_name" content="Qelvix">
 <meta property="og:locale" content="en_IN">
 <meta property="og:url" content="https://www.qelvix.in/blog/two-wheeler-service-center-management">
 <meta property="og:title" content="Two-Wheeler Service Centre Management Guide | Qelvix">
@@ -227,8 +227,8 @@
         <svg class="icon icon-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
         <svg class="icon icon-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
       </button>
-      <button class="pill pill-outline pill-sm header-cta header-demo js-open-demo" type="button">Request a demo</button>
-      <button class="pill pill-accent pill-sm header-cta js-open-demo" data-intent="trial" type="button">Free trial</button>
+      <a class="pill pill-outline pill-sm header-cta header-demo js-open-demo" href="/demo">Book a demo</a>
+      <a class="pill pill-accent pill-sm header-cta js-open-demo" data-intent="trial" href="/free-trial">Free trial</a>
       <button class="icon-btn menu-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="primaryNav">
         <svg class="icon icon-menu" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg>
         <svg class="icon icon-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
@@ -410,10 +410,11 @@
         <details open>
           <summary><h2>Company</h2><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary>
           <ul>
-            <li><a href="/about">About us</a></li>
-            <li><a href="/contact">Contact</a></li>
+            <li><a href="/free-trial">Start 30-day free trial</a></li>
+            <li><a href="/demo">Book a free demo</a></li>
             <li><a href="/pricing">Pricing</a></li>
-            <li><a href="/free-trial">30-day free trial</a></li>
+            <li><a href="/contact">Contact us</a></li>
+            <li><a href="/about">About us</a></li>
             <li><a href="/blog">Blog and guides</a></li>
             <li><a href="/faq">FAQ</a></li>
             <li><a href="/privacy-policy">Privacy policy</a></li>
@@ -629,8 +630,13 @@
     root.classList.remove('dialog-open');
     if (dialogOpener && dialogOpener.focus) dialogOpener.focus();
   }
+  // Header buttons are real links (/demo, /free-trial) so search engines see those pages; a plain click opens the dialog.
   document.querySelectorAll('.js-open-demo, #openDemoForm').forEach(btn => {
-    btn.addEventListener('click', openDemoModal);
+    btn.addEventListener('click', (e) => {
+      if (btn.tagName === 'A' && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)) return;
+      e.preventDefault();
+      openDemoModal(e);
+    });
   });
   document.getElementById('demoModalClose').addEventListener('click', closeDemoModal);
   overlay.addEventListener('click', (e) => {

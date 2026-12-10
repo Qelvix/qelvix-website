@@ -25,6 +25,12 @@ export const generalFaqs = [
   { q: 'How do I get support?', a: 'Call or WhatsApp +91 99479 19201 or email hello@qelvix.in.' },
 ];
 
+const demoFaqs = [
+  { q: 'Is the demo free?', a: 'Yes. The demo is free and there is no obligation to buy.' },
+  { q: 'Can I try Qelvix myself after the demo?', a: 'Yes. Start the <a href="/free-trial">30-day free trial</a> and run your real work on Qelvix. No card needed.' },
+  { q: 'Will you tell me the price in the demo?', a: 'We quote for your setup: the modules you choose and your number of branches. Ask us during the demo or see <a href="/pricing">how pricing works</a>.' },
+];
+
 const contactLd = {
   '@type': 'ContactPage',
   name: 'Contact Qelvix',
@@ -45,7 +51,7 @@ const legalWrap = (b, html) => {
 export const pages = [
   {
     path: 'about', priority: 0.6,
-    title: 'About Qelvix: Cloud ERP for Indian Service Businesses',
+    title: 'About Us | Qelvix Cloud ERP for Indian Businesses',
     description: 'Qelvix builds cloud ERP for Indian small businesses: garages, car washes, clinics, salons and shops. Why we built it, what we believe and how we work.',
     crumbs: [['About', 'about']],
     body: (b) => [
@@ -68,7 +74,7 @@ export const pages = [
 
   {
     path: 'contact', priority: 0.7,
-    title: 'Contact Qelvix: Demo, Free Trial & Pricing Enquiries',
+    title: 'Contact Qelvix | WhatsApp, Phone & Email Support',
     description: 'Contact Qelvix on WhatsApp, phone or email for a demo, a 30-day free trial or pricing for your business. +91 99479 19201, hello@qelvix.in.',
     crumbs: [['Contact', 'contact']],
     faqs: [
@@ -96,8 +102,36 @@ export const pages = [
   },
 
   {
+    path: 'demo', priority: 0.8,
+    title: 'Book a Free Demo | Qelvix ERP',
+    description: 'Book a free demo of Qelvix ERP. We show you job cards, GST billing, stock, payroll and WhatsApp updates set up for your kind of business.',
+    crumbs: [['Book a demo', 'demo']],
+    faqs: demoFaqs,
+    body: (b) => [
+      b.hero({ crumbs: [['Book a demo', 'demo']], eyebrow: 'Free demo', h1Lead: 'See Qelvix working', h1Accent: 'for your kind of business.', lede: 'Tell us what you run and we will show you Qelvix set up for it: your job cards or bookings, your bills, your stock and your staff. Ask anything, then decide if you want the 30-day free trial.', note: false, buttons: false,
+        aside: `<div class="reveal" data-reveal="right">${b.leadForm({ source: 'demo', title: 'Book your free demo', sub: 'Leave your number. We get back to you on WhatsApp or by phone to fix a time.', button: 'Book my demo' }).replace(/<p class="lead-badge">[\s\S]*?<\/p>/, `<p class="lead-badge">${b.icon('calendar')}Free demo · no obligation</p>`).replace('to set up your trial', 'to fix a time for your demo')}</div>` }),
+      b.section({ id: 'what', alt: true, eyebrow: 'In the demo', title: 'What we show you.', inner: b.cardGrid([
+        { icon: 'clipboard', title: 'Your daily work', text: 'Job cards, bookings or orders, set up the way your business runs.', href: '/modules/jobcards' },
+        { icon: 'receipt', title: 'GST billing', text: 'Invoices with e-invoice and e-way bill, and payment tracking.', href: '/modules/invoices' },
+        { icon: 'package', title: 'Stock and purchasing', text: 'Low-stock alerts, purchase orders and vendors.', href: '/modules/inventory' },
+        { icon: 'users', title: 'Staff and payroll', text: 'Attendance, salaries with PF and ESI, and payslips.', href: '/modules/payroll' },
+        { icon: 'chat', title: 'WhatsApp updates', text: 'Status links, feedback and reminders for your customers.', href: '/platform/whatsapp-updates' },
+        { icon: 'grid', title: 'Reports and branches', text: 'Daily numbers for one shop or many branches.', href: '/platform/multi-branch' },
+      ], { linkLabel: 'Learn more' }) }),
+      b.section({ id: 'how', eyebrow: 'How it works', title: 'From request to demo.', inner: b.stepList([
+        { title: 'Send your details', text: 'Fill in the form or message us on WhatsApp with your business type.' },
+        { title: 'We fix a time', text: 'We get back to you on WhatsApp or by phone.' },
+        { title: 'See it for your business', text: 'We walk you through Qelvix set up for your trade and answer your questions.' },
+        { title: 'Try it or get a quote', text: 'Start the 30-day free trial, or ask us for pricing for the modules you need.' },
+      ]) }),
+      b.faqSplit(demoFaqs, 'Demo questions'),
+      b.endCta({ title: 'Prefer to try it yourself?', second: { label: 'Contact us', href: '/contact' } }),
+    ].join('\n\n'),
+  },
+
+  {
     path: 'pricing', priority: 0.9,
-    title: 'Qelvix ERP Pricing: Get a Quote, 30-Day Free Trial',
+    title: 'Pricing: Get a Quote for Your Business | Qelvix ERP',
     description: 'Qelvix ERP pricing is quoted for the modules and branches you use. Contact us for pricing and start with a 30-day free trial with setup help.',
     crumbs: [['Pricing', 'pricing']],
     faqs: [
@@ -135,7 +169,7 @@ export const pages = [
 
   {
     path: 'free-trial', priority: 0.9,
-    title: 'Start Your 30-Day Free Trial of Qelvix ERP',
+    title: 'Start 30-Day Free Trial | Qelvix ERP',
     description: 'Try Qelvix ERP free for 30 days: job cards, GST billing, inventory, payroll and WhatsApp updates, set up for your business. No card needed.',
     crumbs: [['Free trial', 'free-trial']],
     body: (b) => [
@@ -161,7 +195,7 @@ export const pages = [
 
   {
     path: 'faq', priority: 0.7,
-    title: 'Qelvix ERP FAQ: Pricing, Free Trial, Features & Support',
+    title: 'FAQ: Pricing, Free Trial & Support | Qelvix ERP',
     description: 'Answers to common questions about Qelvix ERP: who it is for, pricing, the 30-day free trial, GST invoices, mobile use, WhatsApp updates, data and support.',
     crumbs: [['FAQ', 'faq']],
     body: (b) => [

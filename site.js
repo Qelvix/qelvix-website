@@ -11,6 +11,7 @@
     var error = form.querySelector('.lead-error');
     var done = form.querySelector('.lead-done');
     var isContact = form.dataset.source === 'contact';
+    var isDemo = form.dataset.source === 'demo';
 
     function read() {
       var data = {};
@@ -33,7 +34,7 @@
     }
     function message(d) {
       return [
-        isContact ? 'Hi Qelvix, I would like to talk to you about my business.' : 'Hi Qelvix, I would like to start the 30-day free trial.',
+        isContact ? 'Hi Qelvix, I would like to talk to you about my business.' : isDemo ? 'Hi Qelvix, I would like to book a free demo.' : 'Hi Qelvix, I would like to start the 30-day free trial.',
         'Name: ' + d.name,
         'Phone: ' + d.phone,
         d.business ? 'Business: ' + d.business : '',
@@ -55,7 +56,7 @@
     if (mailBtn) mailBtn.addEventListener('click', function () {
       if (!valid()) return;
       var d = read();
-      var subject = isContact ? 'Enquiry from ' + (d.business || d.name) : 'Free trial request: ' + (d.business || d.name);
+      var subject = (isContact ? 'Enquiry from ' : isDemo ? 'Demo request: ' : 'Free trial request: ') + (d.business || d.name);
       finish('mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message(d)));
     });
   });

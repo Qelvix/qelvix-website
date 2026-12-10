@@ -63,7 +63,7 @@ const footerGroups = () => [
     ['All modules', '/modules'], ['Platform', '/platform']] },
   { title: 'Solutions', links: landings.filter((l) => l.footer).map((l) => [l.short, `/${l.path}`]) },
   { title: 'Company', links: [
-    ['About us', '/about'], ['Contact', '/contact'], ['Pricing', '/pricing'], ['30-day free trial', '/free-trial'],
+    ['Start 30-day free trial', '/free-trial'], ['Book a free demo', '/demo'], ['Pricing', '/pricing'], ['Contact us', '/contact'], ['About us', '/about'],
     ['Blog and guides', '/blog'], ['FAQ', '/faq'], ['Privacy policy', '/privacy-policy'], ['Terms of service', '/terms']] },
 ];
 
@@ -262,7 +262,7 @@ function renderPage({ path, title, description, crumbs = [], body, extraLd = [],
 ${noindex ? '' : `<link rel="canonical" href="${url}">\n`}<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#060B16" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="${ogType}">
-<meta property="og:site_name" content="Qelvix ERP">
+<meta property="og:site_name" content="Qelvix">
 <meta property="og:locale" content="en_IN">
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(title)}">
@@ -317,9 +317,9 @@ const crumbNav = (crumbs) => crumbs.length
   ? `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>${crumbs.map(([name, p], i) => `<span aria-hidden="true">/</span>${i === crumbs.length - 1 ? `<span aria-current="page">${esc(name)}</span>` : `<a href="/${p}">${esc(name)}</a>`}`).join('')}</nav>`
   : '';
 
-const ctaButtons = (second = { label: 'Request a demo' }) => `<div class="cta-row">
+const ctaButtons = (second = { label: 'Book a demo', href: '/demo' }) => `<div class="cta-row">
         <button class="pill pill-accent pill-lg js-open-demo" data-intent="trial" type="button">Start 30-day free trial ${arrow}</button>
-        ${second.href ? `<a class="pill pill-outline pill-lg" href="${second.href}">${esc(second.label)}</a>` : `<button class="pill pill-outline pill-lg js-open-demo" type="button">${esc(second.label)}</button>`}
+        ${second.href ? `<a class="pill pill-outline pill-lg${second.href === '/demo' ? ' js-open-demo' : ''}" href="${second.href}">${esc(second.label)}</a>` : `<button class="pill pill-outline pill-lg js-open-demo" type="button">${esc(second.label)}</button>`}
       </div>`;
 
 const heroTrust = `<ul class="hero-trust" aria-label="What you get">${['30 days free', 'No card needed', 'We set it up with you'].map((t) => `<li>${check}${t}</li>`).join('')}</ul>`;
@@ -825,7 +825,7 @@ ${industries.map((i, n) => `        <a class="index-row" href="/industries/${i.s
       inner: `<div class="center reveal">${chips(landings.filter((l) => !l.crumbs).map((l) => [l.short, `/${l.path}`]).concat([['Kerala', '/kerala/erp-software']])).replace('chip-list', 'chip-list chip-list-center')}</div>` }),
     endCta(),
   ].join('\n\n');
-  emit(path, renderPage({ path, title: 'Garage, Car Wash, Clinic & Salon Software | Qelvix', description: 'Qelvix ERP setups for garages, automotive businesses, car washes, doctor clinics, salons, restaurants, retail showrooms and logistics companies in India.', crumbs: [['Industries', path]], body, bodyClass: 'page-hub',
+  emit(path, renderPage({ path, title: 'Industries: Garage, Clinic, Salon & Restaurant | Qelvix', description: 'Qelvix ERP setups for garages, automotive businesses, car washes, doctor clinics, salons, restaurants, retail showrooms and logistics companies in India.', crumbs: [['Industries', path]], body, bodyClass: 'page-hub',
     extraLd: [{ '@type': 'ItemList', name: 'Qelvix industry setups', itemListElement: industries.map((i, n) => ({ '@type': 'ListItem', position: n + 1, name: i.label, url: `${SITE}/industries/${i.slug}` })) }] }), 0.8);
 }
 
@@ -930,7 +930,7 @@ ${MODULE_GROUPS.map(([title, sub, ids], gi) => `        <div class="module-group
       ]).replace('class="timeline"', 'class="timeline timeline-row"') }),
     endCta(),
   ].join('\n\n');
-  emit(path, renderPage({ path, title: 'ERP Modules: Job Cards, Billing, Inventory, Payroll | Qelvix', description: 'All 15 Qelvix ERP modules: job cards, GST invoicing, inventory, purchasing, payroll and HR, accounting, CRM, reminders, reports and more.', crumbs: [['Modules', path]], body, bodyClass: 'page-hub',
+  emit(path, renderPage({ path, title: 'Modules: Job Cards, Billing, Inventory & Payroll | Qelvix', description: 'All 15 Qelvix ERP modules: job cards, GST invoicing, inventory, purchasing, payroll and HR, accounting, CRM, reminders, reports and more.', crumbs: [['Modules', path]], body, bodyClass: 'page-hub',
     extraLd: [{ '@type': 'ItemList', name: 'Qelvix ERP modules', itemListElement: modules.map((m, n) => ({ '@type': 'ListItem', position: n + 1, name: m.short, url: `${SITE}/modules/${m.id}` })) }] }), 0.8);
 }
 
@@ -1045,7 +1045,7 @@ for (const l of landings) {
       { title: 'Staff, payroll and accounts', text: 'Attendance, salaries with PF and ESI, and accounts that post themselves.', points: ['<a href="/modules/payroll">Payroll</a> and payslips', 'Staff self-service portal', '<a href="/modules/accounting">Accounting</a> and reports'] },
     ],
     faqs, faqTitle: 'Free trial questions', related: [['Pricing', '/pricing'], ['All modules', '/modules'], ['All industries', '/industries'], ['Contact', '/contact']] });
-  emit(path, renderPage({ path, title: 'Start Your 30-Day Free Trial of Qelvix ERP', description: 'Try Qelvix ERP free for 30 days: job cards, GST billing, inventory, payroll and WhatsApp updates, set up for your business. No card needed.',
+  emit(path, renderPage({ path, title: 'Start 30-Day Free Trial | Qelvix ERP', description: 'Try Qelvix ERP free for 30 days: job cards, GST billing, inventory, payroll and WhatsApp updates, set up for your business. No card needed.',
     crumbs: [['Free trial', path]], body, faqs, bodyClass: 'page-landing', foot: stickyCta }), 0.9);
 }
 
@@ -1169,7 +1169,7 @@ if (verify.size) console.log(`To confirm (VERIFY notes, removed from the HTML):\
     ['How long is the free trial? What is included in the trial?', 'The free trial is 30 days with full access. We set up Qelvix for your business and help you load your customers and stock. No card needed. See the <a href="/free-trial">free trial</a>.', 'free-trial', '30-day free trial'],
     ['Can I use Qelvix for my business? Is it right for my clinic, salon, garage or shop?', `Qelvix has setups for ${industries.map((i) => i.label.toLowerCase()).join(', ')}, and a general setup for other businesses. Pick yours on the <a href="/industries">industries page</a> or tell us about your business on WhatsApp.`, 'industries', 'Industries'],
     ['Can my customers track their vehicle service status?', 'Yes. Every job has a live status page that customers open from a link or QR code with no login, and they also get WhatsApp updates as the job moves.', 'modules/tracking', 'Live vehicle tracking'],
-    ['Can I get a demo?', 'Yes. Tap <strong>Request a demo</strong> at the top of any page, or message us on WhatsApp with your business type, and we will show you Qelvix set up for your kind of business.', 'contact', 'Contact'],
+    ['Can I get a demo?', 'Yes. Book one on the <a href="/demo">free demo page</a>, tap <strong>Book a demo</strong> at the top of any page, or message us on WhatsApp with your business type, and we will show you Qelvix set up for your kind of business.', 'contact', 'Contact'],
     ['How do I start the free trial? How do I sign up?', 'Fill in the short form on the <a href="/free-trial">free trial page</a> or tap <strong>Free trial</strong> at the top. We set up your company, help you load your data, and you use Qelvix free for 30 days. No card needed.', 'free-trial', '30-day free trial'],
     ['What modules does Qelvix have? What features are there?', `Qelvix has ${modules.length} connected modules: ${modules.map((m) => m.short.toLowerCase()).join(', ')}. You switch on the ones you need. See <a href="/modules">all modules</a>.`, 'modules', 'Modules'],
     ['Which industries do you support?', `Qelvix has setups for ${industries.map((i) => i.label.toLowerCase()).join(', ')}. See <a href="/industries">all industries</a>.`, 'industries', 'Industries'],
