@@ -164,12 +164,16 @@ function updateHome() {
   t = between(t, 'home-faq', faqHtml(homeFaqs));
   t = between(t, 'home-faq-ld', `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...faqLd(homeFaqs) })}</script>`, '');
   t = between(t, 'posts', posts.slice(0, 3).map((p, i) => postCard(p, i)).join('\n'));
+  // Each group is a <details> so phones can fold the footer (closed by the small script after the groups); on wider screens CSS keeps them open.
   t = between(t, 'footer', footerGroups().map((g) => `      <nav class="footer-col" aria-label="${esc(g.title)}">
-        <h2>${esc(g.title)}</h2>
-        <ul>
-${g.links.map(([label, href]) => `          <li><a href="${href}">${esc(label)}</a></li>`).join('\n')}
-        </ul>
-      </nav>`).join('\n'), '      ');
+        <details open>
+          <summary><h2>${esc(g.title)}</h2><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary>
+          <ul>
+${g.links.map(([label, href]) => `            <li><a href="${href}">${esc(label)}</a></li>`).join('\n')}
+          </ul>
+        </details>
+      </nav>`).join('\n') + `
+      <script>if (window.matchMedia('(max-width: 640px)').matches) document.querySelectorAll('.footer-col details').forEach(function (d) { d.open = false; });</script>`, '      ');
   if (t !== raw) writeFileSync(join(root, 'index.html'), t);
 }
 
@@ -245,6 +249,8 @@ function renderPage({ path, title, description, crumbs = [], body, extraLd = [],
   const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
   const ogAlt = 'Qelvix ERP: run your whole business on one platform. Garages, car wash, clinics, salons, restaurants, retail and logistics.';
 
+  // Wide tables scroll sideways on phones: make the scroll area reachable and named for keyboard and screen readers.
+  body = body.replace(/<div class="((?:table|compare)-wrap)([^"]*)">/g, '<div class="$1$2" tabindex="0" role="region" aria-label="Table, scroll sideways to see every column">');
   return `<!DOCTYPE html>
 <html lang="en-IN">
 <head>
@@ -737,14 +743,14 @@ const midCta = (title = 'Every feature on this page is in your free trial.', pop
     </div>
   </section>`;
 
-const stickyCtaPopup = `<div class="sticky-cta" data-sticky-cta>
+const stickyCtaPopup = `<aside class="sticky-cta" data-sticky-cta aria-label="Start free trial">
   <button class="pill pill-accent js-open-demo" data-intent="trial" type="button">Start 30-day free trial</button>
   <a class="icon-btn sticky-wa" href="https://wa.me/919947919201" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${icon('chat')}</a>
-</div>`;
-const stickyCta = `<div class="sticky-cta" data-sticky-cta>
+</aside>`;
+const stickyCta = `<aside class="sticky-cta" data-sticky-cta aria-label="Start free trial">
   <a class="pill pill-accent" href="#start">Start 30-day free trial</a>
   <a class="icon-btn sticky-wa" href="https://wa.me/919947919201" target="_blank" rel="noopener" aria-label="WhatsApp us">${icon('chat')}</a>
-</div>`;
+</aside>`;
 
 const compareTable = (c) => `<div class="compare-wrap reveal"><table class="compare">
           <thead><tr>${c.head.map((h, i) => `<th scope="col"${i === 1 ? ' class="is-us"' : ''}>${esc(h)}</th>`).join('')}</tr></thead>
@@ -1104,6 +1110,7 @@ for (const p of posts) {
     <div class="wrap layout-aside">
       <article class="prose">
         <div class="answer"><p class="answer-title">Quick answer</p><p>${p.answer}</p></div>
+        ${toc ? `<details class="toc-mobile"><summary>On this page</summary><ol>${toc}</ol></details>` : ''}
 ${p.body}
       </article>
       <aside class="aside-card" aria-label="Try Qelvix">
