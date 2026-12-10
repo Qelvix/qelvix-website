@@ -183,6 +183,10 @@ export const landingExtras = {
   'restaurant-staff-management-software': ['Attendance in a notebook and overtime from memory', 'PF and ESI worked out by hand', 'Staff asking for payslips every month', 'Every outlet keeping its own staff register'],
   'cafe-billing-software': ['A billing app that knows nothing about your staff', 'Salaries worked out on a calculator', 'No clear picture of the day\'s sales', 'Starting over when you open a second cafe'],
   'cloud-kitchen-software': ['Orders scattered across tablets and phones', 'Cooks and packers paid from a notebook', 'No view of which kitchen makes money', 'A new app for every new kitchen'],
+  'workshop-management-software': ['Estimates on WhatsApp that never become jobs', 'A whiteboard to plan bays and technicians', 'Parts fitted but missed on the bill', 'No idea which technician is the busiest'],
+  'gst-billing-software': ['A billing app that knows nothing about your work', 'E-invoices made on a separate portal by hand', 'Unpaid bills followed up from memory', 'Your accountant retyping every invoice'],
+  'inventory-management-software': ['Stock counted at night in a notebook', 'Running out of the item every customer asks for', 'Sales and stock in different apps', 'No record of why the count changed'],
+  'whatsapp-crm-software': ['Customer numbers scattered across staff phones', 'Enquiries that nobody follows up', '"Is it ready?" calls all day', 'Regular customers who quietly stop coming'],
   'erp-for-small-business': ['Billing in one app, stock in another, salaries in a notebook', 'Numbers that never match at month end', 'Software built for big companies and big budgets', 'Data stuck on one computer in the office'],
   'compare/garageplug-alternative': ['Payroll and attendance in a separate tool', 'Accounts kept in another system', 'Paying for features your garage does not use', 'Data split across apps'],
   'compare/autorox-alternative': ['Staff, salaries and accounts outside the workshop software', 'More tools to learn for a small team', 'Data typed twice between apps', 'Paying for features your workshop does not use'],
@@ -191,6 +195,7 @@ export const landingExtras = {
 export const landingIcons = {
   'garage-billing-software': 'receipt', 'job-card-software': 'clipboard', 'two-wheeler-service-center-software': 'wrench',
   'vehicle-service-reminder-software': 'bell', 'car-detailing-software': 'star', 'salon-billing-software': 'scissors', 'restaurant-chain-management-software': 'utensils', 'restaurant-billing-software': 'receipt', 'restaurant-order-management-system': 'clipboard', 'restaurant-staff-management-software': 'users', 'cafe-billing-software': 'receipt', 'cloud-kitchen-software': 'utensils',
+  'workshop-management-software': 'wrench', 'gst-billing-software': 'receipt', 'inventory-management-software': 'package', 'whatsapp-crm-software': 'chat',
   'erp-for-small-business': 'grid', 'compare/garageplug-alternative': 'checks', 'compare/autorox-alternative': 'checks',
 };
 
@@ -311,6 +316,38 @@ export const landingVisuals = {
       float: ['Peak hour', '38 orders in the last 30 minutes'] },
     road: { theme: 'path', mover: 'utensils', title: 'Every order, every kitchen.',
       stops: [['clipboard', 'Order in', 'Recorded once'], ['utensils', 'Cooking', 'Status for the team'], ['package', 'Packed', 'Ready to go'], ['grid', 'Reported', 'Sales by kitchen']] },
+  },
+  'workshop-management-software': {
+    mock: { url: 'app.qelvix.in/bookings', title: 'Workshop today',
+      kpis: [['Bays in use', '6 of 8'], ['Estimates sent', '5'], ['Ready', '4', 'ready']],
+      rows: [['Bay 3 · KL-07 CD 2231', 'Clutch overhaul · R. Menon', 'In progress', 'progress'], ['EST-318 · KL-41 B 9902', 'Dent and paint, rear door', 'Approved', 'ready'], ['Bay 6 · KL-39 F 1207', 'Periodic service · supervisor check', 'Quality check', 'check']],
+      float: ['Estimate approved', 'Job card opened for bay 2'] },
+    road: { theme: 'road', title: 'From estimate to delivery, one system.',
+      stops: [['receipt', 'Estimate', 'Shared and approved'], ['wrench', 'In the bay', 'Technician assigned'], ['checks', 'Quality check', 'Supervisor signs off'], ['bell', 'Delivered', 'Customer told on WhatsApp']] },
+  },
+  'gst-billing-software': {
+    mock: { url: 'app.qelvix.in/invoices', title: 'Invoices this week',
+      kpis: [['Invoices', '64'], ['E-invoices', '9'], ['Unpaid', '5']],
+      rows: [['INV-3120 · Sree Traders', 'E-invoice · IRN generated', 'Paid', 'ready'], ['INV-3119 · A. Rahman', 'Services and parts · GST 18%', 'Part paid', 'check'], ['INV-3118 · City Clinic', 'Shared as PDF on WhatsApp', 'Sent', 'progress']],
+      float: ['E-invoice ready', 'IRN added to INV-3120'] },
+    road: { theme: 'path', mover: 'receipt', title: 'From sale to the books.',
+      stops: [['clipboard', 'Sale or job', 'Recorded once'], ['receipt', 'GST invoice', 'Tax lines filled'], ['checks', 'E-invoice', 'IRN and e-way bill'], ['landmark', 'Accounts', 'Posted automatically']] },
+  },
+  'inventory-management-software': {
+    mock: { url: 'app.qelvix.in/inventory', title: 'Stock today',
+      kpis: [['Items', '1,240'], ['Low stock', '7'], ['On order', '3', 'ready']],
+      rows: [['Engine oil 5W-30, 3.5 L', '4 left · reorder at 10', 'Low', 'check'], ['Brake pads, front', 'PO-221 sent to vendor', 'On order', 'progress'], ['Air filter', '38 in stock', 'OK', 'ready']],
+      float: ['Low-stock alert', 'Engine oil is below the reorder level'] },
+    road: { theme: 'path', mover: 'package', title: 'Where every item goes.',
+      stops: [['landmark', 'Received', 'Against a purchase'], ['package', 'In stock', 'Counted for you'], ['receipt', 'Used or sold', 'Count goes down'], ['bell', 'Low stock', 'Reorder alert']] },
+  },
+  'whatsapp-crm-software': {
+    mock: { url: 'app.qelvix.in/customers', title: 'Customers this week',
+      kpis: [['Enquiries', '23'], ['Follow-ups due', '6'], ['Reminders sent', '41', 'ready']],
+      rows: [['Anjali P. · WhatsApp', 'Asked for a ceramic coating quote', 'Follow up', 'check'], ['Mohammed S.', 'Service due · reminder sent', 'Booked', 'ready'], ['Kiran V.', 'Status: quality check', 'Updated', 'progress']],
+      float: ['Customer tapped "Book"', 'Saturday 11 AM is confirmed'] },
+    road: { theme: 'path', mover: 'chat', title: 'From enquiry to regular customer.',
+      stops: [['chat', 'Enquiry', 'Logged with a follow-up'], ['calendar', 'Booked', 'Slot confirmed'], ['bell', 'Updates', 'Sent on WhatsApp'], ['star', 'Back again', 'Reminder and offer']] },
   },
   'erp-for-small-business': {
     mock: { url: 'app.qelvix.in/dashboard', title: 'Business today',

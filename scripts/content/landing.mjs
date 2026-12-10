@@ -12,6 +12,11 @@
 //   cafe-billing-software              "cafe billing software", "bakery billing software"
 //   cloud-kitchen-software             "cloud kitchen software"
 //   (industries/restaurant owns "restaurant management software"; nav: false keeps these out of the header menu)
+//   workshop-management-software      "workshop management software"
+//   gst-billing-software              "GST billing software", "e-invoice billing software"
+//   inventory-management-software     "inventory management software"
+//   whatsapp-crm-software             "CRM with WhatsApp", "WhatsApp CRM"
+//   kerala/*                          Kerala and city pages, from scripts/content/local.mjs
 //   erp-for-small-business             "ERP for small business India", "cloud ERP for SMEs"
 //   compare/garageplug-alternative     "GaragePlug alternative"
 //   compare/autorox-alternative        "Autorox alternative"
@@ -20,6 +25,8 @@
 // Competitor facts are limited to what was publicly visible in Dec 2026 and are cited; check before republishing.
 
 const P = '<a href="/pricing">contact us for pricing</a>';
+
+import { localLandings } from './local.mjs';
 
 export const landings = [
   {
@@ -326,6 +333,115 @@ export const landings = [
     posts: ['how-to-manage-multiple-restaurant-outlets', 'restaurant-staff-management'],
   },
   {
+    path: 'workshop-management-software', short: 'Workshop management software', footer: true, home: false, priority: 0.8,
+    title: 'Workshop Management Software for Auto Service | Qelvix',
+    description: 'Workshop management software for car and bike workshops: estimates, job cards, bay planning, parts stock, GST billing and payroll. Free 30-day trial.',
+    eyebrow: 'Workshop management software', h1Lead: 'Workshop management software', h1Accent: 'for every bay, job and bill.',
+    lede: 'A busy auto workshop runs on estimates, bays, technicians and parts all at once. Qelvix keeps them in one system, from the first estimate to the GST invoice and the technician\'s payslip.',
+    answerTitle: 'What is workshop management software?',
+    answer: 'Workshop management software runs an automobile workshop in one place: enquiries and estimates, job cards, bay and technician planning, parts used, quality checks, billing and customer updates. Qelvix is workshop management software that also includes payroll and accounts, so the owner sees the whole workshop, not just the job board.',
+    answerPoints: ['Estimates that turn into job cards', 'Bay and technician planning for the day', 'Parts, GST billing and payroll connected'],
+    rowsTitle: 'Built for how a workshop really runs',
+    rows: [
+      { title: 'Quote before you work', text: 'Clear estimates the customer approves.', points: ['Estimates from a ready service list', 'Draft, sent and approved status', 'Approved estimate becomes the job card'] },
+      { title: 'Plan the floor', text: 'Know which bay and technician is free.', points: ['Bay availability for the day', 'Technician assignment', 'Labour hours and parts on each job'] },
+      { title: 'Close jobs cleanly', text: 'Checked, billed and on the books.', points: ['Supervisor quality check', 'GST invoice from the job card', 'Technician productivity reports'] },
+    ],
+    stepsTitle: 'A job through the workshop',
+    steps: [
+      { title: 'Enquiry and estimate', text: 'Record the complaint and share the estimate.' },
+      { title: 'Job card', text: 'The approved estimate opens the job with a bay and technician.' },
+      { title: 'Work and quality check', text: 'Parts and labour are recorded; the supervisor signs off.' },
+      { title: 'Invoice and delivery', text: 'The GST invoice is ready and the customer is told on WhatsApp.' },
+    ],
+    faqs: [
+      { q: 'Is workshop management software different from garage software?', a: 'They are the same kind of software. "Workshop" is often used for larger auto workshops with several bays and departments. See <a href="/industries/garage">garage management software</a> for the full feature list.' },
+      { q: 'Can I use it for body shop and paint jobs?', a: 'Yes, for the workshop side: estimates, job cards, parts, labour and billing work the same way for body and paint work. Qelvix does not have a dedicated insurance claim workflow, so claims paperwork stays with your insurer\'s process. <!-- VERIFY: insurance claims -->' },
+      { q: 'Does it work for two-wheeler workshops?', a: 'Yes. Bikes and scooters use the same job cards, parts and billing. See <a href="/two-wheeler-service-center-software">two-wheeler service centre software</a>.' },
+      { q: 'What does workshop management software cost?', a: `Start with a 30-day free trial, then ${P}.` },
+    ],
+    related: [['Garage management software', '/industries/garage'], ['Job card software', '/job-card-software'], ['Enquiries, bookings and estimates', '/modules/pipeline'], ['Garage billing software', '/garage-billing-software']],
+    posts: ['how-to-choose-garage-management-software', 'job-card-format-for-vehicle-service', 'spare-parts-inventory-management'],
+  },
+  {
+    path: 'gst-billing-software', short: 'GST billing software', footer: true, home: true, priority: 0.9,
+    title: 'GST Billing Software with E-Invoice & E-Way Bill | Qelvix',
+    description: 'GST billing software for Indian small businesses: GST invoices, e-invoice (IRN), e-way bills, payment tracking and accounts in one system. Free 30-day trial.',
+    eyebrow: 'GST billing software', h1Lead: 'GST billing software', h1Accent: 'with e-invoice and e-way bill.',
+    lede: 'Make GST invoices from the work you already recorded, generate e-invoices and e-way bills when you need them, and see who has paid, all in the same system that runs your business.',
+    answerTitle: 'What is GST billing software?',
+    answer: 'GST billing software creates tax invoices that follow GST rules: your GSTIN, invoice number and date, customer details, HSN or SAC codes, tax rates and amounts. Qelvix GST billing software also supports e-invoicing (IRN) and e-way bills, tracks payments and posts every invoice to your accounts.',
+    answerPoints: ['GST invoices with tax lines', 'E-invoice (IRN) and e-way bill support', 'Paid, part-paid and unpaid tracking'],
+    rowsTitle: 'More than a billing app',
+    rows: [
+      { title: 'Bills from the work', text: 'No retyping at the counter.', points: ['Invoices from job cards, visits or the salon counter', 'Services and goods on separate lines', 'PDF, print and share on WhatsApp'] },
+      { title: 'E-invoice and e-way bill', text: 'For businesses above the e-invoice limit.', points: ['E-invoice (IRN) support', 'E-way bill support', 'One system for every kind of invoice'] },
+      { title: 'Money and books', text: 'Know what is owed and keep accounts right.', points: ['Paid, partial and unpaid status', 'Outstanding at a glance', 'Auto-posting to the general ledger'] },
+    ],
+    stepsTitle: 'From sale to filed numbers',
+    steps: [
+      { title: 'Record the sale or job', text: 'Services and items are added as you work.' },
+      { title: 'Invoice with GST', text: 'Tax lines are filled from your catalogue.' },
+      { title: 'Share and collect', text: 'Send the PDF and record full or part payment.' },
+      { title: 'Books updated', text: 'The invoice posts to your accounts for your accountant.' },
+    ],
+    faqs: [
+      { q: 'Is there free GST billing software?', a: `Free billing apps make invoices, but they stop there. Qelvix gives you 30 days free with billing, stock, payroll and accounts connected; after that, ${P}.` },
+      { q: 'Does Qelvix support e-invoicing and e-way bills?', a: 'Yes. Qelvix supports e-invoicing (IRN) and e-way bills. Read our guide to <a href="/blog/e-invoicing-for-small-business">e-invoicing for small business</a>.' },
+      { q: 'Which businesses can use this GST billing software?', a: 'Garages, car washes, clinics, salons, restaurants, retail showrooms and logistics companies use the same billing, set up for their own work. See <a href="/industries">all industries</a>.' },
+      { q: 'Can I export data to Tally?', a: 'Ask us during your trial and we will tell you what fits your accountant\'s setup. <!-- VERIFY: Tally export not confirmed -->' },
+    ],
+    related: [['Invoicing module', '/modules/invoices'], ['Accounting module', '/modules/accounting'], ['Garage billing software', '/garage-billing-software'], ['Restaurant billing software', '/restaurant-billing-software']],
+    posts: ['e-invoicing-for-small-business', 'garage-gst-invoice-format'],
+  },
+  {
+    path: 'inventory-management-software', short: 'Inventory management software', footer: false, home: false, nav: false, priority: 0.7,
+    title: 'Inventory Management Software for Indian SMBs | Qelvix',
+    description: 'Inventory management software for small businesses: stock that moves with every job and sale, low-stock alerts, purchase orders and warranties. Free trial.',
+    eyebrow: 'Inventory management software', h1Lead: 'Inventory management software', h1Accent: 'that counts as you work.',
+    lede: 'Stock goes wrong when it lives in a separate app. In Qelvix, every job, sale and purchase moves the count, so you see what is on the shelf without counting at night.',
+    answerTitle: 'What should inventory software do for a small business?',
+    answer: 'Inventory management software keeps a true count of what you have, shows what is running low and helps you buy on time. Qelvix ties stock to the work: parts used on a job card, products sold on an invoice and items received on a purchase order all update the count, with a reason for every change.',
+    answerPoints: ['Stock moves with jobs, sales and purchases', 'Reorder levels and low-stock alerts', 'Purchase orders to vendors'],
+    rowsTitle: 'Stock you can trust',
+    rows: [
+      { title: 'One catalogue', text: 'Every item with its number, category, cost and quantity.', points: ['Bulk import of your item list', 'Categories and brands', 'Stock adjustments with a reason'] },
+      { title: 'Buy on time', text: 'Alerts before the shelf is empty.', points: ['Reorder level per item', 'Low-stock alerts', 'Purchase orders and vendor bills'] },
+      { title: 'Connected to the rest', text: 'No double entry.', points: ['Used on job cards', 'Sold on GST invoices', 'Warranty card per part sold'] },
+    ],
+    faqs: [
+      { q: 'Does it support barcode scanning?', a: 'Qelvix is built for service businesses, showrooms and workshops rather than supermarket checkouts. Ask us about your counter during the trial. <!-- VERIFY: barcode support -->' },
+      { q: 'Can I manage stock across branches?', a: 'Branches run in one account with access scoped by branch. Tell us how your stores are set up during the trial. See <a href="/platform/multi-branch">multi-branch</a>.' },
+      { q: 'What does it cost?', a: `Start with a 30-day free trial, then ${P}.` },
+    ],
+    related: [['Inventory module', '/modules/inventory'], ['Purchasing module', '/modules/purchasing'], ['Retail showroom software', '/industries/retail-showroom'], ['GST billing software', '/gst-billing-software']],
+    posts: ['spare-parts-inventory-management'],
+  },
+  {
+    path: 'whatsapp-crm-software', short: 'WhatsApp CRM', footer: false, home: false, nav: false, priority: 0.7,
+    title: 'Customer Service CRM with WhatsApp Reminders | Qelvix',
+    description: 'A customer CRM with WhatsApp built in: enquiries, follow-ups, status updates, service reminders and offers for Indian service businesses. 30-day free trial.',
+    eyebrow: 'CRM with WhatsApp', h1Lead: 'A customer CRM', h1Accent: 'with WhatsApp built in.',
+    lede: 'Your customers already live on WhatsApp. Qelvix keeps every customer, enquiry and visit on record, and sends the updates, reminders and offers on WhatsApp for you.',
+    answerTitle: 'What is a WhatsApp CRM?',
+    answer: 'A WhatsApp CRM keeps your customer records and uses WhatsApp to talk to them: status updates, reminders and offers. In Qelvix the CRM is connected to the work itself, so a reminder goes out when a service is really due and a status message goes out when the job really moves.',
+    answerPoints: ['Customer records with full history', 'Enquiries with follow-up dates', 'WhatsApp updates, reminders and offers'],
+    rowsTitle: 'A CRM for service businesses',
+    rows: [
+      { title: 'Every enquiry followed up', text: 'Know who to call back today.', points: ['Source: walk-in, WhatsApp, website', 'Follow-up date and status', 'Enquiry turns into a booking'] },
+      { title: 'Customers told without calls', text: 'Updates as the work moves.', points: ['WhatsApp status messages', 'No-login status link', 'Ready-for-pickup alert'] },
+      { title: 'Customers who return', text: 'Reminders and offers at the right time.', points: ['Rules like "due 90 days after the last service"', 'Book, Remind later and Not now buttons', 'Offers with a valid-till date'] },
+    ],
+    faqs: [
+      { q: 'Who pays for WhatsApp messages?', a: 'WhatsApp updates are built into Qelvix. Meta charges for WhatsApp business messages, and you pay those charges to Meta directly, so you see exactly what messaging costs.' },
+      { q: 'Do I need the WhatsApp Business API?', a: 'Automated messages use Meta\'s WhatsApp business messaging. We help you set it up during your trial.' },
+      { q: 'Which businesses is it for?', a: 'It is built around service visits, so it fits garages, car washes and detailing studios best. Tell us about your business and we will show you how it fits.' },
+      { q: 'What does it cost?', a: `Start with a 30-day free trial, then ${P}. WhatsApp messaging charges are paid to Meta.` },
+    ],
+    related: [['WhatsApp updates', '/platform/whatsapp-updates'], ['Customers and vehicles', '/modules/customers'], ['Marketing and reminders', '/modules/marketing'], ['Vehicle service reminders', '/vehicle-service-reminder-software']],
+    posts: ['whatsapp-service-reminders-for-garages', 'car-wash-membership-and-loyalty-ideas'],
+  },
+  {
     path: 'erp-for-small-business', short: 'ERP for small business', footer: true, home: true, priority: 0.9,
     title: 'Cloud ERP Software for Small Business in India | Qelvix ERP',
     description: 'Cloud ERP for Indian small businesses: billing, inventory, purchasing, payroll, accounting and CRM in one system, set up for your industry. Free trial.',
@@ -431,4 +547,5 @@ export const landings = [
     related: [['Garage management software', '/industries/garage'], ['GaragePlug alternative', '/compare/garageplug-alternative'], ['Job card software', '/job-card-software']],
     posts: ['how-to-choose-garage-management-software'],
   },
+  ...localLandings,
 ];
