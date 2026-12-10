@@ -2,10 +2,13 @@
 // (for answer engines and skimmers), uses <h2 id="..."> for the table of contents, and links to the page that sells
 // the matching Qelvix feature. Tax facts are general guidance with a "check with your CA" line; no prices for Qelvix.
 
+import { indiaPosts1 } from './blog-india-1.mjs';
+import { indiaPosts2 } from './blog-india-2.mjs';
+
 const D = '2026-12-06';
 const D2 = '2026-12-10';
 
-export const posts = [
+const basePosts = [
   {
     slug: 'how-to-manage-multiple-restaurant-outlets', short: 'Manage multiple restaurant outlets', tag: 'Restaurants', date: D2,
     title: 'How to Manage Multiple Restaurant Outlets: A Practical Guide for Chain Owners',
@@ -974,3 +977,5 @@ export const posts = [
     ],
   },
 ];
+
+export const posts = [...indiaPosts1, ...indiaPosts2, ...basePosts];

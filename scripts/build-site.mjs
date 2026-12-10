@@ -1196,10 +1196,21 @@ if (verify.size) console.log(`To confirm (VERIFY notes, removed from the HTML):\
   console.log(`chat-kb.json: ${faq.length} answers, ${pagesIndex.length} pages.`);
 }
 
-writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+// Sitemaps: sitemap.xml is an index that points to one sub-sitemap for the blog and one for every other page.
+const urlset = (list) => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemap.map(([p, pr]) => `  <url><loc>${urlOf(p)}</loc><lastmod>${TODAY}</lastmod><priority>${pr.toFixed(1)}</priority></url>`).join('\n')}
+${list.map(([p, pr]) => `  <url><loc>${urlOf(p)}</loc><lastmod>${lastmodOf(p)}</lastmod><priority>${pr.toFixed(1)}</priority></url>`).join('\n')}
 </urlset>
+`;
+const postDate = Object.fromEntries(posts.map((p) => [`blog/${p.slug}`, p.date]));
+const lastmodOf = (p) => (postDate[p] && postDate[p] > TODAY ? postDate[p] : p === 'blog' ? posts.reduce((m, x) => (x.date > m ? x.date : m), TODAY) : TODAY);
+const isBlog = ([p]) => p === 'blog' || p.startsWith('blog/');
+const subSitemaps = [['sitemap-pages.xml', sitemap.filter((u) => !isBlog(u))], ['sitemap-blog.xml', sitemap.filter(isBlog)]];
+for (const [name, list] of subSitemaps) writeFileSync(join(root, name), urlset(list));
+writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${subSitemaps.map(([name, list]) => `  <sitemap><loc>${SITE}/${name}</loc><lastmod>${list.reduce((m, [p]) => (lastmodOf(p) > m ? lastmodOf(p) : m), TODAY)}</lastmod></sitemap>`).join('\n')}
+</sitemapindex>
 `);
 
 // llms.txt: a plain summary for AI answer engines (llmstxt.org format), with links to the pages that answer most questions.
@@ -1234,4 +1245,4 @@ ${line('Contact', 'contact')}
 ${posts.map((p) => line(p.title, `blog/${p.slug}`, p.excerpt)).join('\n')}
 `);
 
-console.log(`Wrote ${out.length} pages, sitemap.xml (${sitemap.length} URLs) and llms.txt.`);
+console.log(`Wrote ${out.length} pages, sitemap.xml index (${subSitemaps.map(([n, l]) => `${n}: ${l.length} URLs`).join(', ')}) and llms.txt.`);
