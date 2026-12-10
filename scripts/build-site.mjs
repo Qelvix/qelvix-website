@@ -816,7 +816,7 @@ ${industries.map((i, n) => `        <a class="index-row" href="/industries/${i.s
   </section>`,
     section({ id: 'not-listed', alt: true, eyebrow: 'Not listed?', title: 'One platform, switched on for your trade.', center: true,
       sub: 'Every business type uses the same fifteen modules. A general setup lets you switch on only the ones you need. Tell us what you do and we will set it up with you.',
-      inner: `<div class="center reveal">${chips(landings.map((l) => [l.short, `/${l.path}`])).replace('chip-list', 'chip-list chip-list-center')}</div>` }),
+      inner: `<div class="center reveal">${chips(landings.filter((l) => !l.crumbs).map((l) => [l.short, `/${l.path}`]).concat([['Kerala', '/kerala/erp-software']])).replace('chip-list', 'chip-list chip-list-center')}</div>` }),
     endCta(),
   ].join('\n\n');
   emit(path, renderPage({ path, title: 'Garage, Car Wash, Clinic & Salon Software | Qelvix', description: 'Qelvix ERP setups for garages, automotive businesses, car washes, doctor clinics, salons, restaurants, retail showrooms and logistics companies in India.', crumbs: [['Industries', path]], body, bodyClass: 'page-hub',
@@ -1009,18 +1009,22 @@ function trialPage({ path, crumbs, eyebrow = '30-day free trial', h1Lead, h1Acce
 const LANDING_TYPE = { 'two-wheeler-service-center-software': 'Two-wheeler service centre', 'car-detailing-software': 'Car wash or detailing', 'salon-billing-software': 'Salon or beauty parlour', 'erp-for-small-business': 'Other' };
 for (const l of landings) {
   const path = l.path;
-  const crumbList = [[l.short, path]];
-  const pains = landingExtras[path];
+  // Local (Kerala and city) pages carry their own crumbs, pains, visual and areaServed; see scripts/content/local.mjs.
+  const crumbList = l.crumbs || [[l.short, path]];
+  const pains = l.pains || landingExtras[path];
   if (!pains) throw new Error(`extras.mjs has no landing ${path}`);
-  const body = trialPage({ path, crumbs: crumbList, eyebrow: l.compare ? 'Switch and try it free for 30 days' : '30-day free trial · set up with you', h1Lead: l.h1Lead, h1Accent: l.h1Accent, lede: esc(l.lede),
+  const visual = l.visual || landingVisuals[path];
+  if (!visual) throw new Error(`extras.mjs has no landingVisuals for ${path}`);
+  const faqs = [{ q: l.answerTitle, a: l.answer }, ...l.faqs].filter((f, i, a) => a.findIndex((g) => g.q === f.q) === i);
+  const body = trialPage({ path, crumbs: crumbList, eyebrow: l.compare ? 'Switch and try it free for 30 days' : '30-day free trial · set up with you', h1Lead: l.h1Lead, h1Accent: l.h1Accent, lede: l.ledeHtml || esc(l.lede),
     pains, gains: [...l.answerPoints, ONE_SYSTEM].slice(0, 4), rows: l.rows, rowsTitle: l.rowsTitle, rowsEyebrow: l.rowsEyebrow, compare: l.compare,
     steps: l.steps, stepsTitle: l.stepsTitle, prose: l.prose ? `<div class="answer"><p class="answer-title">${esc(l.answerTitle)}</p><p>${l.answer}</p></div>${l.prose}` : null,
-    faqs: [{ q: l.answerTitle, a: l.answer }, ...l.faqs].filter((f, i, a) => a.findIndex((g) => g.q === f.q) === i), faqTitle: l.faqTitle, related: l.related, postSlugs: l.posts, type: LANDING_TYPE[path],
-    visual: landingVisuals[path] });
-  if (!landingVisuals[path]) throw new Error(`extras.mjs has no landingVisuals for ${path}`);
-  const faqs = [{ q: l.answerTitle, a: l.answer }, ...l.faqs].filter((f, i, a) => a.findIndex((g) => g.q === f.q) === i);
-  emit(path, renderPage({ path, title: l.title, description: l.description, crumbs: crumbList, body, faqs, bodyClass: 'page-landing', foot: stickyCtaPopup,
-    extraLd: l.compare ? [] : [softwareLd(`Qelvix ERP: ${l.short}`, l.description, urlOf(path))] }), l.priority || 0.8);
+    faqs, faqTitle: l.faqTitle, related: l.related, postSlugs: l.posts, type: l.type || LANDING_TYPE[path], visual });
+  const extraLd = l.compare ? [] : [softwareLd(`Qelvix ERP: ${l.short}`, l.description, urlOf(path))];
+  // City and state pages: a Service with areaServed. There is no published address, so never LocalBusiness.
+  if (l.areaServed) extraLd.push({ '@type': 'Service', name: l.short, serviceType: l.serviceType || l.short, url: urlOf(path), provider: ORG,
+    areaServed: l.areaServed.map((name) => ({ '@type': /Kerala|India/.test(name) ? (name === 'India' ? 'Country' : 'State') : 'City', name })) });
+  emit(path, renderPage({ path, title: l.title, description: l.description, crumbs: crumbList, body, faqs, bodyClass: 'page-landing', foot: stickyCtaPopup, extraLd }), l.priority || 0.8);
 }
 {
   // The free trial page uses the same conversion layout.
@@ -1138,6 +1142,7 @@ for (const dir of ['industries', 'modules', 'platform', 'blog', 'compare']) mkdi
 const verify = new Set();
 for (const [path, html] of out) {
   const clean = html.replace(/\s*<!-- VERIFY:?\s*([^>]*?)\s*-->/g, (_, note) => { verify.add(`${path}: ${note || '(see source)'}`); return ''; });
+  mkdirSync(dirname(join(root, `${path}.html`)), { recursive: true });
   writeFileSync(join(root, `${path}.html`), clean);
 }
 if (verify.size) console.log(`To confirm (VERIFY notes, removed from the HTML):\n  ${[...verify].join('\n  ')}`);
