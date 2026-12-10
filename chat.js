@@ -93,7 +93,7 @@
   var wrap = document.createElement('div');
   wrap.className = 'qchat';
   wrap.innerHTML =
-    '<button class="qchat-launch" type="button" aria-expanded="false" aria-controls="qchatPanel">' + ICON_CHAT + '<span>Ask Qelvix</span></button>' +
+    '<button class="qchat-launch" type="button" aria-label="Ask Qelvix" aria-expanded="false" aria-controls="qchatPanel">' + ICON_CHAT + '<span>Ask Qelvix</span></button>' +
     '<div class="qchat-panel" id="qchatPanel" role="dialog" aria-modal="false" aria-labelledby="qchatTitle" hidden>' +
       '<div class="qchat-head"><span class="qchat-avatar">' + ICON_CHAT + '</span><div><p class="qchat-title" id="qchatTitle">Qelvix assistant</p><p class="qchat-sub">Answers from our website. A person replies on WhatsApp.</p></div>' +
       '<button class="qchat-close" type="button" aria-label="Close chat">' + ICON_CLOSE + '</button></div>' +
@@ -110,6 +110,15 @@
   var form = wrap.querySelector('.qchat-form');
   var input = wrap.querySelector('input');
   var started = false;
+
+  // On phones the round button would sit over the hero text, so it appears once the visitor scrolls.
+  var phone = window.matchMedia ? window.matchMedia('(max-width: 600px)') : null;
+  function gate() {
+    wrap.classList.toggle('is-waiting', !!(phone && phone.matches) && panel.hidden && window.scrollY < window.innerHeight * 0.5);
+  }
+  window.addEventListener('scroll', gate, { passive: true });
+  if (phone && phone.addEventListener) phone.addEventListener('change', gate);
+  gate();
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function waLink(text, label) {

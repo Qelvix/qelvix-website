@@ -607,7 +607,7 @@ export const posts = [
 <h2 id="example">Worked example</h2>
 <p>A technician earns ₹18,000 a month gross, of which ₹12,000 is basic pay plus DA. Both PF and ESI apply.</p>
 <div class="table-wrap"><table>
-<thead><tr><th></th><th>Employee pays</th><th>Employer pays</th></tr></thead>
+<thead><tr><th>Scheme</th><th>Employee pays</th><th>Employer pays</th></tr></thead>
 <tbody>
 <tr><td>PF (12% of ₹12,000)</td><td>₹1,440</td><td>₹1,440 (EPS ₹1,000 + PF ₹440)</td></tr>
 <tr><td>ESI (on ₹18,000)</td><td>₹135 (0.75%)</td><td>₹585 (3.25%)</td></tr>

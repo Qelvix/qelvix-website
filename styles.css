@@ -436,7 +436,7 @@ header.nav {
   border-radius: 10px;
   padding: 12px;
 }
-.mockup-widget h5 {
+.mockup-widget h5, .mockup-widget .mockup-h {
   margin: 0 0 8px;
   font-size: 11px;
   text-transform: uppercase;

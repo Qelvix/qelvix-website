@@ -48,18 +48,18 @@ const MODULES = {
           </div>
           <div class="mockup-widget-grid">
             <div class="mockup-widget">
-              <h5>Complaint &amp; Inspection</h5>
+              <p class="mockup-h">Complaint &amp; Inspection</p>
               <div class="mockup-schedule-row"><span>Engine noise on cold start</span></div>
               <div class="mockup-schedule-row"><span>Front-left brake pad worn</span></div>
-              <h5 class="mockup-widget-h5-mt">Labour</h5>
+              <p class="mockup-h mockup-widget-h5-mt">Labour</p>
               <div class="mockup-schedule-row"><span>General service</span><span class="mockup-schedule-time">1.5 hrs</span></div>
               <div class="mockup-schedule-row"><span>Brake pad replacement</span><span class="mockup-schedule-time">0.8 hrs</span></div>
             </div>
             <div class="mockup-widget">
-              <h5>Parts Used</h5>
+              <p class="mockup-h">Parts Used</p>
               <div class="mockup-schedule-row"><span>Brake pad set (front)</span><span class="mockup-schedule-time">₹1,450</span></div>
               <div class="mockup-schedule-row"><span>Engine oil 5W-30 (4L)</span><span class="mockup-schedule-time">₹2,100</span></div>
-              <h5 class="mockup-widget-h5-mt">Assigned To</h5>
+              <p class="mockup-h mockup-widget-h5-mt">Assigned To</p>
               <div class="mockup-dot-stats">
                 <div class="mockup-dot-stat-row"><span class="mockup-dot" style="background:var(--series-1)"></span>R. Kumar — Technician</div>
                 <div class="mockup-dot-stat-row"><span class="mockup-dot" style="background:var(--series-3)"></span>Bay 2</div>
@@ -132,12 +132,12 @@ const MODULES = {
         html: `
           <div class="mockup-widget-grid">
             <div class="mockup-widget" style="text-align:center;">
-              <h5>Scan &amp; Track — No Login</h5>
+              <p class="mockup-h">Scan &amp; Track — No Login</p>
               <div style="font-size:64px;line-height:1;margin:14px 0;">▦</div>
               <div class="mockup-worksheet-sub">Customer scans QR on the job card receipt</div>
             </div>
             <div class="mockup-widget">
-              <h5>KA-05 MJ 2231 — Live Status</h5>
+              <p class="mockup-h">KA-05 MJ 2231 — Live Status</p>
               <div class="mockup-stepper" style="flex-direction:column;align-items:flex-start;">
                 <div class="mockup-step done"><span class="mockup-step-dot"></span>Vehicle received</div>
                 <div class="mockup-step done"><span class="mockup-step-dot"></span>Inspection complete</div>
@@ -183,7 +183,7 @@ const MODULES = {
         html: `
           <div class="mockup-toolbar"><span class="mockup-toolbar-title">Bookings — Today</span><span class="mockup-toolbar-btn"><span class="material-symbols-outlined">add</span>New Booking</span></div>
           <div class="mockup-widget">
-            <h5>Upcoming Slots</h5>
+            <p class="mockup-h">Upcoming Slots</p>
             <div class="mockup-schedule-row"><span>Anil Kumar · Maruti Swift</span><span class="mockup-schedule-time">10:00 AM</span></div>
             <div class="mockup-schedule-row"><span>Fathima N. · Hyundai i20</span><span class="mockup-schedule-time">11:30 AM</span></div>
             <div class="mockup-schedule-row"><span>George T. · Honda City</span><span class="mockup-schedule-time">02:00 PM</span></div>
@@ -193,7 +193,7 @@ const MODULES = {
         id: 'baycapacity', label: 'Bay Availability', icon: 'speed',
         html: `
           <div class="mockup-widget">
-            <h5>Bay Utilisation — Today</h5>
+            <p class="mockup-h">Bay Utilisation — Today</p>
             <div class="mockup-progress"><div class="mockup-progress-label"><span>Bay 1</span><span>90%</span></div><div class="mockup-progress-track"><div class="mockup-progress-fill" style="width:90%"></div></div></div>
             <div class="mockup-progress"><div class="mockup-progress-label"><span>Bay 2</span><span>60%</span></div><div class="mockup-progress-track"><div class="mockup-progress-fill" style="width:60%"></div></div></div>
             <div class="mockup-progress"><div class="mockup-progress-label"><span>Bay 3</span><span>15%</span></div><div class="mockup-progress-track"><div class="mockup-progress-fill" style="width:15%"></div></div></div>
@@ -258,7 +258,7 @@ const MODULES = {
             <div class="mockup-kpi"><div class="mockup-kpi-value">31</div><div class="mockup-kpi-label">Invoices this month</div></div>
           </div>
           <div class="mockup-widget">
-            <h5>Collection breakdown</h5>
+            <p class="mockup-h">Collection breakdown</p>
             <div class="mockup-progress"><div class="mockup-progress-label"><span>Paid</span><span>78%</span></div><div class="mockup-progress-track"><div class="mockup-progress-fill" style="width:78%;background:var(--good)"></div></div></div>
             <div class="mockup-progress"><div class="mockup-progress-label"><span>Partial</span><span>14%</span></div><div class="mockup-progress-track"><div class="mockup-progress-fill" style="width:14%;background:var(--series-4)"></div></div></div>
             <div class="mockup-progress"><div class="mockup-progress-label"><span>Unpaid</span><span>8%</span></div><div class="mockup-progress-track"><div class="mockup-progress-fill" style="width:8%;background:var(--series-8)"></div></div></div>
@@ -416,7 +416,7 @@ const MODULES = {
           </div>
           <div class="mockup-widget-grid">
             <div class="mockup-widget">
-              <h5>Today's Assignments</h5>
+              <p class="mockup-h">Today's Assignments</p>
               <div class="mockup-schedule-row"><span>JC-1042 · Bay 2</span><span class="mockup-schedule-time">09:30 AM</span></div>
               <div class="mockup-schedule-row"><span>JC-1044 · Bay 4</span><span class="mockup-schedule-time">01:00 PM</span></div>
               <div class="mockup-quick-actions">
@@ -424,7 +424,7 @@ const MODULES = {
               </div>
             </div>
             <div class="mockup-widget">
-              <h5>Notifications</h5>
+              <p class="mockup-h">Notifications</p>
               <div class="mockup-dot-stats">
                 <div class="mockup-dot-stat-row"><span class="mockup-dot" style="background:var(--series-1)"></span>New payslip available</div>
                 <div class="mockup-dot-stat-row"><span class="mockup-dot" style="background:var(--good)"></span>Leave request approved</div>
@@ -466,7 +466,7 @@ const MODULES = {
             <div class="mockup-step"><span class="mockup-step-dot"></span>Delivered</div>
           </div>
           <div class="mockup-widget">
-            <h5>Tasks on this job</h5>
+            <p class="mockup-h">Tasks on this job</p>
             <div class="mockup-schedule-row"><span>General service</span><span class="mockup-schedule-time">1.5 hrs</span></div>
             <div class="mockup-schedule-row"><span>Brake pad replacement</span><span class="mockup-schedule-time">0.8 hrs</span></div>
             <div class="mockup-quick-actions">
@@ -524,7 +524,7 @@ const MODULES = {
         id: 'onboarding', label: 'My Onboarding', icon: 'task_alt',
         html: `
           <div class="mockup-widget">
-            <h5>Onboarding Checklist</h5>
+            <p class="mockup-h">Onboarding Checklist</p>
             <div class="mockup-stepper" style="flex-direction:column;align-items:flex-start;">
               <div class="mockup-step done"><span class="mockup-step-dot"></span>Submit ID &amp; documents</div>
               <div class="mockup-step done"><span class="mockup-step-dot"></span>Complete profile</div>
@@ -544,7 +544,7 @@ const MODULES = {
             <span class="badge badge-qc">In Review</span>
           </div>
           <div class="mockup-widget">
-            <h5>Goal Progress</h5>
+            <p class="mockup-h">Goal Progress</p>
             <div class="mockup-progress"><div class="mockup-progress-label"><span>Jobs completed on time</span><span>85%</span></div><div class="mockup-progress-track"><div class="mockup-progress-fill" style="width:85%"></div></div></div>
             <div class="mockup-progress"><div class="mockup-progress-label"><span>Customer satisfaction score</span><span>92%</span></div><div class="mockup-progress-track"><div class="mockup-progress-fill" style="width:92%;background:var(--good)"></div></div></div>
           </div>`
