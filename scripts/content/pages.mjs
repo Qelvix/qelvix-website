@@ -7,7 +7,7 @@ const P = '<a href="/pricing">Contact us for pricing</a>';
 
 export const homeFaqs = [
   { q: 'What is Qelvix ERP?', a: 'Qelvix ERP is cloud business management software for Indian small businesses. It connects job cards, bookings, GST-ready billing, inventory, purchasing, payroll and accounting, and keeps customers updated with a live status link and WhatsApp messages.' },
-  { q: 'Which businesses is Qelvix for?', a: 'Garages and two-wheeler service centres, car washes and detailing studios, car accessories shops, doctor clinics, salons and beauty parlours, retail showrooms and logistics companies. See <a href="/industries">all industries</a>.' },
+  { q: 'Which businesses is Qelvix for?', a: 'Garages and two-wheeler service centres, car washes and detailing studios, car accessories shops, doctor clinics, salons and beauty parlours, restaurants and restaurant chains, retail showrooms and logistics companies. See <a href="/industries">all industries</a>.' },
   { q: 'How much does Qelvix cost?', a: `We do not publish a price list, because every business switches on different modules and branches. ${P} and we will quote for your setup. You can start with a 30-day free trial.` },
   { q: 'Is there a free trial?', a: 'Yes. You get 30 days free with full access. We set up your company for your kind of business and help you load your customers and parts. No card needed. See the <a href="/free-trial">free trial</a>.' },
   { q: 'Does Qelvix make GST invoices?', a: 'Yes. Invoices carry labour, parts and GST tax lines, support e-invoicing (IRN) and e-way bills, track paid and partial payments, and post to your accounts.' },
@@ -58,7 +58,7 @@ export const pages = [
       ]) }),
       b.section({ id: 'numbers', alt: true, eyebrow: 'Qelvix at a glance', title: 'What you get.', inner: b.bento([
         { icon: 'grid', title: '15 connected modules', text: 'Job cards to payroll to the general ledger, in one system.', href: '/modules', link: 'See the modules', points: ['Job cards and bookings', 'GST invoices with e-invoice and e-way bill', 'Payroll with PF and ESI'] },
-        { icon: 'wrench', title: '7 industry setups', text: 'Garages, automotive, car wash, clinics, salons, retail and logistics.', href: '/industries', link: 'See the industries' },
+        { icon: 'wrench', title: '8 industry setups', text: 'Garages, automotive, car wash, clinics, salons, restaurants, retail and logistics.', href: '/industries', link: 'See the industries' },
         { icon: 'chat', title: 'WhatsApp built in', text: 'Status updates, feedback and reminders for your customers.', href: '/platform/whatsapp-updates', link: 'See WhatsApp updates' },
       ]) }),
       b.endCta({ title: 'See if Qelvix fits your business.' }),

@@ -5,6 +5,13 @@
 //   vehicle-service-reminder-software  "vehicle service reminder software", "service reminder WhatsApp"
 //   car-detailing-software             "car detailing software", "ceramic coating job card"
 //   salon-billing-software             "salon billing software", "salon software India"
+//   restaurant-chain-management-software "restaurant chain management software", "multi outlet restaurant software"
+//   restaurant-billing-software        "restaurant billing software"
+//   restaurant-order-management-system "restaurant order management system"
+//   restaurant-staff-management-software "restaurant staff management software"
+//   cafe-billing-software              "cafe billing software", "bakery billing software"
+//   cloud-kitchen-software             "cloud kitchen software"
+//   (industries/restaurant owns "restaurant management software"; nav: false keeps these out of the header menu)
 //   erp-for-small-business             "ERP for small business India", "cloud ERP for SMEs"
 //   compare/garageplug-alternative     "GaragePlug alternative"
 //   compare/autorox-alternative        "Autorox alternative"
@@ -171,6 +178,154 @@ export const landings = [
     posts: ['salon-staff-commission'],
   },
   {
+    path: 'restaurant-chain-management-software', short: 'Restaurant chain software', footer: true, home: true, priority: 0.8,
+    title: 'Restaurant Chain Management Software | Qelvix ERP',
+    description: 'Multi-outlet restaurant chain software for India: orders, staff and payroll for every outlet, GST billing and outlet-wise reports in one account. Free trial.',
+    eyebrow: 'Restaurant chain management software', h1Lead: 'Restaurant chain software,', h1Accent: 'every outlet in one account.',
+    lede: 'Each outlet takes its own orders and manages its own staff. You see all of them together: sales, attendance and payroll by outlet, without collecting numbers on the phone every night.',
+    answerTitle: 'What is restaurant chain management software?',
+    answer: 'Restaurant chain management software lets a group of outlets run on one system while each outlet keeps its own orders, staff and bills. Qelvix gives every outlet the order system and employee management, keeps managers to their own outlet, and gives the owner one view of the whole chain, with payroll and accounts connected.',
+    answerPoints: ['Many outlets in one account', 'Managers limited to their outlet', 'Payroll with PF and ESI for every outlet'],
+    rowsTitle: 'Built for more than one outlet',
+    rows: [
+      { title: 'Same system at every outlet', text: 'Open a new outlet without new software.', points: ['Order system at each outlet', 'Same way of working everywhere', 'Browser and mobile app'] },
+      { title: 'Staff across the chain', text: 'Know who works where, and pay them right.', points: ['Staff records by outlet', 'Attendance and leave', 'Payroll with PF and ESI, payslips on the phone'] },
+      { title: 'One view for the owner', text: 'Compare outlets on facts, not phone calls.', points: ['Reports by outlet and for the chain', 'Role-based access', 'Bills and payroll post to the accounts'] },
+    ],
+    stepsTitle: 'Bring your chain onto Qelvix',
+    steps: [
+      { title: 'Tell us about your outlets', text: 'How many, what they serve and how many staff.' },
+      { title: 'We set up a trial', text: 'Your outlets, roles and staff.' },
+      { title: 'Run it free for 30 days', text: 'Then we quote for the modules and outlets you keep.' },
+    ],
+    faqs: [
+      { q: 'Can one owner see all outlets together?', a: 'Yes. All outlets sit in one account. The owner sees every outlet, and each manager sees only the outlet they run.' },
+      { q: 'Can staff move between outlets?', a: 'Staff records belong to an outlet and can be updated when someone moves. Tell us how your teams work during the trial. <!-- VERIFY: staff transfer between outlets -->' },
+      { q: 'Is this only for chains?', a: 'No. A single restaurant uses the same system. See <a href="/industries/restaurant">restaurant management software</a>.' },
+      { q: 'What does it cost?', a: `Start with a 30-day free trial, then ${P}. Pricing depends on modules and outlets.` },
+    ],
+    related: [['Restaurant management software', '/industries/restaurant'], ['Multi-branch management', '/platform/multi-branch'], ['Payroll and HR', '/modules/payroll'], ['Reports and BI', '/modules/reports']],
+    posts: ['how-to-manage-multiple-restaurant-outlets', 'restaurant-staff-management'],
+  },
+  {
+    path: 'restaurant-billing-software', short: 'Restaurant billing software', footer: false, home: false, nav: false, priority: 0.7,
+    title: 'Restaurant Billing Software with GST | Qelvix ERP',
+    description: 'Restaurant billing software for India: GST bills made from the order, payment status, outlet-wise sales and accounts, with staff and payroll connected.',
+    eyebrow: 'Restaurant billing software', h1Lead: 'Restaurant billing software', h1Accent: 'that starts from the order.',
+    lede: 'The bill is made from the order, with GST lines and a payment status, so nothing is typed twice at the counter. Sales post to your accounts and show up by outlet.',
+    answerTitle: 'What should restaurant billing software do?',
+    answer: 'Restaurant billing software turns each order into a correct GST bill, records how it was paid, and keeps the day\'s sales ready for the owner and the accountant. Qelvix bills from the order system and connects billing to staff, payroll and accounts in the same system.',
+    answerPoints: ['Bills made from the order', 'GST lines and payment status on every bill', 'Sales by outlet, posted to the accounts'],
+    rowsTitle: 'Billing that keeps up with service',
+    rows: [
+      { title: 'No retyping at the counter', text: 'What was ordered is what gets billed.', points: ['Bill created from the order', 'Paid, partial and unpaid status', 'Shared as a PDF'] },
+      { title: 'GST without the worry', text: 'Tax is on every bill.', points: ['GST lines on each bill', 'E-invoice (IRN) support for business customers', 'Bills post to the general ledger'] },
+      { title: 'The day, closed properly', text: 'Owners see the numbers without phone calls.', points: ['Sales by outlet', 'Unpaid bills for catering and corporate orders', 'Business overview report'] },
+    ],
+    faqs: [
+      { q: 'Does Qelvix work with my billing printer and POS hardware?', a: 'Tell us which printer or POS terminal you use during the free trial and we will confirm how it fits your counter. <!-- VERIFY: supported printers and POS hardware -->' },
+      { q: 'Can I bill corporate and catering orders with e-invoices?', a: 'Yes. Qelvix supports GST e-invoicing (IRN) for business customers and tracks whether each bill is paid, part paid or unpaid.' },
+      { q: 'Is this only billing?', a: 'No. Billing is part of <a href="/industries/restaurant">Qelvix restaurant software</a>, with the order system, staff management, payroll and accounts in the same system.' },
+      { q: 'What does it cost?', a: `Start with a 30-day free trial, then ${P}.` },
+    ],
+    related: [['Restaurant management software', '/industries/restaurant'], ['Restaurant order management', '/restaurant-order-management-system'], ['Cafe billing software', '/cafe-billing-software'], ['Invoicing module', '/modules/invoices']],
+    posts: ['e-invoicing-for-small-business', 'how-to-manage-multiple-restaurant-outlets'],
+  },
+  {
+    path: 'restaurant-order-management-system', short: 'Restaurant order management', footer: false, home: false, nav: false, priority: 0.7,
+    title: 'Restaurant Order Management System | Qelvix ERP',
+    description: 'Restaurant order management system: record every order, show its status to the team and turn it into a GST bill, for one outlet or a restaurant chain.',
+    eyebrow: 'Restaurant order management system', h1Lead: 'A restaurant order system', h1Accent: 'from first order to final bill.',
+    lede: 'Every order is recorded once and its status is visible to the team until it is served and billed. No lost paper slips, no arguments about what was ordered.',
+    answerTitle: 'What is a restaurant order management system?',
+    answer: 'A restaurant order management system records each order, tracks it while it is prepared and served, and hands it to billing. Qelvix does this in its order system and connects orders to GST billing, staff and reports, for one outlet or many.',
+    answerPoints: ['Every order recorded in one place', 'Status the whole team can see', 'Orders become bills without retyping'],
+    rowsTitle: 'Why move orders off paper',
+    rows: [
+      { title: 'Nothing lost in the rush', text: 'Orders are recorded once, not scribbled and shouted.', points: ['One list of open orders', 'Who took the order, on record', 'Order history for every day'] },
+      { title: 'Kitchen and floor on the same page', text: 'Everyone sees where each order is.', points: ['Order status updated as it moves', 'Ready orders easy to spot', 'Fewer "where is my food?" moments'] },
+      { title: 'Straight to the bill', text: 'The order is the bill.', points: ['GST bill from the order', 'Payment status recorded', 'Sales by outlet in reports'] },
+    ],
+    faqs: [
+      { q: 'Does it handle dine-in, takeaway and delivery orders?', a: 'Tell us how your restaurant takes orders and we will show you the setup during your free trial. <!-- VERIFY: order types supported -->' },
+      { q: 'Can it take orders from Swiggy and Zomato?', a: 'Ask us about your delivery platforms during the trial and we will tell you how orders from them fit in. <!-- VERIFY: aggregator integration -->' },
+      { q: 'Does it work for more than one outlet?', a: 'Yes. Every outlet takes its own orders and the owner sees all of them. See <a href="/restaurant-chain-management-software">restaurant chain management software</a>.' },
+      { q: 'What does it cost?', a: `Start with a 30-day free trial, then ${P}.` },
+    ],
+    related: [['Restaurant management software', '/industries/restaurant'], ['Restaurant billing software', '/restaurant-billing-software'], ['Cloud kitchen software', '/cloud-kitchen-software'], ['Restaurant chain software', '/restaurant-chain-management-software']],
+    posts: ['how-to-manage-multiple-restaurant-outlets'],
+  },
+  {
+    path: 'restaurant-staff-management-software', short: 'Restaurant staff management', footer: false, home: false, nav: false, priority: 0.7,
+    title: 'Restaurant Staff Management & Payroll Software | Qelvix',
+    description: 'Restaurant staff management software: staff records by outlet, attendance, leave, payroll with PF and ESI, and payslips on the phone. 30-day free trial.',
+    eyebrow: 'Restaurant staff management software', h1Lead: 'Restaurant staff management', h1Accent: 'with payroll built in.',
+    lede: 'Kitchen, service and counter staff in one register. Attendance and leave are recorded every day, payroll runs from them with PF and ESI, and staff see their own payslips on their phones.',
+    answerTitle: 'What does restaurant staff management software do?',
+    answer: 'It keeps a record of every employee, records attendance and leave, and works out salary from them. Qelvix adds PF and ESI deductions, payslips, a self-service portal for staff and outlet-wise access, so it works for one restaurant or a chain. Most restaurant POS products leave this to a separate HR tool.',
+    answerPoints: ['Staff records for every outlet', 'Attendance, leave and payroll with PF and ESI', 'Payslips and leave requests on the phone'],
+    rowsTitle: 'Staff problems it fixes',
+    rows: [
+      { title: 'Attendance without arguments', text: 'Daily records that staff can see.', points: ['Attendance recorded every day', 'Leave requests and approval', 'Overtime on record, not from memory'] },
+      { title: 'Payroll in one run', text: 'Salary from the attendance you already have.', points: ['PF and ESI deductions', 'Payslips for every employee', 'Payroll posts to the accounts'] },
+      { title: 'Staff across outlets', text: 'One register for the whole chain.', points: ['Staff records by outlet', 'Managers see their own outlet', 'Owner sees everyone'] },
+    ],
+    faqs: [
+      { q: 'Does it calculate PF and ESI for restaurant staff?', a: 'Yes. Salary structures include PF and ESI, applied in every payroll run and shown on the payslip. Read our <a href="/blog/pf-and-esi-for-small-business">PF and ESI guide</a>.' },
+      { q: 'Can staff check their own payslips?', a: 'Yes. Staff see their payslips and apply for leave in the <a href="/modules/employeeportal">employee self-service portal</a>.' },
+      { q: 'Can I use it with a different billing system?', a: 'Yes, staff management and payroll work on their own. Many restaurants also use the Qelvix order system and billing so everything is in one place.' },
+      { q: 'What does it cost?', a: `Start with a 30-day free trial, then ${P}.` },
+    ],
+    related: [['Restaurant management software', '/industries/restaurant'], ['Payroll and HR', '/modules/payroll'], ['Employee self-service', '/modules/employeeportal'], ['Restaurant chain software', '/restaurant-chain-management-software']],
+    posts: ['restaurant-staff-management', 'pf-and-esi-for-small-business'],
+  },
+  {
+    path: 'cafe-billing-software', short: 'Cafe billing software', footer: false, home: false, nav: false, priority: 0.6,
+    title: 'Cafe & Bakery Billing Software | Qelvix ERP',
+    description: 'Cafe and bakery billing software for India: orders, quick GST bills, payment status, staff attendance and payroll, and sales by outlet. 30-day free trial.',
+    eyebrow: 'Cafe and bakery billing software', h1Lead: 'Billing for cafes and bakeries,', h1Accent: 'with your staff in the same app.',
+    lede: 'Take the order, bill it with GST and see the day\'s sales. Your baristas, bakers and counter staff are on the same system, with attendance and payroll done for you.',
+    answerTitle: 'What does a cafe need from billing software?',
+    answer: 'A cafe or bakery needs to take orders and bill them quickly, keep GST correct, know what was sold, and pay a small team on time. Qelvix covers orders, GST billing, staff attendance and payroll, and reports, and grows with you when you open a second outlet.',
+    answerPoints: ['Orders and quick GST bills', 'Staff attendance and payroll', 'Ready for a second outlet'],
+    rowsTitle: 'Made for a small, busy counter',
+    rows: [
+      { title: 'Quick at the counter', text: 'Order in, bill out.', points: ['Orders recorded once', 'GST bill from the order', 'Payment status on every bill'] },
+      { title: 'A small team, paid right', text: 'No notebook for attendance.', points: ['Attendance and leave', 'Payroll with PF and ESI when you need it', 'Payslips on the phone'] },
+      { title: 'Room to grow', text: 'From one cafe to a few.', points: ['Many outlets in one account', 'Sales by outlet', 'Browser and mobile app'] },
+    ],
+    faqs: [
+      { q: 'Is it suitable for a small cafe?', a: 'Yes. Switch on only what you need: orders, billing and staff. Add more as you grow.' },
+      { q: 'Does it work for a bakery with a counter and orders for cakes?', a: 'Tell us how you take orders during your free trial and we will show you the setup that fits. <!-- VERIFY: advance and custom orders -->' },
+      { q: 'What does it cost?', a: `Start with a 30-day free trial, then ${P}.` },
+    ],
+    related: [['Restaurant management software', '/industries/restaurant'], ['Restaurant billing software', '/restaurant-billing-software'], ['Restaurant order management', '/restaurant-order-management-system']],
+    posts: ['restaurant-staff-management'],
+  },
+  {
+    path: 'cloud-kitchen-software', short: 'Cloud kitchen software', footer: false, home: false, nav: false, priority: 0.6,
+    title: 'Cloud Kitchen Management Software | Qelvix ERP',
+    description: 'Cloud kitchen management software for India: order system, kitchen staff attendance and payroll, GST billing and kitchen-wise reports in one account.',
+    eyebrow: 'Cloud kitchen management software', h1Lead: 'Cloud kitchen software', h1Accent: 'for orders, staff and every kitchen.',
+    lede: 'Track every order through the kitchen, manage cooks and packing staff with attendance and payroll, and see each kitchen\'s numbers in one account.',
+    answerTitle: 'What does cloud kitchen software need to do?',
+    answer: 'A cloud kitchen lives on order volume and a lean team. It needs one place for orders, clear staff records and payroll, correct GST billing and a view of each kitchen. Qelvix covers the order system and employee management, with billing, payroll and reports connected.',
+    answerPoints: ['Order system for every kitchen', 'Kitchen staff attendance and payroll', 'Each kitchen as an outlet in one account'],
+    rowsTitle: 'Run more kitchens with the same team',
+    rows: [
+      { title: 'Orders in one place', text: 'Every order tracked until it leaves.', points: ['Orders recorded once', 'Status for cooks and packers', 'Bills from the order'] },
+      { title: 'A lean team, well run', text: 'Shifts and pay on record.', points: ['Attendance and leave', 'Payroll with PF and ESI', 'Self-service for staff'] },
+      { title: 'Every kitchen compared', text: 'Know which kitchen earns its rent.', points: ['Each kitchen as an outlet', 'Sales by kitchen', 'Books kept in the same system'] },
+    ],
+    faqs: [
+      { q: 'Can it take orders from Swiggy and Zomato?', a: 'Ask us about your delivery platforms during the trial and we will tell you how those orders fit in. <!-- VERIFY: aggregator integration -->' },
+      { q: 'Can I run several kitchens or brands?', a: 'Several kitchens run as outlets in one account, each with its own staff and numbers. Tell us how your brands are set up during the trial.' },
+      { q: 'What does it cost?', a: `Start with a 30-day free trial, then ${P}.` },
+    ],
+    related: [['Restaurant management software', '/industries/restaurant'], ['Restaurant order management', '/restaurant-order-management-system'], ['Restaurant chain software', '/restaurant-chain-management-software'], ['Restaurant staff management', '/restaurant-staff-management-software']],
+    posts: ['how-to-manage-multiple-restaurant-outlets', 'restaurant-staff-management'],
+  },
+  {
     path: 'erp-for-small-business', short: 'ERP for small business', footer: true, home: true, priority: 0.9,
     title: 'Cloud ERP Software for Small Business in India | Qelvix ERP',
     description: 'Cloud ERP for Indian small businesses: billing, inventory, purchasing, payroll, accounting and CRM in one system, set up for your industry. Free trial.',
@@ -178,7 +333,7 @@ export const landings = [
     lede: 'Big ERPs are built for big companies. Qelvix gives a small business the same connected system (billing, stock, purchasing, payroll and accounts) without the consultants, with screens set up for your kind of business.',
     answerTitle: 'What is ERP for a small business?',
     answer: 'ERP (enterprise resource planning) software connects the parts of a business that usually live in separate apps and notebooks: sales and billing, stock, purchasing, staff and payroll, and accounts. For a small business that means one login, no double entry and numbers you can trust. Qelvix is cloud ERP made for Indian small businesses, from a single garage to many branches.',
-    answerPoints: ['15 modules, switched on as you need them', 'Industry setups: garage, car wash, clinic, salon, retail', 'Browser and mobile app'],
+    answerPoints: ['15 modules, switched on as you need them', 'Industry setups: garage, car wash, clinic, salon, restaurant, retail', 'Browser and mobile app'],
     rowsTitle: 'When a small business needs ERP',
     rows: [
       { title: 'You type the same thing twice', text: 'Job in one app, bill in another, stock in Excel.', points: ['One customer record', 'Bills from jobs', 'Stock from bills and purchases'] },
@@ -192,7 +347,7 @@ export const landings = [
       { title: 'Use it free for 30 days', text: 'Then we quote for the modules you kept.' },
     ],
     faqs: [
-      { q: 'What is the best ERP for a small business in India?', a: 'The best ERP is the one that fits your industry without heavy customisation. General ERPs need a consultant to set up; Qelvix comes with setups for garages, car washes, clinics, salons, retail and logistics, and you can test it free for 30 days.' },
+      { q: 'What is the best ERP for a small business in India?', a: 'The best ERP is the one that fits your industry without heavy customisation. General ERPs need a consultant to set up; Qelvix comes with setups for garages, car washes, clinics, salons, restaurants, retail and logistics, and you can test it free for 30 days.' },
       { q: 'How much does ERP cost for a small business?', a: `It depends on modules, users and branches. Qelvix does not use one-size plans: ${P} and we will quote for your setup.` },
       { q: 'Is ERP different from accounting software?', a: 'Accounting software records the money. ERP also runs the operations that create it (jobs, stock, purchases and staff) and posts to accounts automatically.' },
       { q: 'How long does it take to implement?', a: 'Most small businesses are running within the 30-day trial, with our help loading customers and parts. <!-- VERIFY: typical onboarding time -->' },
@@ -220,7 +375,7 @@ export const landings = [
         ['GST e-invoice and e-way bill', '<span class="yes">Yes</span>', 'Check with vendor'],
         ['Payroll and HR', '<span class="yes">Yes</span>: attendance, PF and ESI, payroll runs, payslips, hiring', 'Not a focus of its public pages'],
         ['General ledger accounting', '<span class="yes">Yes</span>: auto-posting, trial balance', 'Check with vendor'],
-        ['Other industries', 'Car wash, clinic, salon, retail, logistics', 'Automotive focused'],
+        ['Other industries', 'Car wash, clinic, salon, restaurant, retail, logistics', 'Automotive focused'],
         ['Pricing', 'Contact for pricing; 30-day free trial', 'Quote-based (not published)'],
       ],
       note: 'Sources: <a href="https://www.capterra.in/software/166660/garageplug" rel="nofollow noopener" target="_blank">GaragePlug on Capterra India</a> and GaragePlug\'s own website, viewed December 2026. GaragePlug is a trademark of its owner; Qelvix is not affiliated with it.',

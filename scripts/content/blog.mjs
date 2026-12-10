@@ -3,8 +3,111 @@
 // the matching Qelvix feature. Tax facts are general guidance with a "check with your CA" line; no prices for Qelvix.
 
 const D = '2026-12-06';
+const D2 = '2026-12-10';
 
 export const posts = [
+  {
+    slug: 'how-to-manage-multiple-restaurant-outlets', short: 'Manage multiple restaurant outlets', tag: 'Restaurants', date: D2,
+    title: 'How to Manage Multiple Restaurant Outlets: A Practical Guide for Chain Owners',
+    seoTitle: 'How to Manage Multiple Restaurant Outlets | Qelvix',
+    description: 'How restaurant chain owners in India keep many outlets consistent: standard processes, outlet managers, daily numbers, staff and payroll, and one system.',
+    excerpt: 'Standard processes, the right outlet managers, daily numbers and one system: how to run a restaurant chain without losing control.',
+    keywords: 'how to manage multiple restaurant outlets, restaurant chain management, multi outlet restaurant, restaurant chain operations',
+    cta: { label: 'See restaurant chain software', href: '/restaurant-chain-management-software' },
+    asideTitle: 'Every outlet in one account',
+    asideText: 'Qelvix gives each outlet an order system and staff management, and gives you one view of the chain. Try it free for 30 days.',
+    answer: 'To manage multiple restaurant outlets, write down how each outlet should work, give every outlet a manager who owns its numbers, look at the same few figures for every outlet every day, run staff attendance and payroll the same way everywhere, and put all outlets on one system so you are not collecting numbers on the phone.',
+    body: `
+<p>The second outlet is where most restaurant owners feel the strain. With one outlet you are on the floor and see everything. With two or more you have to run the business through people, processes and numbers. Here is what works.</p>
+
+<h2 id="standards">Write down how an outlet should run</h2>
+<p>Customers expect the same food and service at every outlet. That only happens when the way of working is written down, not kept in the founder's head.</p>
+<ul>
+<li>Opening and closing checklists for each outlet.</li>
+<li>Recipes and portion sizes for every menu item.</li>
+<li>How orders are taken, prepared, served and billed.</li>
+<li>Cleaning and food safety routines, with who is responsible.</li>
+</ul>
+
+<h2 id="managers">Give every outlet an owner</h2>
+<p>Each outlet needs one manager who is accountable for its sales, staff and customer experience. Give them clear targets and the authority to act, and limit what they can see and change to their own outlet.</p>
+
+<h2 id="numbers">Watch the same numbers everywhere</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Number</th><th>Why it matters</th><th>How often</th></tr></thead>
+<tbody>
+<tr><td>Sales and number of orders</td><td>Shows demand and average order value</td><td>Daily</td></tr>
+<tr><td>Staff present against the roster</td><td>Short shifts mean slow service</td><td>Daily</td></tr>
+<tr><td>Staff cost as a share of sales</td><td>The biggest cost you control after food</td><td>Monthly</td></tr>
+<tr><td>Unpaid or part-paid bills</td><td>Catering and corporate orders can go unpaid</td><td>Weekly</td></tr>
+<tr><td>Customer complaints</td><td>The first sign an outlet is slipping</td><td>Weekly</td></tr>
+</tbody></table></div>
+<p>Compare outlets on the same figures. An outlet with high sales but high staff cost may be less healthy than a quieter one.</p>
+
+<h2 id="staff">Run staff the same way at every outlet</h2>
+<p>Staff are the hardest part of a chain. Keep one staff register, record attendance and leave the same way at every outlet, and run payroll centrally so PF and ESI are handled correctly. Read our guide to <a href="/blog/restaurant-staff-management">restaurant staff management</a>.</p>
+
+<h2 id="system">Put every outlet on one system</h2>
+<p>Different apps or registers at each outlet mean numbers collected on the phone at night and never quite matching. <a href="/restaurant-chain-management-software">Qelvix restaurant chain software</a> gives each outlet an order system and staff management in one account. Managers see their own outlet, you see the whole chain, and bills and payroll post to the same accounts. See <a href="/industries/restaurant">restaurant management software</a>.</p>
+`,
+    faqs: [
+      { q: 'When should a restaurant open a second outlet?', a: 'When the first outlet is consistently profitable, runs well without the owner on the floor every day, and its processes are written down well enough for someone else to repeat.' },
+      { q: 'Should each outlet have its own software?', a: 'No. One system for all outlets gives you comparable numbers, one staff register and one set of accounts.' },
+    ],
+  },
+  {
+    slug: 'restaurant-staff-management', short: 'Restaurant staff management', tag: 'Restaurants', date: D2,
+    title: 'Restaurant Staff Management: Shifts, Attendance, Payroll and Retention',
+    seoTitle: 'Restaurant Staff Management: Shifts, Payroll & Tips | Qelvix',
+    description: 'A practical guide to restaurant staff management in India: roles, shift planning, attendance, payroll with PF and ESI, and keeping good staff longer.',
+    excerpt: 'Roles, shifts, attendance, payroll with PF and ESI, and how to keep good kitchen and service staff.',
+    keywords: 'restaurant staff management, restaurant employee management, restaurant staff scheduling, restaurant payroll India, hotel staff attendance',
+    cta: { label: 'See restaurant software', href: '/industries/restaurant' },
+    answer: 'Good restaurant staff management means clear roles, shifts planned around busy hours, attendance recorded every day, payroll worked out from that attendance with PF and ESI where they apply, and a fair, visible system for leave and pay so good staff stay longer.',
+    body: `
+<p>Kitchen and service staff make or break a restaurant. Most staff problems, such as short shifts, overtime arguments and people leaving, come from unclear roles and records kept in a notebook. Here is how to fix that.</p>
+
+<h2 id="roles">Define the roles</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Area</th><th>Typical roles</th></tr></thead>
+<tbody>
+<tr><td>Kitchen</td><td>Head chef, cooks, helpers, dishwashers</td></tr>
+<tr><td>Service</td><td>Captain or supervisor, stewards, servers</td></tr>
+<tr><td>Counter</td><td>Cashier, order taker, packing for takeaway</td></tr>
+<tr><td>Management</td><td>Outlet manager, accounts</td></tr>
+</tbody></table></div>
+<p>Write down what each role does and who they report to. New staff learn faster, and everyone knows who is responsible when something goes wrong.</p>
+
+<h2 id="shifts">Plan shifts around demand</h2>
+<ul>
+<li>Look at when orders peak (usually lunch and dinner) and put more people on those hours.</li>
+<li>Publish the roster a week ahead so staff can plan.</li>
+<li>Keep weekly offs fair and rotate weekend duty.</li>
+<li>Have a backup list for sudden absences.</li>
+</ul>
+
+<h2 id="attendance">Record attendance every day</h2>
+<p>Attendance is the basis for salary, overtime and leave. Record it every day, not from memory at month end. Staff marking their own check-in on a phone, with the manager able to see who is in, removes most disputes.</p>
+
+<h2 id="payroll">Run payroll from attendance</h2>
+<p>Work out salary from attendance and approved leave, add overtime and deduct advances. Once you cross the thresholds, PF and ESI apply; read our <a href="/blog/pf-and-esi-for-small-business">PF and ESI guide for small businesses</a> and check the current rules with your CA. Give every employee a payslip.</p>
+
+<h2 id="retention">Keep good staff longer</h2>
+<ul>
+<li>Pay on the same date every month, with a clear payslip.</li>
+<li>Make leave rules simple and apply them to everyone.</li>
+<li>Train people and promote from within.</li>
+<li>Recognise good work in front of the team.</li>
+</ul>
+
+<h2 id="software">Manage staff in one system</h2>
+<p><a href="/industries/restaurant">Qelvix restaurant software</a> includes employee management with staff records, attendance, leave and <a href="/modules/payroll">payroll with PF and ESI</a>, and staff see their own payslips in the <a href="/modules/employeeportal">self-service portal</a>. It works for one outlet or a <a href="/restaurant-chain-management-software">restaurant chain</a>.</p>
+`,
+    faqs: [
+      { q: 'Do restaurants need to pay PF and ESI?', a: 'Restaurants that cross the employee thresholds must register and contribute. The rules change, so confirm the current position with your CA or the official portals.' },
+      { q: 'How do I stop attendance disputes?', a: 'Record attendance daily in a system staff can see, and work out salary from those records instead of from memory.' },
+    ],
+  },
   {
     slug: 'job-card-format-for-vehicle-service', short: 'Vehicle job card format', tag: 'Garage operations', date: D,
     title: 'Vehicle Job Card Format: Every Field a Garage Needs (Free Template)',
