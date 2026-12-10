@@ -74,6 +74,24 @@ Contact: hello@qelvix.in, +91 99479 19201 (phone and WhatsApp), https://www.qelv
 - [Business software in Kozhikode](https://www.qelvix.in/kerala/kozhikode): Billing and business software for Kozhikode (Calicut): GST billing, stock, payroll and WhatsApp updates for shops, restaurants, garages and clinics. Free trial.
 - [Garage software in Kozhikode](https://www.qelvix.in/kerala/kozhikode/garage-software): Garage management software for Calicut workshops: job cards, vehicle history, parts stock, GST billing and WhatsApp reminders for cars and bikes. Free trial.
 
+## Free tools
+- [All free business tools](https://www.qelvix.in/tools): Free calculators and document makers, no signup.
+- [GST calculator](https://www.qelvix.in/tools/gst-calculator): Add or remove GST at any rate and see the CGST, SGST or IGST split.
+- [GST invoice generator](https://www.qelvix.in/tools/gst-invoice-generator): Create a GST invoice with CGST/SGST or IGST and download it as a PDF.
+- [Quotation maker](https://www.qelvix.in/tools/quotation-maker): Make a quotation with GST, validity and terms, ready to send as a PDF.
+- [Payment receipt maker](https://www.qelvix.in/tools/receipt-generator): Give a receipt for cash, UPI, cheque or bank payments with the amount in words.
+- [Delivery challan maker](https://www.qelvix.in/tools/delivery-challan-generator): Make a GST delivery challan for job work, approval or stock transfer.
+- [Purchase order generator](https://www.qelvix.in/tools/purchase-order-generator): Send suppliers a clear purchase order with GST, delivery date and terms.
+- [E-way bill checker](https://www.qelvix.in/tools/eway-bill-checker): Find out if a shipment needs an e-way bill, and how long it is valid.
+- [Salary slip generator](https://www.qelvix.in/tools/salary-slip-generator): Make a monthly payslip with PF, ESI, professional tax and net pay in words.
+- [PF and ESI calculator](https://www.qelvix.in/tools/pf-esi-calculator): Employee and employer PF, EPS, EDLI and ESI, and the cost to company.
+- [Profit margin calculator](https://www.qelvix.in/tools/profit-margin-calculator): Margin and markup from cost and price, or the price for a target margin.
+- [Break-even calculator](https://www.qelvix.in/tools/break-even-calculator): How many sales or jobs a month and a day you need to cover your costs.
+- [Reorder point calculator](https://www.qelvix.in/tools/reorder-point-calculator): Reorder point, safety stock and economic order quantity for any item.
+- [Food cost calculator](https://www.qelvix.in/tools/food-cost-calculator): Cost a dish from its ingredients and set the menu price for your target.
+- [Garage job card maker](https://www.qelvix.in/tools/job-card-maker): Garage job card with vehicle details, complaints and a parts and labour estimate.
+- [ERP time savings calculator](https://www.qelvix.in/tools/erp-savings-calculator): Estimate the hours and rupees manual work costs you each month.
+
 ## Company
 - [Pricing](https://www.qelvix.in/pricing): No public price list; contact Qelvix for a quote. 30-day free trial.
 - [Free trial](https://www.qelvix.in/free-trial): 30 days, set up with you.

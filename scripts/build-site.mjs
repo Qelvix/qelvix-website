@@ -9,6 +9,7 @@
 //   <slug>.html, compare/<slug>.html               keyword landing pages, from scripts/content/landing.mjs
 //   blog.html, blog/<slug>.html                    from scripts/content/blog.mjs
 //   about, contact, pricing, free-trial, faq, privacy-policy, terms, 404   from scripts/content/pages.mjs
+//   tools.html, tools/<slug>.html                  free calculators and document makers, from scripts/content/tools.mjs (+ /tools.js, /tools.css)
 //   sitemap.xml, llms.txt
 //   index.html: the footer link lists, industry cards, solution chips, FAQ (+ FAQPage data) and latest guides, between
 //   their <!-- name:start --> / <!-- name:end --> markers. Everything else on the home page is hand-written.
@@ -31,6 +32,7 @@ import { platform, platformIndex } from './content/platform.mjs';
 import { landings } from './content/landing.mjs';
 import { posts } from './content/blog.mjs';
 import { pages, homeFaqs, generalFaqs } from './content/pages.mjs';
+import { tools, toolCategories } from './content/tools.mjs';
 import { trustFacts, industryExtras, landingExtras, landingIcons, moduleFlows, landingVisuals } from './content/extras.mjs';
 
 export const SITE = 'https://www.qelvix.in';
@@ -64,7 +66,7 @@ const footerGroups = () => [
   { title: 'Solutions', links: landings.filter((l) => l.footer).map((l) => [l.short, `/${l.path}`]) },
   { title: 'Company', links: [
     ['Start 30-day free trial', '/free-trial'], ['Book a free demo', '/demo'], ['Pricing', '/pricing'], ['Contact us', '/contact'], ['About us', '/about'],
-    ['Blog and guides', '/blog'], ['FAQ', '/faq'], ['Privacy policy', '/privacy-policy'], ['Terms of service', '/terms']] },
+    ['Blog and guides', '/blog'], ['Free business tools', '/tools'], ['FAQ', '/faq'], ['Privacy policy', '/privacy-policy'], ['Terms of service', '/terms']] },
 ];
 
 function faqHtml(faqs, indent = '        ') {
@@ -112,6 +114,7 @@ function industryHomeCards() {
 }
 
 /* Header menus. Each menu is a button that opens a panel (see the Mobile menu script and the .nav-* styles in site.css). */
+const NAV_TOOLS = ['gst-invoice-generator', 'gst-calculator', 'salary-slip-generator', 'job-card-maker', 'pf-esi-calculator', 'quotation-maker'];
 const NAV_PRODUCT_MODULES = ['jobcards', 'invoices', 'inventory', 'payroll', 'accounting', 'tracking', 'customers', 'reports'];
 function navMenus() {
   const mod = (id) => modules.find((m) => m.id === id);
@@ -128,10 +131,10 @@ function navMenus() {
         { title: 'Solutions', links: landings.filter((l) => !l.path.startsWith('compare/') && l.nav !== false).map((l) => [l.short, `/${l.path}`, landingIcons[l.path] || 'check']) },
         { title: 'Compare', links: landings.filter((l) => l.path.startsWith('compare/')).map((l) => [l.short, `/${l.path}`, 'checks']) },
       ] },
-    { id: 'resources', label: 'Resources', intro: ['Guides and answers', 'Formats, checklists and how-tos for service businesses.', ['Read the blog', '/blog']],
+    { id: 'resources', label: 'Resources', intro: ['Free tools and guides', 'Calculators, invoice makers and how-tos for Indian businesses.', ['All free tools', '/tools']],
       groups: [
-        { title: 'Popular guides', links: posts.slice(0, 4).map((p) => [p.short || p.title, `/blog/${p.slug}`, 'clipboard']) },
-        { title: 'Company', links: [['Blog and guides', '/blog', 'clipboard'], ['FAQ', '/faq', 'chat'], ['About us', '/about', 'users'], ['Contact', '/contact', 'phone']] },
+        { title: 'Free tools', links: NAV_TOOLS.map((slug) => { const t = tools.find((x) => x.slug === slug); return [t.short, `/tools/${slug}`, t.icon]; }) },
+        { title: 'Guides and company', links: [['Blog and guides', '/blog', 'clipboard'], ...posts.slice(0, 2).map((p) => [p.short || p.title, `/blog/${p.slug}`, 'clipboard']), ['FAQ', '/faq', 'chat'], ['About us', '/about', 'users'], ['Contact', '/contact', 'phone']] },
       ] },
   ];
 }
@@ -213,7 +216,7 @@ const fontsAndIcons = home.slice(
 if (!fontsAndIcons.includes('fonts.googleapis.com') || !fontsAndIcons.includes('rel="icon"')) throw new Error('index.html head links moved');
 
 /** Marks the current page's link in the header menus, and the menu that holds the current section. */
-const NAV_SECTION = { industries: 'industries', modules: 'product', platform: 'product', compare: 'solutions', blog: 'resources', faq: 'resources', about: 'resources', contact: 'resources' };
+const NAV_SECTION = { industries: 'industries', modules: 'product', platform: 'product', compare: 'solutions', blog: 'resources', tools: 'resources', faq: 'resources', about: 'resources', contact: 'resources' };
 function headerFor(path) {
   let h = header.split(`href="/${path}"`).join(`href="/${path}" aria-current="page"`);
   const first = path.split('/')[0];
@@ -1142,9 +1145,114 @@ for (const pg of pages) {
   emit(pg.path, renderPage({ path: pg.path, title: pg.title, description: pg.description, crumbs: pg.crumbs, body, faqs: pg.faqs, noindex: pg.noindex, extraLd: pg.extraLd || [], bodyClass: `page-${pg.kind || 'company'}` }), pg.noindex ? null : (pg.priority || 0.6));
 }
 
+// ---- Free tools: the tool itself is the hero; each tool brings its own sections. Every page sells Qelvix next to the tool.
+{
+  const toolBlocks = { ...blocks, splitSection, stepList, bento };
+  const toolHead = '<link rel="stylesheet" href="/tools.css">\n';
+  const toolFoot = `${stickyCtaPopup}\n<script src="/tools.js" defer></script>`;
+  const catName = Object.fromEntries(toolCategories);
+  const toolBadges = `<ul class="tool-badges" aria-label="About this tool">${['Free, no signup', 'Works on your phone', 'Nothing is uploaded'].map((t) => `<li>${check}${t}</li>`).join('')}</ul>`;
+  const toolLd = (t, url) => ({ '@type': 'WebApplication', '@id': `${url}#app`, name: `${t.short} by Qelvix`, url, description: t.description,
+    applicationCategory: 'BusinessApplication', operatingSystem: 'Any (runs in the web browser)', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true, inLanguage: 'en-IN', publisher: ORG });
+  const promoSection = (t) => `  <section class="section section-alt tool-promo" id="qelvix" aria-labelledby="qelvix-title">
+    <div class="wrap">
+      <div class="section-head reveal center">
+        <p class="eyebrow">Made by Qelvix ERP</p>
+        <h2 id="qelvix-title">${esc(t.promo.title)}</h2>
+        <p class="section-sub">This ${esc(t.short.toLowerCase())} is free to use as often as you like. Qelvix is the business software that does the same job every day, connected to your customers, stock, staff and accounts.</p>
+      </div>
+      ${versus(t.promo.tool, t.promo.qelvix, { before: 'This free tool', after: 'Qelvix ERP' })}
+      <div class="cta-row cta-row-center reveal">
+        <button class="pill pill-accent pill-lg js-open-demo" data-intent="trial" type="button">Start 30-day free trial ${arrow}</button>
+        <a class="pill pill-outline pill-lg" href="${t.promo.link[1]}">${esc(t.promo.link[0])}</a>
+      </div>
+      <p class="hero-note center">No card needed. We set it up with you. Pricing is quoted for the modules you choose: <a class="accent" href="/pricing">contact us for pricing</a>.</p>
+    </div>
+  </section>`;
+  for (const t of tools) {
+    const path = `tools/${t.slug}`;
+    const crumbs = [['Free tools', 'tools'], [t.short, path]];
+    if (t.title.length > 62) throw new Error(`${path}: title too long`);
+    const own = t.sections(toolBlocks);
+    const others = tools.filter((o) => o.slug !== t.slug).sort((a, b) => (b.cat === t.cat) - (a.cat === t.cat)).slice(0, 6);
+    const body = [
+      `  <section class="hero page-hero tool-hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="tool-hero-copy">
+        ${crumbNav(crumbs)}
+        <p class="eyebrow">${esc(t.eyebrow)}</p>
+        ${h1Html(t.h1Lead, t.h1Accent)}
+        <p class="lede">${esc(t.lede)}</p>
+        ${toolBadges}
+      </div>
+      ${t.widget()}
+    </div>
+  </section>`,
+      promoSection(t),
+      own[0],
+      midCta(`Doing this every day? Qelvix does it for you. Free for 30 days.`, true),
+      ...own.slice(1),
+      faqSplit(t.faqs, `${t.short}: common questions`, { alt: own.length % 2 === 1 }),
+      section({ id: 'related', tight: true, eyebrow: 'Keep exploring', title: 'More free tools and related pages', inner: linkCols([
+        { title: 'Related', links: t.related },
+        { title: 'More free tools', links: others.map((o) => [o.short, `/tools/${o.slug}`]) },
+        { title: 'Qelvix ERP', links: [['Start 30-day free trial', '/free-trial'], ['Book a free demo', '/demo'], ['All modules', '/modules'], ['All industries', '/industries'], ['All free tools', '/tools']] },
+      ]) }),
+      endCta({ title: 'Use the free tool today. Let Qelvix do it every day.', text: 'Qelvix runs billing, job cards, stock, payroll and accounts in one system, with WhatsApp updates for your customers. Try it free for 30 days. Pricing is quoted for the modules you choose.', second: { label: 'Book a free demo', href: '/demo' } }),
+    ].filter(Boolean).join('\n\n');
+    emit(path, renderPage({ path, title: t.title, description: t.description, crumbs, body, faqs: t.faqs, bodyClass: `page-tool tool-${t.slug}`, head: toolHead, foot: toolFoot,
+      extraLd: [toolLd(t, urlOf(path))] }), 0.8);
+  }
+  // Hub
+  const path = 'tools';
+  const cards = `<div class="tool-filter" role="group" aria-label="Filter tools by topic" data-tool-filter>
+        <button class="chip" type="button" aria-pressed="true" data-cat="">All tools</button>
+        ${toolCategories.map(([id, name]) => `<button class="chip" type="button" aria-pressed="false" data-cat="${id}">${esc(name)}</button>`).join('\n        ')}
+      </div>
+      <div class="tool-cards reveal-group">
+${tools.map((t, i) => `        <a class="tool-card" href="/tools/${t.slug}" data-tool-card data-cat="${t.cat}" style="--i:${i}">
+          <span class="module-icon">${icon(t.icon)}</span>
+          <span class="tool-card-cat">${esc(catName[t.cat])}</span>
+          <h3>${esc(t.short)}</h3>
+          <p>${esc(t.card)}</p>
+          <span class="module-link">Open the tool ${arrow}</span>
+        </a>`).join('\n')}
+      </div>`;
+  const hubFaqs = [
+    { q: 'Are these business tools really free?', a: 'Yes. Every calculator and document maker here is free, with no signup and no limit on use. They are made by Qelvix, the business software for Indian small businesses.' },
+    { q: 'Is my data uploaded anywhere?', a: 'No. The tools run in your browser. Document makers save your business details on your own device so they are filled in next time. Nothing is sent to Qelvix.' },
+    { q: 'How do I save an invoice or payslip as a PDF?', a: 'Tap Download PDF and choose "Save as PDF" in the print window. On a phone, use the print or share option.' },
+    { q: 'What is Qelvix?', a: `Qelvix ERP is cloud software that runs job cards, GST billing, stock, purchasing, payroll and accounts in one system, with WhatsApp updates for customers. It has a 30-day free trial; after that it is a monthly subscription for the modules you choose. <a href="/pricing">Contact us for pricing</a>.` },
+  ];
+  const body = [
+    hero({ crumbs: [['Free tools', path]], variant: 'center', eyebrow: 'Free business tools', h1Lead: 'Free tools for', h1Accent: 'Indian small businesses.',
+      lede: 'GST calculator, invoice, quotation, receipt and salary slip makers, PF and ESI, margin, break-even and stock calculators. Free, no signup, and they work on your phone.',
+      buttons: false, note: false, after: heroTiles(tools.slice(0, 8).map((t) => [t.icon, t.short]), { title: `${tools.length} free tools`, cols: 4 }) }),
+    `  <section class="section section-tight" id="all-tools" aria-labelledby="all-tools-title">
+    <div class="wrap">
+      <h2 id="all-tools-title" class="sr-only">All free tools</h2>
+      ${cards}
+    </div>
+  </section>`,
+    section({ id: 'next-step', alt: true, eyebrow: 'When you outgrow the tools', title: 'From a free tool to a system that does it for you', center: true,
+      inner: timeline([
+        { title: 'Use the free tools', text: 'Make invoices, quotes and payslips and work out GST, PF and margins, as often as you need.' },
+        { title: 'Notice the repeat work', text: 'Typing the same customers, items and staff again and again is the sign you need a system.' },
+        { title: 'Try Qelvix free for 30 days', text: 'We set it up for your business and help load your data. No card needed.' },
+        { title: 'Keep what works', text: 'A monthly subscription for the modules you choose. Contact us for pricing.' },
+      ]).replace('class="timeline"', 'class="timeline timeline-row"') }),
+    midCta('Billing, job cards, stock and payroll in one system. Try Qelvix free.', true),
+    faqSplit(hubFaqs, 'Free tools: common questions'),
+    endCta(),
+  ].join('\n\n');
+  emit(path, renderPage({ path, title: 'Free Business Tools: GST, Invoice & Payroll | Qelvix', description: `${tools.length} free tools for Indian businesses: GST calculator, GST invoice generator, quotation, receipt and salary slip makers, PF and ESI and margin calculators.`,
+    crumbs: [['Free tools', path]], body, faqs: hubFaqs, bodyClass: 'page-hub page-tools', head: toolHead, foot: toolFoot,
+    extraLd: [{ '@type': 'ItemList', name: 'Free business tools by Qelvix', itemListElement: tools.map((t, n) => ({ '@type': 'ListItem', position: n + 1, name: t.short, url: `${SITE}/tools/${t.slug}` })) }] }), 0.8);
+}
+
 /* ------------------------------------------------------------------ write */
 
-for (const dir of ['industries', 'modules', 'platform', 'blog', 'compare']) mkdirSync(join(root, dir), { recursive: true });
+for (const dir of ['industries', 'modules', 'platform', 'blog', 'compare', 'tools']) mkdirSync(join(root, dir), { recursive: true });
 // VERIFY notes are for the owner, not visitors: collect them, then take them out of the published HTML.
 const verify = new Set();
 for (const [path, html] of out) {
@@ -1188,6 +1296,7 @@ if (verify.size) console.log(`To confirm (VERIFY notes, removed from the HTML):\
   platformIndex.faqs.forEach((f) => add(f.q, f.a, 'platform', 'Platform'));
   for (const x of platform) { add(x.answerTitle, x.answer, `platform/${x.slug}`, x.short); x.faqs.forEach((f) => add(f.q, f.a, `platform/${x.slug}`, x.short)); }
   for (const l of landings) { add(l.answerTitle, l.answer, l.path, l.short); l.faqs.forEach((f) => add(f.q, f.a, l.path, l.short)); }
+  for (const t of tools) t.faqs.forEach((f) => add(f.q, f.a, `tools/${t.slug}`, t.short));
   for (const p of posts) { add(p.title, `${p.answer} <a href="/blog/${p.slug}">Read the full guide</a>.`, `blog/${p.slug}`, p.short || p.title); (p.faqs || []).forEach((f) => add(f.q, f.a, `blog/${p.slug}`, p.short || p.title)); }
   const pagesIndex = out.filter(([path, html]) => !html.includes('noindex')).map(([path, html]) => ({
     url: `/${path}`, t: (html.match(/<title>([^<]+)<\/title>/) || [])[1].replace(/&amp;/g, '&'), d: (html.match(/<meta name="description" content="([^"]+)"/) || [])[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"'),
@@ -1205,7 +1314,8 @@ ${list.map(([p, pr]) => `  <url><loc>${urlOf(p)}</loc><lastmod>${lastmodOf(p)}</
 const postDate = Object.fromEntries(posts.map((p) => [`blog/${p.slug}`, p.date]));
 const lastmodOf = (p) => (postDate[p] && postDate[p] > TODAY ? postDate[p] : p === 'blog' ? posts.reduce((m, x) => (x.date > m ? x.date : m), TODAY) : TODAY);
 const isBlog = ([p]) => p === 'blog' || p.startsWith('blog/');
-const subSitemaps = [['sitemap-pages.xml', sitemap.filter((u) => !isBlog(u))], ['sitemap-blog.xml', sitemap.filter(isBlog)]];
+const isTool = ([p]) => p === 'tools' || p.startsWith('tools/');
+const subSitemaps = [['sitemap-pages.xml', sitemap.filter((u) => !isBlog(u) && !isTool(u))], ['sitemap-blog.xml', sitemap.filter(isBlog)], ['sitemap-tools.xml', sitemap.filter(isTool)]];
 for (const [name, list] of subSitemaps) writeFileSync(join(root, name), urlset(list));
 writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -1233,6 +1343,10 @@ ${platform.map((x) => line(x.short, `platform/${x.slug}`, x.card)).join('\n')}
 
 ## Solutions
 ${landings.map((l) => line(l.short, l.path, l.description)).join('\n')}
+
+## Free tools
+${line('All free business tools', 'tools', 'Free calculators and document makers, no signup.')}
+${tools.map((t) => line(t.short, `tools/${t.slug}`, t.card)).join('\n')}
 
 ## Company
 ${line('Pricing', 'pricing', 'No public price list; contact Qelvix for a quote. 30-day free trial.')}
