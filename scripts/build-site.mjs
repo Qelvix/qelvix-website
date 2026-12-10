@@ -125,7 +125,7 @@ function navMenus() {
       ] },
     { id: 'solutions', label: 'Solutions', intro: ['Start free for 30 days', 'Software for the job you search for, set up with you.', ['Start free trial', '/free-trial']],
       groups: [
-        { title: 'Solutions', links: landings.filter((l) => !l.path.startsWith('compare/')).map((l) => [l.short, `/${l.path}`, landingIcons[l.path] || 'check']) },
+        { title: 'Solutions', links: landings.filter((l) => !l.path.startsWith('compare/') && l.nav !== false).map((l) => [l.short, `/${l.path}`, landingIcons[l.path] || 'check']) },
         { title: 'Compare', links: landings.filter((l) => l.path.startsWith('compare/')).map((l) => [l.short, `/${l.path}`, 'checks']) },
       ] },
     { id: 'resources', label: 'Resources', intro: ['Guides and answers', 'Formats, checklists and how-tos for service businesses.', ['Read the blog', '/blog']],

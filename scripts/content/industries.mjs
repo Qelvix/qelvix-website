@@ -210,7 +210,7 @@ const extra = {
       { q: 'Which restaurant features are included?', a: 'The order system and employee management are the core. Tell us how your restaurant works (dine-in, takeaway, delivery, number of outlets) and we will show you the setup that fits during your free trial.' },
       { q: 'How much does restaurant software cost?', a: 'Pricing depends on the modules and outlets you use. <a href="/pricing">Contact us for pricing</a> and start with a 30-day free trial.' },
     ],
-    related: [['Restaurant chain management software', '/restaurant-chain-management-software'], ['Payroll and HR', '/modules/payroll'], ['Employee self-service', '/modules/employeeportal'], ['Multi-branch management', '/platform/multi-branch']],
+    related: [['Restaurant chain management software', '/restaurant-chain-management-software'], ['Restaurant billing software', '/restaurant-billing-software'], ['Restaurant order management system', '/restaurant-order-management-system'], ['Restaurant staff management software', '/restaurant-staff-management-software'], ['Cafe and bakery billing software', '/cafe-billing-software'], ['Cloud kitchen software', '/cloud-kitchen-software'], ['Payroll and HR', '/modules/payroll'], ['Multi-branch management', '/platform/multi-branch']],
     posts: ['restaurant-staff-management', 'how-to-manage-multiple-restaurant-outlets'],
   },
 
