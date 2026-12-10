@@ -287,7 +287,7 @@ export const localLandings = [
     eyebrow: 'Billing software in Kerala', h1Lead: 'Billing software', h1Accent: 'for Kerala shops and showrooms.',
     lede: 'Onam, Vishu and the wedding season can make half a showroom\'s year. Qelvix keeps billing, stock and staff in one system so the rush does not break your books.',
     answerTitle: 'What billing software does a Kerala showroom need?',
-    answer: 'A Kerala shop or showroom needs billing software that makes GST invoices quickly, moves stock with every sale and purchase, and keeps customers coming back with offers. Qelvix billing software does that and adds staff payroll and accounts. It suits showrooms and shops that want the back office connected; it is not a barcode-scanning supermarket POS.',
+    answer: 'A Kerala shop or showroom needs billing software that makes GST invoices quickly, moves stock with every sale and purchase, and keeps customers coming back with offers. Qelvix billing software does that and adds staff payroll and accounts. It suits showrooms and shops that want the back office connected, with barcode scanning at the counter.',
     answerPoints: ['GST invoices with stock that moves', 'Low-stock alerts and purchase orders', 'Customer offers with a valid-till date'],
     rowsTitle: 'Ready for festival season',
     rows: [
@@ -299,7 +299,7 @@ export const localLandings = [
 <p>Kerala's retail is led by festivals and weddings: textiles, electronics, home appliances, furniture and jewellery all see their biggest weeks around Onam, Vishu, Christmas and the wedding months. Showrooms that plan stock and staff for those weeks sell more and write off less.</p>
 <p>See the full <a href="/industries/retail-showroom">retail billing and inventory software</a> page, <a href="/inventory-management-software">inventory management software</a> and <a href="/kerala/gst-billing-software">GST billing in Kerala</a>.</p>`,
     faqs: [
-      { q: 'Is it a supermarket POS with barcode scanning?', a: 'No. Qelvix is built for showrooms and shops that want billing, stock, staff and accounts connected. Ask us about your counter during the trial. <!-- VERIFY: barcode support -->' },
+      { q: 'Does it support barcode scanning?', a: 'Yes. Barcode scanning is supported, so items are billed by scanning and stock moves with every sale.' },
       { q: 'Can I run a festival offer?', a: 'Yes. Create an offer with a discount or flat amount and a valid-till date, and share it with your customers.' },
       { q: 'Can I manage more than one showroom?', a: 'Yes. Branches run in one account, with staff access scoped by branch. See <a href="/platform/multi-branch">multi-branch</a>.' },
       { q: 'What does billing software cost?', a: trial },
@@ -339,7 +339,7 @@ export const localLandings = [
 <p>See the full <a href="/industries/restaurant">restaurant management software</a> page, <a href="/restaurant-billing-software">restaurant billing software</a>, <a href="/restaurant-chain-management-software">restaurant chain software</a> and <a href="/cafe-billing-software">cafe and bakery billing</a>.</p>`,
     faqs: [
       { q: 'Does it work for bakeries and cafes?', a: 'Yes. Cafes and bakeries use the same order system, billing and staff records. See <a href="/cafe-billing-software">cafe billing software</a>.' },
-      { q: 'Can it take Swiggy and Zomato orders?', a: 'Ask us about your delivery platforms during the trial and we will tell you how those orders fit in. <!-- VERIFY: aggregator integration -->' },
+      { q: 'Can it take Swiggy and Zomato orders?', a: 'Swiggy and Zomato integration is not built in as standard, but we can build it on request. Tell us which platforms you use when you start your trial.' },
       { q: 'Can I run several outlets?', a: 'Yes. Each outlet runs in one account with its own staff and numbers, and you see them side by side.' },
       { q: 'What does restaurant software cost?', a: trial },
     ],
@@ -366,7 +366,7 @@ export const localLandings = [
     lede: 'Qelvix ERP with help in your own language. ബില്ലിംഗ്, സ്റ്റോക്ക്, ശമ്പളം, GST: എല്ലാം ഒരു സിസ്റ്റത്തിൽ. സംശയങ്ങൾ മലയാളത്തിൽ ചോദിക്കാം.',
     ledeHtml: 'Qelvix ERP with help in your own language. <span lang="ml">ബില്ലിംഗ്, സ്റ്റോക്ക്, ശമ്പളം, GST: എല്ലാം ഒരു സിസ്റ്റത്തിൽ. സംശയങ്ങൾ മലയാളത്തിൽ ചോദിക്കാം.</span>',
     answerTitle: 'What does Malayalam support mean?',
-    answer: 'It means you can talk to the Qelvix team in Malayalam: during setup, while you load your data, and whenever you have a question later, on a call or on WhatsApp. It helps owners and staff who are more comfortable in Malayalam get started faster with billing, stock and payroll software. <!-- VERIFY: whether the app screens or invoices can show Malayalam text -->',
+    answer: 'It means you can talk to the Qelvix team in Malayalam: during setup, while you load your data, and whenever you have a question later, on a call or on WhatsApp. It helps owners and staff who are more comfortable in Malayalam get started faster with billing, stock and payroll software.',
     answerPoints: ['Setup and help in Malayalam', 'Questions answered on WhatsApp', 'Same Qelvix ERP: billing, stock, payroll'],
     rowsTitle: 'Software your whole team can learn',
     rows: [
@@ -386,7 +386,7 @@ export const localLandings = [
     faqs: [
       { q: 'Is support available in Malayalam?', a: 'Yes. <span lang="ml">ഉണ്ട്. സെറ്റപ്പും സംശയങ്ങളും മലയാളത്തിൽ സംസാരിക്കാം. WhatsApp-ൽ മലയാളത്തിൽ മെസ്സേജ് അയയ്ക്കാം.</span>' },
       { q: 'ഫ്രീ ട്രയൽ ഉണ്ടോ?', a: '<span lang="ml">ഉണ്ട്. 30 ദിവസം ഫ്രീ ട്രയൽ. കാർഡ് വേണ്ട. ട്രയലിന് ശേഷം നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന മൊഡ്യൂളുകൾക്ക് മാസ സബ്സ്ക്രിപ്ഷൻ.</span> Yes: 30 days free, then a monthly subscription for the modules you choose. <a href="/pricing">Contact us for pricing</a>.' },
-      { q: 'Can I get Malayalam text on screens or bills?', a: 'Ask us during your trial and we will show you what is possible for your setup. <!-- VERIFY: Malayalam on screens or invoices -->' },
+      { q: 'Can I get Malayalam text on screens or bills?', a: 'Screens and bills are in English today. If your business needs Malayalam on screens or bills, we can build it on request.' },
       { q: 'Which businesses is it for?', a: 'Garages, two-wheeler service centres, car washes, clinics, salons, restaurants, shops and logistics companies. See <a href="/industries">all industries</a>.' },
     ],
     related: [['ERP software in Kerala', '/kerala/erp-software'], ['GST billing software in Kerala', '/kerala/gst-billing-software'], ['Free trial', '/free-trial'], ['Contact', '/contact']],

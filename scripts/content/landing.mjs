@@ -255,7 +255,7 @@ export const landings = [
     ],
     faqs: [
       { q: 'Does it handle dine-in, takeaway and delivery orders?', a: 'Tell us how your restaurant takes orders and we will show you the setup during your free trial. <!-- VERIFY: order types supported -->' },
-      { q: 'Can it take orders from Swiggy and Zomato?', a: 'Ask us about your delivery platforms during the trial and we will tell you how orders from them fit in. <!-- VERIFY: aggregator integration -->' },
+      { q: 'Can it take orders from Swiggy and Zomato?', a: 'Swiggy and Zomato integration is not built in as standard, but we can build it on request. Tell us which platforms you use when you start your trial.' },
       { q: 'Does it work for more than one outlet?', a: 'Yes. Every outlet takes its own orders and the owner sees all of them. See <a href="/restaurant-chain-management-software">restaurant chain management software</a>.' },
       { q: 'What does it cost?', a: `Start with a 30-day free trial, then ${P}.` },
     ],
@@ -325,7 +325,7 @@ export const landings = [
       { title: 'Every kitchen compared', text: 'Know which kitchen earns its rent.', points: ['Each kitchen as an outlet', 'Sales by kitchen', 'Books kept in the same system'] },
     ],
     faqs: [
-      { q: 'Can it take orders from Swiggy and Zomato?', a: 'Ask us about your delivery platforms during the trial and we will tell you how those orders fit in. <!-- VERIFY: aggregator integration -->' },
+      { q: 'Can it take orders from Swiggy and Zomato?', a: 'Swiggy and Zomato integration is not built in as standard, but we can build it on request. Tell us which platforms you use when you start your trial.' },
       { q: 'Can I run several kitchens or brands?', a: 'Several kitchens run as outlets in one account, each with its own staff and numbers. Tell us how your brands are set up during the trial.' },
       { q: 'What does it cost?', a: `Start with a 30-day free trial, then ${P}.` },
     ],
@@ -356,7 +356,7 @@ export const landings = [
     ],
     faqs: [
       { q: 'Is workshop management software different from garage software?', a: 'They are the same kind of software. "Workshop" is often used for larger auto workshops with several bays and departments. See <a href="/industries/garage">garage management software</a> for the full feature list.' },
-      { q: 'Can I use it for body shop and paint jobs?', a: 'Yes, for the workshop side: estimates, job cards, parts, labour and billing work the same way for body and paint work. Qelvix does not have a dedicated insurance claim workflow, so claims paperwork stays with your insurer\'s process. <!-- VERIFY: insurance claims -->' },
+      { q: 'Can I use it for body shop and paint jobs?', a: 'Yes, for the workshop side: estimates, job cards, parts, labour and billing work the same way for body and paint work. An insurance claim workflow is not included as standard, but we can build it on request.' },
       { q: 'Does it work for two-wheeler workshops?', a: 'Yes. Bikes and scooters use the same job cards, parts and billing. See <a href="/two-wheeler-service-center-software">two-wheeler service centre software</a>.' },
       { q: 'What does workshop management software cost?', a: `Start with a 30-day free trial, then ${P}.` },
     ],
@@ -410,7 +410,7 @@ export const landings = [
       { title: 'Connected to the rest', text: 'No double entry.', points: ['Used on job cards', 'Sold on GST invoices', 'Warranty card per part sold'] },
     ],
     faqs: [
-      { q: 'Does it support barcode scanning?', a: 'Qelvix is built for service businesses, showrooms and workshops rather than supermarket checkouts. Ask us about your counter during the trial. <!-- VERIFY: barcode support -->' },
+      { q: 'Does it support barcode scanning?', a: 'Yes. Barcode scanning is supported, so items can be found and billed by scanning instead of searching.' },
       { q: 'Can I manage stock across branches?', a: 'Branches run in one account with access scoped by branch. Tell us how your stores are set up during the trial. See <a href="/platform/multi-branch">multi-branch</a>.' },
       { q: 'What does it cost?', a: `Start with a 30-day free trial, then ${P}.` },
     ],
@@ -541,7 +541,7 @@ export const landings = [
       { title: 'The back office included', text: 'No separate HR or accounting app.', points: ['Payroll', 'General ledger', 'Reports'] },
     ],
     faqs: [
-      { q: 'Does Qelvix handle insurance claims?', a: 'Qelvix does not have a dedicated insurance claim workflow. Insurance renewal reminders are built in. If claims are central to your workshop, discuss it with us during your trial. <!-- VERIFY -->' },
+      { q: 'Does Qelvix handle insurance claims?', a: 'An insurance claim workflow is not included as standard, but we can build it on request. Insurance renewal reminders are built in.' },
       { q: 'What does Qelvix cost?', a: `${P[0].toUpperCase() + P.slice(1)}. Start with a 30-day free trial.` },
     ],
     related: [['Garage management software', '/industries/garage'], ['GaragePlug alternative', '/compare/garageplug-alternative'], ['Job card software', '/job-card-software']],

@@ -259,7 +259,7 @@ export const industries = [
     blurb: 'Stock, buying, billing, customers and offers for a shop or showroom.',
     // Source: the Retail preset in BusinessTypeModulePresets.java (everything except the workshop-only and jewellery modules:
     // employees, attendance, leave, payroll, enquiries, inventory, purchasing, customers, invoices, reports, accounting,
-    // assets, promotions) and the existing module copy on this site. No POS, barcode or multi-store transfer is claimed.
+    // assets, promotions) and the existing module copy on this site. Barcode scanning is supported (owner, 10 Dec 2026); no multi-store transfer is claimed.
     title: 'Retail & Showroom Management Software — Qelvix ERP',
     description: 'Qelvix ERP for retail shops and showrooms: stock, purchasing and vendors, invoicing, customers, offers, reports, accounting, staff attendance and payroll.',
     eyebrow: 'Qelvix ERP for retail shops and showrooms',

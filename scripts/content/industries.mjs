@@ -220,7 +220,7 @@ const extra = {
     eyebrow: 'Retail and showroom software',
     lede: 'Stock, buying from vendors, GST invoicing, customers and offers in one system, with accounts and staff payroll connected, for one shop or many.',
     answerTitle: 'What does Qelvix do for a shop?',
-    answer: 'Qelvix keeps a retail shop or showroom\'s stock, purchasing, invoicing, customers and accounts in one place, and runs staff attendance and payroll. It suits showrooms and shops that want their back office connected. It is not a barcode-scanning supermarket POS.',
+    answer: 'Qelvix keeps a retail shop or showroom\'s stock, purchasing, invoicing, customers and accounts in one place, and runs staff attendance and payroll. It suits showrooms and shops that want their back office connected. Barcode scanning is supported at the counter.',
     answerPoints: ['Stock with low-stock alerts', 'Vendors and purchase orders', 'Invoices post to the ledger'],
     workflowTitle: 'From vendor to customer',
     workflow: [
@@ -236,7 +236,7 @@ const extra = {
       { title: 'A back office that adds up', text: 'Accounts and staff in the same system.', points: ['Auto-posting from invoices and payroll', 'Trial balance and business overview report', 'Employees, attendance and payroll across branches'] },
     ],
     faqs: [
-      { q: 'Is Qelvix a POS for retail shops?', a: 'Qelvix handles invoicing, stock, purchasing and customers for showrooms and shops. It is not built as a high-speed barcode POS for supermarkets. If you need that, tell us about your counter during the trial.' },
+      { q: 'Is Qelvix a POS for retail shops?', a: 'Qelvix handles invoicing, stock, purchasing and customers for showrooms and shops. Barcode scanning is supported. Tell us about your counter during the trial and we will set it up for your products.' },
       { q: 'Can I manage stock across branches?', a: 'Yes. One account holds many branches, and staff see only the branch they work in.' },
       { q: 'Does it make GST invoices?', a: 'Yes, invoices include tax (GST) lines and show payment status, and they post to your accounts.' },
       { q: 'How much does it cost?', a: '<a href="/pricing">Contact us for pricing</a>; we quote for your setup. Try it free for 30 days.' },
