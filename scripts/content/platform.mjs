@@ -4,7 +4,7 @@
 const P = '<a href="/pricing">Contact us for pricing</a>';
 
 export const platformIndex = {
-  title: 'Cloud ERP Platform with WhatsApp & Multi-Branch | Qelvix',
+  title: 'Platform: Cloud ERP with WhatsApp & Multi-Branch | Qelvix',
   description: 'The Qelvix platform: cloud access on any device, WhatsApp customer updates, live status links, multi-branch and multi-company accounts, role-based security.',
   eyebrow: 'The Qelvix platform', h1Lead: 'Built for owners,', h1Accent: 'not IT departments.',
   lede: 'One cloud platform under every module: it runs in the browser on any device, keeps customers informed on WhatsApp, handles many branches, and lets each person see only what their role allows.',
