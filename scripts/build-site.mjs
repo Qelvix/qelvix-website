@@ -25,6 +25,7 @@ import { mkdirSync, readFileSync, writeFileSync, rmSync, existsSync } from 'node
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { execFileSync } from 'node:child_process';
 import { industries } from './content/industries.mjs';
 import { modules } from './content/modules.mjs';
 import { platform, platformIndex } from './content/platform.mjs';
@@ -34,7 +35,9 @@ import { pages, homeFaqs, generalFaqs } from './content/pages.mjs';
 import { trustFacts, industryExtras, landingExtras, landingIcons, moduleFlows, landingVisuals } from './content/extras.mjs';
 
 export const SITE = 'https://www.qelvix.in';
-const TODAY = '2026-12-06';
+// Today's date in India. Pages only get it as their last-modified date when their content actually changes (see below).
+const TODAY = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+const LASTMOD = '__LASTMOD__'; // placeholder, replaced per page with its real last-modified date at write time
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const readText = (name) => readFileSync(join(root, name), 'utf8').replace(/\r\n/g, '\n');
 
@@ -231,7 +234,7 @@ function renderPage({ path, title, description, crumbs = [], body, extraLd = [],
   if (description.length > 160) throw new Error(`${path}: description is ${description.length} characters (max 160)`);
   const url = urlOf(path);
   const graph = [
-    { '@type': ogType === 'article' ? 'WebPage' : 'WebPage', '@id': `${url}#webpage`, url, name: title, description, inLanguage: 'en-IN', dateModified: TODAY, isPartOf: { '@id': `${SITE}/#website` }, publisher: ORG },
+    { '@type': ogType === 'article' ? 'WebPage' : 'WebPage', '@id': `${url}#webpage`, url, name: title, description, inLanguage: 'en-IN', dateModified: LASTMOD, isPartOf: { '@id': `${SITE}/#website` }, publisher: ORG },
   ];
   if (crumbs.length) {
     graph.push({
@@ -1118,7 +1121,7 @@ ${p.body}
   ].filter(Boolean).join('\n\n');
   emit(path, renderPage({ path, title: p.seoTitle || p.title, description: p.description, crumbs: [['Blog', 'blog'], [p.short || p.title, path]], body, faqs: p.faqs, ogType: 'article', bodyClass: 'page-post',
     head: `<meta property="article:published_time" content="${p.date}">\n`,
-    extraLd: [{ '@type': 'BlogPosting', '@id': `${urlOf(path)}#article`, headline: p.title, description: p.description, datePublished: p.date, dateModified: p.date, inLanguage: 'en-IN',
+    extraLd: [{ '@type': 'BlogPosting', '@id': `${urlOf(path)}#article`, headline: p.title, description: p.description, datePublished: p.date, dateModified: LASTMOD, inLanguage: 'en-IN',
       author: { '@type': 'Organization', name: 'Qelvix', url: `${SITE}/` }, publisher: ORG, mainEntityOfPage: { '@id': `${urlOf(path)}#webpage` }, image: `${SITE}/branding/og-image.png`, wordCount: words, keywords: p.keywords }] }), 0.6);
 }
 
@@ -1133,11 +1136,30 @@ for (const pg of pages) {
 /* ------------------------------------------------------------------ write */
 
 for (const dir of ['industries', 'modules', 'platform', 'blog', 'compare']) mkdirSync(join(root, dir), { recursive: true });
+// Last-modified dates: a page keeps its previous date (from sitemap.xml, or its own dateModified) unless its HTML
+// changed apart from the dates themselves, so sitemap lastmod and structured data only move when a page really changes.
+const prevLastmod = new Map();
+if (existsSync(join(root, 'sitemap.xml'))) {
+  for (const m of readFileSync(join(root, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc><lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)) prevLastmod.set(m[1], m[2]);
+}
+const lastmodOf = new Map();
+const withoutDates = (s) => s.replace(/("dateModified":")(?:\d{4}-\d{2}-\d{2}|__LASTMOD__)/g, '$1');
 // VERIFY notes are for the owner, not visitors: collect them, then take them out of the published HTML.
 const verify = new Set();
 for (const [path, html] of out) {
   const clean = html.replace(/\s*<!-- VERIFY:?\s*([^>]*?)\s*-->/g, (_, note) => { verify.add(`${path}: ${note || '(see source)'}`); return ''; });
-  writeFileSync(join(root, `${path}.html`), clean);
+  const file = join(root, `${path}.html`);
+  const prev = existsSync(file) ? readFileSync(file, 'utf8') : null;
+  const kept = prevLastmod.get(urlOf(path)) || (prev && (prev.match(/"dateModified":"(\d{4}-\d{2}-\d{2})"/) || [])[1]);
+  const date = kept && prev !== null && withoutDates(prev) === withoutDates(clean) ? kept : TODAY;
+  lastmodOf.set(path, date);
+  writeFileSync(file, clean.replaceAll(LASTMOD, date));
+}
+// The home page is hand-edited, not generated: it counts as changed when index.html differs from the last commit.
+{
+  let changed = true;
+  try { execFileSync('git', ['diff', '--quiet', 'HEAD', '--', 'index.html'], { cwd: root, stdio: 'ignore' }); changed = false; } catch { /* differs, or no git */ }
+  lastmodOf.set('', !changed && prevLastmod.get(urlOf('')) ? prevLastmod.get(urlOf('')) : TODAY);
 }
 if (verify.size) console.log(`To confirm (VERIFY notes, removed from the HTML):\n  ${[...verify].join('\n  ')}`);
 
@@ -1185,7 +1207,7 @@ if (verify.size) console.log(`To confirm (VERIFY notes, removed from the HTML):\
 
 writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemap.map(([p, pr]) => `  <url><loc>${urlOf(p)}</loc><lastmod>${TODAY}</lastmod><priority>${pr.toFixed(1)}</priority></url>`).join('\n')}
+${sitemap.map(([p, pr]) => `  <url><loc>${urlOf(p)}</loc><lastmod>${lastmodOf.get(p) || TODAY}</lastmod><priority>${pr.toFixed(1)}</priority></url>`).join('\n')}
 </urlset>
 `);
 
