@@ -17,6 +17,7 @@
 //   inventory-management-software     "inventory management software"
 //   whatsapp-crm-software             "CRM with WhatsApp", "WhatsApp CRM"
 //   kerala/*                          Kerala and city pages, from scripts/content/local.mjs
+//   cities, in/*                      India Tier 1 and Tier 2 city pages, from scripts/content/cities.mjs
 //   erp-for-small-business             "ERP for small business India", "cloud ERP for SMEs"
 //   compare/garageplug-alternative     "GaragePlug alternative"
 //   compare/autorox-alternative        "Autorox alternative"
@@ -27,6 +28,7 @@
 const P = '<a href="/pricing">contact us for pricing</a>';
 
 import { localLandings } from './local.mjs';
+import { cityLandings } from './cities.mjs';
 
 export const landings = [
   {
@@ -548,4 +550,5 @@ export const landings = [
     posts: ['how-to-choose-garage-management-software'],
   },
   ...localLandings,
+  ...cityLandings,
 ];
