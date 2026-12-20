@@ -981,10 +981,7 @@ ${tierList(2)}
   },
 };
 
-// Tier 2 city pages are noindex (Dec 2026): they share most of their text with the Tier 1 pages, which Google can treat as
-// doorway or scaled content on a young site. They stay live and linked for visitors. Remove the flag once a page has its own content.
-const tier2Noindex = (c) => (pg) => (c.tier === 2 ? { ...pg, noindex: true } : pg);
 export const cityLandings = [
   citiesHub,
-  ...cities.flatMap((c) => [cityHub(c), cityGarage(c), ...(c.wash ? [cityWash(c)] : [])].map(tier2Noindex(c))),
+  ...cities.flatMap((c) => [cityHub(c), cityGarage(c), ...(c.wash ? [cityWash(c)] : [])]),
 ];
