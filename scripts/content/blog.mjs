@@ -4,6 +4,7 @@
 
 import { indiaPosts1 } from './blog-india-1.mjs';
 import { indiaPosts2 } from './blog-india-2.mjs';
+import { useCasePosts } from './blog-use-cases.mjs';
 
 const D = '2026-12-06';
 const D2 = '2026-12-10';
@@ -978,4 +979,4 @@ const basePosts = [
   },
 ];
 
-export const posts = [...indiaPosts1, ...indiaPosts2, ...basePosts];
+export const posts = [...useCasePosts, ...indiaPosts1, ...indiaPosts2, ...basePosts];

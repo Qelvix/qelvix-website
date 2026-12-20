@@ -149,6 +149,14 @@ Contact: hello@qelvix.in, +91 99479 19201 (phone and WhatsApp), https://www.qelv
 - [Contact](https://www.qelvix.in/contact)
 
 ## Guides
+- [A Day in a 6-Bay Car Workshop: From Intake to Delivery](https://www.qelvix.in/blog/a-day-in-a-car-service-workshop): Follow one working day in a busy car workshop, hour by hour, and see where job cards, live status links and GST billing save time.
+- [Handling the Sunday Rush at a Car Wash: A Real Scenario](https://www.qelvix.in/blog/car-wash-sunday-rush): Sixty cars, three wash bays and one Sunday. How bookings, bay planning and live status links keep the queue moving.
+- [A Morning at a Two-Doctor Clinic: Appointments to Billing](https://www.qelvix.in/blog/clinic-morning-opd-workflow): A two-doctor clinic with a pharmacy counter, from the first appointment at 9 am to the last bill at 1 pm.
+- [Wedding Season at a Salon: Bookings, Packages, Commission](https://www.qelvix.in/blog/salon-wedding-season-bookings): Bridal bookings, group packages, a full counter and stylist commission: how a salon gets through wedding season without the notebook.
+- [Friday Night at a Busy Restaurant: Orders, Staff, Closing](https://www.qelvix.in/blog/restaurant-friday-night-rush): Staff check-in at 5 pm, a full house by 8 and the last bill at 11: one Friday night run on a single system.
+- [Month-End at a Retail Showroom: Stock, Purchases and GST](https://www.qelvix.in/blog/retail-showroom-month-end): A two-branch showroom closes the month: stock count by barcode, reorders, GST, accounts and payroll, without three spreadsheets.
+- [Payroll Day at a Transport Company With Three Branches](https://www.qelvix.in/blog/transport-company-payroll-day): Drivers in three branches, attendance on phones, PF and ESI, customer invoices and vehicle depreciation: one month-end, start to finish.
+- [A PPF and Accessories Job: Enquiry to Renewal Reminder](https://www.qelvix.in/blog/car-ppf-and-accessories-job-example): One new SUV, one PPF wrap and a set of accessories: how a customisation studio takes the job from WhatsApp enquiry to the reminder a year later.
 - [What Is ERP? A Plain Guide for Small Businesses in India](https://www.qelvix.in/blog/what-is-erp-for-small-business): What ERP means for a small business, which modules you actually need, and how to know you are ready for one.
 - [Car Wash Management Software: A Complete Guide for India](https://www.qelvix.in/blog/car-wash-management-software): Bays, queues, packages, staff, chemicals and GST bills: what car wash software should handle and how to choose it.
 - [How to Choose GST Billing Software: A 12-Point Checklist](https://www.qelvix.in/blog/how-to-choose-gst-billing-software): Twelve things to check before you pick GST billing software, from e-invoice and e-way bills to stock, mobile billing and reports.
