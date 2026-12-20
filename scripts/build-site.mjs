@@ -1033,7 +1033,8 @@ for (const l of landings) {
   // City and state pages: a Service with areaServed. There is no published address, so never LocalBusiness.
   if (l.areaServed) extraLd.push({ '@type': 'Service', name: l.short, serviceType: l.serviceType || l.short, url: urlOf(path), provider: ORG,
     areaServed: l.areaServed.map((name) => ({ '@type': /Kerala|India/.test(name) ? (name === 'India' ? 'Country' : 'State') : 'City', name })) });
-  emit(path, renderPage({ path, title: l.title, description: l.description, crumbs: crumbList, body, faqs, bodyClass: 'page-landing', foot: stickyCtaPopup, extraLd }), l.priority || 0.8);
+  // noindex landings stay live for visitors but are left out of the sitemap and llms.txt.
+  emit(path, renderPage({ path, title: l.title, description: l.description, crumbs: crumbList, body, faqs, noindex: l.noindex, bodyClass: 'page-landing', foot: stickyCtaPopup, extraLd }), l.noindex ? null : (l.priority || 0.8));
 }
 {
   // The free trial page uses the same conversion layout.
@@ -1342,7 +1343,7 @@ ${line('Platform overview', 'platform', platformIndex.description)}
 ${platform.map((x) => line(x.short, `platform/${x.slug}`, x.card)).join('\n')}
 
 ## Solutions
-${landings.map((l) => line(l.short, l.path, l.description)).join('\n')}
+${landings.filter((l) => !l.noindex).map((l) => line(l.short, l.path, l.description)).join('\n')}
 
 ## Free tools
 ${line('All free business tools', 'tools', 'Free calculators and document makers, no signup.')}
