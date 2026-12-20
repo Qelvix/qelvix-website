@@ -9,6 +9,8 @@
 //   - No invented customers. Plates and names in the sample screens are SAMPLE DATA.
 //   - Malayalam support is not mentioned here (only on kerala/malayalam-support).
 
+import { deep } from './cities-deep.mjs';
+
 const P = '<a href="/pricing">contact us for pricing</a>';
 const trial = `Start with a 30-day free trial, then ${P}.`;
 const HUB = ['Cities', 'cities'];
@@ -798,13 +800,41 @@ const fitD = (...options) => options.find((t) => t.length <= 160) || options[opt
 const setupFaq = (city) => ({ q: `How is Qelvix set up for a business in ${city}?`, a: 'We set it up with you over calls and WhatsApp, load your customers, items and staff, and you run real work on it during the 30-day free trial. You do not need to visit an office or install anything.' });
 const netFaq = { q: 'What if the shop internet goes down?', a: 'Qelvix runs in the browser and on the mobile app, so you can carry on from a phone on mobile data while the broadband is fixed. Your data is kept in the cloud, not on one computer.' };
 const gstFaq = { q: 'Does it handle GST and e-invoices?', a: 'Yes. GST invoices with e-invoice (IRN) and e-way bill support. See <a href="/gst-billing-software">GST billing software</a>.' };
+// Rotating pools: the shared rows and FAQs differ from city to city, so no two pages carry the same block.
+const pick = (c, pool, k = 1) => { const i = cities.indexOf(c); return Array.from({ length: k }, (_, j) => pool[(i + j * 3) % pool.length]); };
+const guideHtml = (g) => (g ? `<h2>${g[0]}</h2>\n${g.slice(1).map((t) => `<p>${t}</p>`).join('\n')}` : '');
+const hubRows = [
+  { title: 'Customers kept informed', text: 'Fewer calls to the front desk.', points: ['No-login status link', 'WhatsApp "ready" message', 'Reminders for the next visit'] },
+  { title: 'Books that add up', text: 'Billing, stock and staff connected.', points: ['GST invoices', 'Payroll with PF and ESI', 'Accounts posted for you'] },
+  { title: 'Stock you can trust', text: 'Counted as you sell, not at night.', points: ['Low-stock alerts', 'Purchase orders to vendors', 'Stock per branch'] },
+  { title: 'Staff on record', text: 'Attendance and salaries without a register.', points: ['Attendance and leave', 'Payroll with PF and ESI', 'Payslips on the phone'] },
+  { title: 'Every rupee followed up', text: 'Unpaid bills do not slip away.', points: ['Unpaid invoices per customer', 'Payment modes recorded', 'Reports by day and branch'] },
+];
+const garageRows = [
+  { title: 'Customers kept informed', text: 'They check status instead of calling you.', points: ['No-login status link and QR code', 'WhatsApp at each stage', 'Ready-for-pickup alert'] },
+  { title: 'Customers who come back', text: 'Repeat service is where the margin is.', points: ['Service-due reminders on WhatsApp', 'Book with one tap', 'Offers with a valid-till date'] },
+  { title: 'Parts that are there when needed', text: 'No car waiting for a part you thought you had.', points: ['Reorder alerts on fast movers', 'Purchase orders to dealers', 'Parts used per job'] },
+  { title: 'Technicians paid right', text: 'Attendance and payroll in the same system.', points: ['Attendance and leave', 'Payroll with PF and ESI', 'Jobs per technician'] },
+  { title: 'Bills that match the work', text: 'Every part and hour on the invoice.', points: ['Labour and parts on separate lines', 'GST invoice from the job card', 'Paid and unpaid tracked'] },
+];
+const washRows = [
+  { title: 'Busy weekends under control', text: 'Bays and job cards show what is waiting, washing and ready.', points: ['Wash bays next to detailing bays', 'Bookings spread through the day', 'Status link for every car'] },
+  { title: 'Washers paid right', text: 'Attendance and payroll in the same system.', points: ['Attendance and leave', 'Payroll with PF and ESI', 'Cars washed per staff member'] },
+  { title: 'Customers who come back', text: 'A reminder brings the car back before it is dirty.', points: ['Reminders after each wash', 'Packages tracked per car', 'Offers with a valid-till date'] },
+];
+const hubPosts = ['what-is-erp-for-small-business', 'how-to-choose-gst-billing-software', 'excel-vs-business-software', 'msme-digitalisation-india', 'cloud-erp-vs-on-premise', 'inventory-management-techniques', 'staff-attendance-tracking', 'payroll-process-in-india', 'gst-invoice-mistakes', 'business-software-free-trial-checklist', 'e-invoicing-for-small-business', 'whatsapp-business-api-for-small-business'];
+const garagePosts = ['how-to-choose-garage-management-software', 'job-card-format-for-vehicle-service', 'whatsapp-service-reminders-for-garages', 'how-to-increase-garage-profit', 'spare-parts-inventory-management', 'car-service-checklist', 'garage-gst-invoice-format', 'two-wheeler-service-center-management', 'how-to-start-a-garage-business-in-india'];
+const washPosts = ['how-to-start-a-car-wash-business-in-india', 'car-wash-membership-and-loyalty-ideas', 'car-wash-management-software', 'staff-attendance-tracking', 'whatsapp-business-api-for-small-business'];
+const hubRelated = [['ERP for small business in India', '/erp-for-small-business'], ['GST billing software', '/gst-billing-software'], ['Inventory management software', '/inventory-management-software'], ['WhatsApp CRM software', '/whatsapp-crm-software'], ['Salon billing software', '/salon-billing-software'], ['Restaurant billing software', '/restaurant-billing-software']];
+const garageRelated = [['Job card software', '/job-card-software'], ['Two-wheeler service centre software', '/two-wheeler-service-center-software'], ['Garage billing software', '/garage-billing-software'], ['Workshop management software', '/workshop-management-software'], ['Vehicle service reminder software', '/vehicle-service-reminder-software']];
+const garageGstFaq = { q: 'Does it make GST invoices for garages?', a: 'Yes. Labour and parts appear on separate lines with GST, and e-invoice and e-way bill are supported. See the <a href="/blog/garage-gst-invoice-format">garage GST invoice format</a>.' };
 const plate = (c, i) => `${c.reg} ${['AB 4410', 'C 3381', 'BT 7702'][i]}`;
 
 function cityHub(c) {
   const n = c.name;
   const nb = c.nearby.map((s) => `<a href="${hubLink(s)}">${hubName(s)}</a>`);
   return {
-    path: `in/${c.slug}`, short: `Business software in ${n}`, footer: false, home: false, nav: false, priority: 0.7,
+    path: `in/${c.slug}`, short: `Business software in ${n}`, footer: false, home: false, nav: false, priority: 0.7, timeline: false,
     crumbs: [HUB, [n, `in/${c.slug}`]], areaServed: [n, ...c.areas.slice(0, 5)], serviceType: 'Billing and ERP software',
     title: fit(`Billing & Business Software in ${cityName(c)} | Qelvix`, `Billing & Business Software in ${n} | Qelvix`, `Business Software in ${n} | Qelvix`),
     description: fitD(`Billing and business software for ${n}: GST billing, stock, payroll and WhatsApp updates for ${c.mix}. 30-day free trial.`,
@@ -815,23 +845,20 @@ function cityHub(c) {
     answer: `${c.hub.context} Billing software for a ${n} business should make GST invoices fast, keep stock right and keep customers informed without phone calls. Qelvix does that, plus job cards, payroll with PF and ESI, and accounts, set up for your trade.`,
     answerPoints: ['GST billing with e-invoice and e-way bill', 'Job cards and bookings for service businesses', 'WhatsApp updates so customers stop calling'],
     rowsTitle: `What ${n} businesses use Qelvix for`,
-    rows: [
-      c.hub.row,
-      { title: 'Customers kept informed', text: 'Fewer calls to the front desk.', points: ['No-login status link', 'WhatsApp "ready" message', 'Reminders for the next visit'] },
-      { title: 'Books that add up', text: 'Billing, stock and staff connected.', points: ['GST invoices', 'Payroll with PF and ESI', 'Accounts posted for you'] },
-    ],
+    rows: [c.hub.row, ...pick(c, hubRows, 2)],
     prose: `<h2>Who uses business software in ${n}</h2>
 <ul>
 ${c.hub.who.map((w) => `<li>${w}</li>`).join('\n')}
 </ul>
 <h2>${n}'s busy seasons</h2>
 <p>${c.hub.seasons} Planning stock and staff for those weeks is where a connected system pays off.</p>
+${guideHtml(deep[c.slug].hub.guide)}
 <h2>Areas we serve around ${n}</h2>
 <p>Qelvix is cloud software, so it works anywhere in ${n} and ${n.startsWith(c.state) ? 'the region' : c.state}: ${listAnd(c.areas)}. Also see ${listAnd(nb)}, or <a href="/cities">every city we serve</a>.</p>`,
-    faqs: [setupFaq(n), c.hub.faq, netFaq, gstFaq, { q: 'What does it cost?', a: trial }],
+    faqs: [c.hub.faq, ...deep[c.slug].hub.faqs, ...pick(c, [setupFaq(n), netFaq, gstFaq], 1), { q: 'What does it cost?', a: trial }],
     related: [[`Garage software in ${n}`, `/in/${c.slug}/garage-software`], ...(c.wash ? [[`Car wash software in ${n}`, `/in/${c.slug}/car-wash-software`]] : []),
-      ...c.nearby.slice(0, 2).map((s) => [hubName(s), hubLink(s)]), ['ERP for small business in India', '/erp-for-small-business']],
-    posts: ['what-is-erp-for-small-business', 'how-to-choose-gst-billing-software'],
+      ...c.nearby.slice(0, 2).map((s) => [hubName(s), hubLink(s)]), ...pick(c, hubRelated, 2)],
+    posts: pick(c, hubPosts, 3),
     pains: [...c.hub.pains, 'Customer numbers on staff phones', 'Bills, stock and salaries that never match'].filter((p, i, a) => a.indexOf(p) === i).slice(0, 4),
     visual: {
       mock: { url: 'app.qelvix.in/dashboard', title: 'Branches today',
@@ -848,7 +875,7 @@ function cityGarage(c) {
   const n = c.name; const g = c.garage;
   const nb = c.nearby.map((s) => `<a href="${garageLink(s)}">${hubName(s)}</a>`);
   return {
-    path: `in/${c.slug}/garage-software`, short: `Garage software in ${n}`, footer: false, home: false, nav: false, priority: 0.7,
+    path: `in/${c.slug}/garage-software`, short: `Garage software in ${n}`, footer: false, home: false, nav: false, priority: 0.7, timeline: false,
     crumbs: [HUB, [n, `in/${c.slug}`], ['Garage software', `in/${c.slug}/garage-software`]], areaServed: [n, ...c.areas.slice(5, 10)],
     serviceType: 'Garage management software', type: 'Garage or service centre',
     title: fit(`Garage Management Software in ${cityName(c)} | Qelvix`, `Garage Management Software in ${n} | Qelvix`, `Garage Software in ${n} | Qelvix`),
@@ -860,23 +887,19 @@ function cityGarage(c) {
     answer: `${g.context} Qelvix covers it, and adds GST billing and payroll for your technicians in the same system.`,
     answerPoints: g.points,
     rowsTitle: `Built for a ${n} workshop`,
-    rows: [
-      g.row,
-      { title: 'Customers kept informed', text: 'They check status instead of calling you.', points: ['No-login status link and QR code', 'WhatsApp at each stage', 'Ready-for-pickup alert'] },
-      { title: 'Customers who come back', text: 'Repeat service is where the margin is.', points: ['Service-due reminders on WhatsApp', 'Book with one tap', 'Offers with a valid-till date'] },
-    ],
+    rows: [g.row, ...pick(c, garageRows, 2)],
     prose: `<h2>Garages in ${n}</h2>
 <p>${g.where}</p>
 <h3>${g.tipTitle}</h3>
 <p>${g.tip}</p>
+${guideHtml(deep[c.slug].garage.guide)}
 <h3>Areas we serve</h3>
 <p>${listAnd(c.areas)}. See also garage software in ${listAnd(nb)}, and the full <a href="/industries/garage">garage management software</a> feature list.</p>`,
-    faqs: [g.faq, setupFaq(n),
-      { q: 'Does it make GST invoices for garages?', a: 'Yes. Labour and parts appear on separate lines with GST, and e-invoice and e-way bill are supported. See the <a href="/blog/garage-gst-invoice-format">garage GST invoice format</a>.' },
+    faqs: [g.faq, ...deep[c.slug].garage.faqs, ...pick(c, [setupFaq(n), garageGstFaq, netFaq], 1),
       { q: 'What does garage software cost?', a: trial }],
     related: [['Garage management software (India)', '/industries/garage'], [`Business software in ${n}`, `/in/${c.slug}`], ...(c.wash ? [[`Car wash software in ${n}`, `/in/${c.slug}/car-wash-software`]] : []),
-      ['Job card software', '/job-card-software'], ['Two-wheeler service centre software', '/two-wheeler-service-center-software']],
-    posts: ['how-to-choose-garage-management-software', 'job-card-format-for-vehicle-service', 'whatsapp-service-reminders-for-garages'],
+      ...pick(c, garageRelated, 2)],
+    posts: pick(c, garagePosts, 3),
     pains: [...g.pains, 'Paper job cards lost in the rush', 'Customers calling to ask if the vehicle is ready'],
     visual: {
       mock: { url: 'app.qelvix.in/job-cards', title: 'Open job cards',
@@ -893,7 +916,7 @@ function cityWash(c) {
   const n = c.name; const w = c.wash;
   const others = cities.filter((x) => x.wash && x.slug !== c.slug && c.nearby.includes(x.slug)).map((x) => `<a href="/in/${x.slug}/car-wash-software">${x.name}</a>`);
   return {
-    path: `in/${c.slug}/car-wash-software`, short: `Car wash software in ${n}`, footer: false, home: false, nav: false, priority: 0.7,
+    path: `in/${c.slug}/car-wash-software`, short: `Car wash software in ${n}`, footer: false, home: false, nav: false, priority: 0.7, timeline: false,
     crumbs: [HUB, [n, `in/${c.slug}`], ['Car wash software', `in/${c.slug}/car-wash-software`]], areaServed: [n, ...c.areas.slice(10, 15)],
     serviceType: 'Car wash management software', type: 'Car wash or detailing',
     title: fit(`Car Wash Software in ${cityName(c)} | Qelvix ERP`, `Car Wash Software in ${n} | Qelvix ERP`, `Car Wash Software in ${n} | Qelvix`),
@@ -905,23 +928,20 @@ function cityWash(c) {
     answer: `Car wash software tracks each vehicle from arrival to handover, shows which bay is free, records the services done, bills the customer and brings them back. ${w.context} Qelvix lists all these services ready to pick, and runs staff attendance and payroll too.`,
     answerPoints: w.points,
     rowsTitle: `A ${n} car wash that runs itself`,
-    rows: [
-      w.row,
-      { title: 'Busy weekends under control', text: 'Bays and job cards show what is waiting, washing and ready.', points: ['Wash bays next to detailing bays', 'Bookings spread through the day', 'Status link for every car'] },
-      { title: 'Washers paid right', text: 'Attendance and payroll in the same system.', points: ['Attendance and leave', 'Payroll with PF and ESI', 'Cars washed per staff member'] },
-    ],
+    rows: [w.row, ...pick(c, washRows, 2)],
     prose: `<h2>Car washes in ${n}</h2>
 <p>${w.where}</p>
 <h3>${w.tipTitle}</h3>
 <p>${w.tip}</p>
+${guideHtml(deep[c.slug].wash.guide)}
 <h3>Areas we serve</h3>
 <p>${listAnd(c.areas)}.${others.length ? ` See also car wash software in ${listAnd(others)}.` : ''} Read the full <a href="/industries/car-wash">car wash management software</a> page and our ideas for <a href="/blog/car-wash-membership-and-loyalty-ideas">car wash memberships and loyalty</a>.</p>`,
     faqs: [w.faq,
       { q: 'Does it handle detailing and coating jobs too?', a: 'Yes. Detailing, ceramic coating, PPF and polishing use job cards with bays, and you can set renewal reminders. See <a href="/car-detailing-software">car detailing software</a>.' },
-      setupFaq(n),
+      ...deep[c.slug].wash.faqs,
       { q: 'What does car wash software cost?', a: trial }],
     related: [['Car wash software (India)', '/industries/car-wash'], [`Business software in ${n}`, `/in/${c.slug}`], [`Garage software in ${n}`, `/in/${c.slug}/garage-software`], ['Car detailing software', '/car-detailing-software']],
-    posts: ['how-to-start-a-car-wash-business-in-india', 'car-wash-membership-and-loyalty-ideas', 'car-wash-management-software'],
+    posts: pick(c, washPosts, 3),
     pains: [...w.pains, 'A queue on Sunday and empty bays on Tuesday', 'Washers paid without a count of cars'],
     visual: {
       mock: { url: 'app.qelvix.in/bays', title: 'Bays today',
