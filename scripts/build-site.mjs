@@ -974,7 +974,7 @@ for (const x of platform) {
 }
 
 // ---- Keyword landing pages: built to convert. Trial form in the hero, trust bar, before/after, features, the 30-day plan.
-function trialPage({ path, crumbs, eyebrow = '30-day free trial', h1Lead, h1Accent, lede, pains, gains, rows, rowsTitle, rowsEyebrow, compare, steps, stepsTitle, prose, faqs, faqTitle, related, postSlugs, type, formTitle, visual }) {
+function trialPage({ path, crumbs, eyebrow = '30-day free trial', h1Lead, h1Accent, lede, pains, gains, rows, rowsTitle, rowsEyebrow, compare, steps, stepsTitle, prose, faqs, faqTitle, related, postSlugs, type, formTitle, visual, showTrialTimeline = true }) {
   return [
     trialHero({ crumbs, eyebrow, h1Lead, h1Accent, lede, checks: trialChecks, source: path, type, formTitle, visual }),
     visual && visual.road ? roadSection(visual.road, { id: 'flow' }) : '',
@@ -985,7 +985,7 @@ function trialPage({ path, crumbs, eyebrow = '30-day free trial', h1Lead, h1Acce
     midCta(undefined, !!visual),
     steps ? splitSection({ id: 'how', eyebrow: 'How it works', title: stepsTitle, inner: timeline(steps) }) : '',
     prose ? `  <section class="section" aria-label="More detail"><div class="wrap"><div class="prose reveal">${prose}</div></div></section>` : '',
-    trialTimeline(),
+    showTrialTimeline ? trialTimeline() : '',
     faqs ? faqSplit(faqs, faqTitle || 'Common questions', { alt: true }) : '',
     related ? section({ id: 'related', tight: true, eyebrow: 'Keep exploring', title: 'Related pages', inner: linkCols([
       { title: 'Related', links: related },
@@ -1030,7 +1030,7 @@ for (const l of landings) {
   const body = trialPage({ path, crumbs: crumbList, eyebrow: l.compare ? 'Switch and try it free for 30 days' : '30-day free trial · set up with you', h1Lead: l.h1Lead, h1Accent: l.h1Accent, lede: l.ledeHtml || esc(l.lede),
     pains, gains: [...l.answerPoints, ONE_SYSTEM].slice(0, 4), rows: l.rows, rowsTitle: l.rowsTitle, rowsEyebrow: l.rowsEyebrow, compare: l.compare,
     steps: l.steps, stepsTitle: l.stepsTitle, prose: l.prose ? `<div class="answer"><p class="answer-title">${esc(l.answerTitle)}</p><p>${l.answer}</p></div>${l.prose}` : null,
-    faqs, faqTitle: l.faqTitle, related: l.related, postSlugs: l.posts, type: l.type || LANDING_TYPE[path], visual });
+    faqs, faqTitle: l.faqTitle, related: l.related, postSlugs: l.posts, type: l.type || LANDING_TYPE[path], visual, showTrialTimeline: l.timeline !== false });
   const extraLd = l.compare ? [] : [softwareLd(`Qelvix ERP: ${l.short}`, l.description, urlOf(path))];
   // City and state pages: a Service with areaServed. There is no published address, so never LocalBusiness.
   if (l.areaServed) extraLd.push({ '@type': 'Service', name: l.short, serviceType: l.serviceType || l.short, url: urlOf(path), provider: ORG,
