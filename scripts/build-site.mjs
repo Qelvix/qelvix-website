@@ -31,6 +31,8 @@ import { modules } from './content/modules.mjs';
 import { platform, platformIndex } from './content/platform.mjs';
 import { landings } from './content/landing.mjs';
 import { posts } from './content/blog.mjs';
+// Guides linked from the header menu. Pinned so a new post does not change the menu on every page.
+const NAV_POSTS = ['what-is-erp-for-small-business', 'car-wash-management-software'];
 import { pages, homeFaqs, generalFaqs } from './content/pages.mjs';
 import { tools, toolCategories } from './content/tools.mjs';
 import { trustFacts, industryExtras, landingExtras, landingIcons, moduleFlows, landingVisuals } from './content/extras.mjs';
@@ -134,7 +136,7 @@ function navMenus() {
     { id: 'resources', label: 'Resources', intro: ['Free tools and guides', 'Calculators, invoice makers and how-tos for Indian businesses.', ['All free tools', '/tools']],
       groups: [
         { title: 'Free tools', links: NAV_TOOLS.map((slug) => { const t = tools.find((x) => x.slug === slug); return [t.short, `/tools/${slug}`, t.icon]; }) },
-        { title: 'Guides and company', links: [['Blog and guides', '/blog', 'clipboard'], ...posts.slice(0, 2).map((p) => [p.short || p.title, `/blog/${p.slug}`, 'clipboard']), ['FAQ', '/faq', 'chat'], ['About us', '/about', 'users'], ['Contact', '/contact', 'phone']] },
+        { title: 'Guides and company', links: [['Blog and guides', '/blog', 'clipboard'], ...NAV_POSTS.map((slug) => posts.find((x) => x.slug === slug)).map((p) => [p.short || p.title, `/blog/${p.slug}`, 'clipboard']), ['FAQ', '/faq', 'chat'], ['About us', '/about', 'users'], ['Contact', '/contact', 'phone']] },
       ] },
   ];
 }
