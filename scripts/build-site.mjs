@@ -11,7 +11,7 @@
 //   about, contact, pricing, free-trial, faq, privacy-policy, terms, 404   from scripts/content/pages.mjs
 //   tools.html, tools/<slug>.html                  free calculators and document makers, from scripts/content/tools.mjs (+ /tools.js, /tools.css)
 //   sitemap.xml, llms.txt
-//   index.html: the footer link lists, industry cards, solution chips, FAQ (+ FAQPage data) and latest guides, between
+//   index.html: the footer link lists, demo video player, industry cards, solution chips, FAQ (+ FAQPage data) and latest guides, between
 //   their <!-- name:start --> / <!-- name:end --> markers. Everything else on the home page is hand-written.
 //
 // The header, footer, icon sprite, contact band, demo/trial dialog and page scripts are cut out of index.html at build
@@ -47,6 +47,29 @@ const icon = (id, cls = 'icon') => `<svg class="${cls}" aria-hidden="true" focus
 const check = icon('check');
 const arrow = icon('arrow');
 const stripTags = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+
+// The product demo video. Same player on the home page (between the demo-video markers) and on /demo, which also gets the
+// "jump to" buttons and the VideoObject data, because /demo is the page we want search engines to show for the video.
+const demoVideo = {
+  src: '/media/qelvix-demo.mp4', poster: '/media/qelvix-demo-poster.jpg', uploadDate: '2026-12-23T09:30:00+05:30', duration: 'PT1M20S',
+  chapters: [[13, 'Job cards'], [21, 'Customer tracking'], [27, 'GST invoices'], [33, 'Stock and purchasing'], [39, 'Attendance and leave'], [45, 'Payroll'], [51, 'Accounts and GST reports'], [57, 'Dashboards']],
+};
+const clock = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+function videoPlayer({ chapters = false, after = '' } = {}) {
+  return `<div class="video-box reveal" data-video>
+        <div class="video-frame">
+          <video controls playsinline preload="none" width="1920" height="1080" poster="${demoVideo.poster}" aria-label="Qelvix product demo video, 1 minute 20 seconds">
+            <source src="${demoVideo.src}" type="video/mp4">
+            <a href="${demoVideo.src}">Download the Qelvix demo video</a>
+          </video>
+          <button class="video-play" type="button" hidden><span class="video-play-label">${icon('play')}Watch the demo (${clock(80)})</span></button>
+        </div>${chapters ? `
+        <ul class="video-chapters" aria-label="Jump to a part of the video">
+${demoVideo.chapters.map(([t, label]) => `          <li><button type="button" data-seek="${t}"><time>${clock(t)}</time>${esc(label)}</button></li>`).join('\n')}
+        </ul>` : ''}${after ? `\n        ${after}` : ''}
+      </div>
+      <script src="/video.js" defer></script>`;
+}
 
 /* ------------------------------------------------------------------ home page: generated blocks */
 
@@ -165,6 +188,7 @@ function updateHome() {
   let t = raw.replace(/\r\n/g, '\n');
   t = between(t, 'nav', navHtml());
   t = between(t, 'industries', industryHomeCards());
+  t = between(t, 'demo-video', `      ${videoPlayer({ after: '<div class="cta-row"><a class="pill pill-outline pill-lg js-open-demo" href="/demo">Book a free demo</a></div>' })}`, '      ');
   t = between(t, 'solutions', landings.filter((l) => l.home).map((l) => `        <li><a class="chip" href="/${l.path}">${esc(l.short)}</a></li>`).join('\n'));
   t = between(t, 'home-faq', faqHtml(homeFaqs));
   t = between(t, 'home-faq-ld', `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...faqLd(homeFaqs) })}</script>`, '');
@@ -374,6 +398,9 @@ function section({ id, alt = false, eyebrow, title, sub, inner, tight = false, c
     </div>
   </section>`;
 }
+
+const videoLd = () => ({ '@type': 'VideoObject', '@id': `${SITE}/demo#video`, name: 'Qelvix ERP product demo', description: 'An 80-second look at Qelvix ERP using a sample workshop: job cards, customer tracking, GST invoices, stock and purchasing, attendance, payroll, accounts and reports.',
+  thumbnailUrl: [`${SITE}${demoVideo.poster}`], contentUrl: `${SITE}${demoVideo.src}`, uploadDate: demoVideo.uploadDate, duration: demoVideo.duration, inLanguage: 'en-IN', publisher: ORG });
 
 function cardGrid(cards, { linkLabel = 'See it in action' } = {}) {
   return `<div class="module-grid reveal-group">
@@ -1140,11 +1167,11 @@ ${p.body}
 }
 
 // ---- Company and legal pages
-const blocks = { heroVisual, heroTiles, hero, section, splitSection, answerBox, cardGrid, featureRows, stepList, faqBlock, faqSplit, chips, offerBand, postGrid, bento, zigzag, tiles, timeline, versus, factStrip, linkCols, endCta, leadForm, trustFacts, esc, icon, check, arrow, generalFaqs, industries, modules, landings };
+const blocks = { videoPlayer, videoLd, heroVisual, heroTiles, hero, section, splitSection, answerBox, cardGrid, featureRows, stepList, faqBlock, faqSplit, chips, offerBand, postGrid, bento, zigzag, tiles, timeline, versus, factStrip, linkCols, endCta, leadForm, trustFacts, esc, icon, check, arrow, generalFaqs, industries, modules, landings };
 for (const pg of pages) {
   if (pg.path === 'free-trial') continue; // built above with the landing layout
   const body = pg.body(blocks);
-  emit(pg.path, renderPage({ path: pg.path, title: pg.title, description: pg.description, crumbs: pg.crumbs, body, faqs: pg.faqs, noindex: pg.noindex, extraLd: pg.extraLd || [], bodyClass: `page-${pg.kind || 'company'}` }), pg.noindex ? null : (pg.priority || 0.6));
+  emit(pg.path, renderPage({ path: pg.path, title: pg.title, description: pg.description, crumbs: pg.crumbs, body, faqs: pg.faqs, noindex: pg.noindex, extraLd: typeof pg.extraLd === 'function' ? pg.extraLd(blocks) : pg.extraLd || [], bodyClass: `page-${pg.kind || 'company'}` }), pg.noindex ? null : (pg.priority || 0.6));
 }
 
 // ---- Free tools: the tool itself is the hero; each tool brings its own sections. Every page sells Qelvix next to the tool.

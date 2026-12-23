@@ -107,9 +107,11 @@ export const pages = [
     description: 'Book a free demo of Qelvix ERP. We show you job cards, GST billing, stock, payroll and WhatsApp updates set up for your kind of business.',
     crumbs: [['Book a demo', 'demo']],
     faqs: demoFaqs,
+    extraLd: (b) => [b.videoLd()],
     body: (b) => [
       b.hero({ crumbs: [['Book a demo', 'demo']], eyebrow: 'Free demo', h1Lead: 'See Qelvix working', h1Accent: 'for your kind of business.', lede: 'Tell us what you run and we will show you Qelvix set up for it: your job cards or bookings, your bills, your stock and your staff. Ask anything, then decide if you want the 30-day free trial.', note: false, buttons: false,
         aside: `<div class="reveal" data-reveal="right">${b.leadForm({ source: 'demo', title: 'Book your free demo', sub: 'Leave your number. We get back to you on WhatsApp or by phone to fix a time.', button: 'Book my demo' }).replace(/<p class="lead-badge">[\s\S]*?<\/p>/, `<p class="lead-badge">${b.icon('calendar')}Free demo · no obligation</p>`).replace('to set up your trial', 'to fix a time for your demo')}</div>` }),
+      b.section({ id: 'video', eyebrow: 'Watch first', title: 'See Qelvix in 80 seconds.', center: true, sub: 'A quick look using a sample workshop. In your own demo we show the setup for your business.', inner: b.videoPlayer({ chapters: true }) }),
       b.section({ id: 'what', alt: true, eyebrow: 'In the demo', title: 'What we show you.', inner: b.cardGrid([
         { icon: 'clipboard', title: 'Your daily work', text: 'Job cards, bookings or orders, set up the way your business runs.', href: '/modules/jobcards' },
         { icon: 'receipt', title: 'GST billing', text: 'Invoices with e-invoice and e-way bill, and payment tracking.', href: '/modules/invoices' },

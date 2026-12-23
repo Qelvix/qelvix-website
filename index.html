@@ -564,6 +564,30 @@
     </div>
   </section>
 
+  <section class="section section-alt" id="demo-video" aria-labelledby="video-title">
+    <div class="wrap">
+      <div class="section-head reveal center">
+        <p class="eyebrow">Product demo</p>
+        <h2 id="video-title">See Qelvix in 80 seconds.</h2>
+        <p class="section-sub">Job cards, customer tracking, GST invoices, stock, payroll and accounts, shown with a sample workshop.</p>
+      </div>
+      <!-- The player between these markers is written by scripts/build-site.mjs (videoPlayer). -->
+      <!-- demo-video:start -->
+      <div class="video-box reveal" data-video>
+        <div class="video-frame">
+          <video controls playsinline preload="none" width="1920" height="1080" poster="/media/qelvix-demo-poster.jpg" aria-label="Qelvix product demo video, 1 minute 20 seconds">
+            <source src="/media/qelvix-demo.mp4" type="video/mp4">
+            <a href="/media/qelvix-demo.mp4">Download the Qelvix demo video</a>
+          </video>
+          <button class="video-play" type="button" hidden><span class="video-play-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>Watch the demo (1:20)</span></button>
+        </div>
+        <div class="cta-row"><a class="pill pill-outline pill-lg js-open-demo" href="/demo">Book a free demo</a></div>
+      </div>
+      <script src="/video.js" defer></script>
+      <!-- demo-video:end -->
+    </div>
+  </section>
+
   <section class="section section-tight" id="what-is-qelvix" aria-labelledby="what-title">
     <div class="wrap page-hero-grid">
       <div class="reveal">

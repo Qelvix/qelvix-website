@@ -598,3 +598,71 @@ main p a:where(:not([class]), .accent) { text-decoration: underline; text-decora
   .home main .chip-list { gap: 8px; }
   .home main .chip { min-height: 44px; padding: 8px 14px; font-size: 0.9rem; }
 }
+
+/* ---------- Demo video (home page and /demo) ---------- */
+.video-box { max-width: 1040px; margin-inline: auto; }
+.video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: #0F1628;
+  box-shadow: var(--shadow-float);
+}
+.video-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.video-frame video:fullscreen { object-fit: contain; }
+.video-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: rgba(1, 27, 76, 0.18);
+  font: inherit;
+  cursor: pointer;
+}
+.video-play[hidden] { display: none; }
+.home .video-play:focus-visible { outline-offset: -5px; }
+.video-play-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 24px;
+  border-radius: var(--r-btn);
+  background: #0058F8;
+  color: #FFFFFF;
+  font: inherit;
+  font-weight: 600;
+  box-shadow: 0 12px 32px -8px rgba(1, 27, 76, 0.6);
+  transition: background-color 0.18s;
+}
+.video-play:hover .video-play-label { background: #0047CC; }
+.video-play-label .icon { width: 20px; height: 20px; }
+.video-chapters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 24px 0 0; padding: 0; list-style: none; }
+.video-chapters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-btn);
+  background: var(--surface);
+  color: var(--text-strong);
+  font: inherit;
+  font-size: 0.93rem;
+  cursor: pointer;
+}
+.video-chapters button:hover { border-color: var(--accent); color: var(--accent-text); }
+.video-chapters time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.video-box .cta-row { justify-content: center; margin-top: 28px; }
+@media (max-width: 600px) {
+  .video-play-label { min-height: 48px; padding: 0 18px; font-size: 0.95rem; }
+  .video-chapters { display: grid; grid-template-columns: 1fr 1fr; }
+  .video-chapters button { width: 100%; height: 100%; padding: 8px 12px; text-align: left; }
+}
