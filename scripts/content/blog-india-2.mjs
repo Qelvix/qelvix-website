@@ -37,7 +37,7 @@ export const indiaPosts2 = [
 <p>Instead of closing the shop for a yearly count, count a few A items every week and every item at least once a quarter. Investigate any difference straight away.</p>
 
 <h2 id="dead-stock">5. Find dead stock</h2>
-<p>List items with no sale in 90 days. Bundle them, discount them or return them to the supplier, and stop reordering them.</p>
+<p>List items with no sale in 90 days. Bundle them, discount them or return them to the supplier, and stop reordering them. Here is a <a href="/blog/how-to-clear-dead-stock">60-day plan to clear dead stock</a>.</p>
 
 <h2 id="purchasing">6. Buy against purchase orders</h2>
 <p>Raise a purchase order, receive goods against it and match the vendor bill. You will know what is on order and what you owe.</p>

@@ -76,7 +76,7 @@ export const modules = [
       { q: 'Can I show offers on the tracking page?', a: 'Yes. Add offers with a valid-till date and they appear on the tracking page while live.' },
       { q: 'Is the status link sent on WhatsApp?', a: 'Yes. Customers get WhatsApp messages with the link when the job moves. See <a href="/platform/whatsapp-updates">WhatsApp updates</a>.' },
     ],
-    related: [['WhatsApp updates', '/platform/whatsapp-updates'], ['Job cards', '/modules/jobcards']],
+    related: [['WhatsApp updates', '/platform/whatsapp-updates'], ['Job cards', '/modules/jobcards'], ['How to use a live status link', '/blog/how-to-use-live-service-status-link']],
   },
   {
     id: 'pipeline', short: 'Enquiries, bookings and estimates', icon: 'calendar',
@@ -100,7 +100,7 @@ export const modules = [
       { q: 'Can I convert an estimate into a job card?', a: 'Yes. An approved estimate goes into the job without retyping the lines.' },
       { q: 'What does it cost?', a: `${P}. Try it free for 30 days.` },
     ],
-    related: [['Job cards', '/modules/jobcards'], ['Customers and vehicles', '/modules/customers']],
+    related: [['Job cards', '/modules/jobcards'], ['Customers and vehicles', '/modules/customers'], ['How to write a quotation', '/blog/how-to-write-a-quotation']],
   },
   {
     id: 'invoices', short: 'Invoicing and billing', icon: 'receipt',
@@ -172,7 +172,7 @@ export const modules = [
       { q: 'Does receiving a PO update stock?', a: 'Yes. Received purchase orders add to stock and appear in stock adjustments with the PO number.' },
       { q: 'What does it cost?', a: `${P}. Try it free for 30 days.` },
     ],
-    related: [['Inventory', '/modules/inventory'], ['Accounting', '/modules/accounting']],
+    related: [['Inventory', '/modules/inventory'], ['Accounting', '/modules/accounting'], ['How to raise a purchase order', '/blog/how-to-raise-a-purchase-order']],
   },
   {
     id: 'payroll', short: 'Payroll and HR', icon: 'users',
@@ -259,7 +259,7 @@ export const modules = [
       { title: 'From live data', text: 'No exporting and pasting.', points: ['Job cards', 'Invoices', 'Payroll'] },
     ],
     faqs: [{ q: 'What does it cost?', a: `${P}. Try it free for 30 days.` }],
-    related: [['Accounting', '/modules/accounting'], ['How to increase garage profit', '/blog/how-to-increase-garage-profit']],
+    related: [['Accounting', '/modules/accounting'], ['How to increase garage profit', '/blog/how-to-increase-garage-profit'], ['7 reports to check every week', '/blog/business-reports-to-check-every-week']],
   },
   {
     id: 'assets', short: 'Asset management', icon: 'wrench',
@@ -343,6 +343,6 @@ export const modules = [
       { q: 'Can I stop staff from seeing financial reports?', a: 'Yes. Roles decide which screens each person can open; reports and accounts can be kept to owners and accountants.' },
       { q: 'Where is my data stored?', a: 'Hosting is arranged to suit your requirements. We discuss hosting and backups with you when we set up your account.' },
     ],
-    related: [['Security on the platform', '/platform/security'], ['Multi-branch', '/platform/multi-branch']],
+    related: [['Security on the platform', '/platform/security'], ['Multi-branch', '/platform/multi-branch'], ['How to set up user roles', '/blog/how-to-set-up-user-roles-and-permissions']],
   },
 ];
