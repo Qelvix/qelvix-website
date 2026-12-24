@@ -5,6 +5,8 @@
 import { indiaPosts1 } from './blog-india-1.mjs';
 import { indiaPosts2 } from './blog-india-2.mjs';
 import { useCasePosts } from './blog-use-cases.mjs';
+import { problemPosts } from './blog-problems.mjs';
+import { howToPosts } from './blog-how-to-use.mjs';
 
 const D = '2026-12-06';
 const D2 = '2026-12-10';
@@ -306,7 +308,7 @@ const basePosts = [
 <p>Written estimates that the customer approves reduce arguments at the counter and make upselling honest: you show what is needed and the customer chooses.</p>
 
 <h2 id="qc">4. Quality check every job</h2>
-<p>A comeback costs a bay, a technician and the customer's trust. A named supervisor signing off each job catches most problems first.</p>
+<p>A comeback costs a bay, a technician and the customer's trust. A named supervisor signing off each job catches most problems first. See <a href="/blog/reduce-repeat-repairs-in-workshop">how to reduce repeat repairs</a>.</p>
 
 <h2 id="technicians">5. Measure technician productivity</h2>
 <p>Jobs completed, average turnaround and revenue per technician show who needs training and who deserves a reward. Track it from job cards rather than memory.</p>
@@ -813,7 +815,7 @@ const basePosts = [
 <p>Batteries, tyres and many parts carry warranties. Record the part, the vehicle and the date sold, and give the customer a warranty card. When a claim comes in, you can check it in seconds.</p>
 
 <h2 id="dead-stock">7. Clear dead stock</h2>
-<p>List parts that have not moved in six months or more. Return them to the supplier if possible, offer them to other garages, or discount them. Then stop buying them for stock.</p>
+<p>List parts that have not moved in six months or more. Return them to the supplier if possible, offer them to other garages, or discount them. Then stop buying them for stock. For a week-by-week plan, see <a href="/blog/how-to-clear-dead-stock">how to clear dead stock</a>.</p>
 
 <h2 id="software">Do it with software</h2>
 <p><a href="/modules/inventory">Qelvix inventory</a> keeps stock across branches, takes parts out as they are used on <a href="/modules/jobcards">job cards</a>, alerts you at low stock, prints warranty cards, and connects to purchasing and accounts.</p>
@@ -841,7 +843,7 @@ const basePosts = [
 <p>Give each patient a time, not just a day. Allow longer slots for new patients and procedures, shorter ones for follow-ups. A shared <a href="/industries/doctor-clinic">doctor calendar</a> lets the front desk see free slots at a glance.</p>
 
 <h2 id="reminders">2. Send reminders</h2>
-<p>A reminder the day before cuts no-shows and lets patients reschedule early, so the slot can be given to someone else. WhatsApp reminders are read far more often than SMS.</p>
+<p>A reminder the day before cuts no-shows and lets patients reschedule early, so the slot can be given to someone else. WhatsApp reminders are read far more often than SMS. There are message templates in <a href="/blog/reduce-appointment-no-shows">how to reduce appointment no-shows</a>.</p>
 
 <h2 id="tokens">3. Run a fair token queue for walk-ins</h2>
 <p>Walk-ins are part of Indian OPDs. Give each a token and fit them between booked slots, so booked patients are not pushed back.</p>
@@ -979,4 +981,4 @@ const basePosts = [
   },
 ];
 
-export const posts = [...useCasePosts, ...indiaPosts1, ...indiaPosts2, ...basePosts];
+export const posts = [...problemPosts, ...howToPosts, ...useCasePosts, ...indiaPosts1, ...indiaPosts2, ...basePosts];

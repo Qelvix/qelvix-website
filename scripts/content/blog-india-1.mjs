@@ -287,7 +287,7 @@ ${CA}
 <p>GST rates were reorganised in September 2025, and many goods and services moved to new slabs. Check that every item carries the current rate.</p>
 
 <h2 id="credit-notes">7. Late or unlinked credit notes</h2>
-<p>A credit note must refer to the original invoice and be declared before the deadline (30 November after the end of the financial year, or the annual return if earlier).</p>
+<p>A credit note must refer to the original invoice and be declared before the deadline (30 November after the end of the financial year, or the annual return if earlier). Our <a href="/blog/gst-credit-note-for-sales-returns">GST credit note guide</a> has the steps and an example.</p>
 
 <h2 id="irn">8. No IRN when e-invoice applies</h2>
 <p>Once your turnover crosses ₹5 crore, a B2B invoice without an IRN is not a valid tax invoice. See <a href="/blog/e-invoicing-for-small-business">e-invoicing for small business</a>.</p>
@@ -364,7 +364,7 @@ ${CA}
 <li>Run both for two weeks, then stop the sheet.</li>
 <li>Add payroll and accounts in the next month.</li>
 </ol>
-<p>Qelvix sets this up with you during a 30-day free trial and helps load your data. Use the <a href="/blog/business-software-free-trial-checklist">trial checklist</a> and read <a href="/blog/what-is-erp-for-small-business">what ERP means for a small business</a>.</p>
+<p>Qelvix sets this up with you during a 30-day free trial and helps load your data. Follow the steps to <a href="/blog/move-from-excel-to-erp">move your data from Excel to an ERP</a>, use the <a href="/blog/business-software-free-trial-checklist">trial checklist</a> and read <a href="/blog/what-is-erp-for-small-business">what ERP means for a small business</a>.</p>
 `,
     faqs: [
       { q: 'Can I export data back to Excel from business software?', a: 'Most business software, including Qelvix, lets you see reports and export data, so you can still use Excel for analysis.' },

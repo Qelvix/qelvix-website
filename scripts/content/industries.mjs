@@ -39,7 +39,7 @@ const extra = {
       { q: 'Can I manage more than one workshop?', a: 'Yes. One account can hold many branches, with staff limited to the branch they work in and owners seeing everything.' },
     ],
     related: [['Garage billing software', '/garage-billing-software'], ['Job card software', '/job-card-software'], ['Vehicle service reminders', '/vehicle-service-reminder-software'], ['Two-wheeler service centre software', '/two-wheeler-service-center-software'], ['GaragePlug alternative', '/compare/garageplug-alternative'], ['Autorox alternative', '/compare/autorox-alternative']],
-    posts: ['a-day-in-a-car-service-workshop', 'job-card-format-for-vehicle-service', 'garage-gst-invoice-format', 'how-to-increase-garage-profit'],
+    posts: ['a-day-in-a-car-service-workshop', 'job-card-format-for-vehicle-service', 'garage-gst-invoice-format', 'how-to-increase-garage-profit', 'reduce-car-service-turnaround-time', 'reduce-repeat-repairs-in-workshop'],
   },
 
   automotive: {
@@ -141,7 +141,7 @@ const extra = {
       { q: 'How much does clinic software cost?', a: 'We quote based on the modules and branches you use. <a href="/pricing">Contact us for pricing</a>, and try it free for 30 days.' },
     ],
     related: [['Payroll and HR', '/modules/payroll'], ['Invoicing and billing', '/modules/invoices'], ['Inventory', '/modules/inventory'], ['Security and access control', '/platform/security']],
-    posts: ['clinic-morning-opd-workflow'],
+    posts: ['clinic-morning-opd-workflow', 'reduce-appointment-no-shows'],
   },
 
   'salon-beauty-parlour': {
@@ -175,7 +175,7 @@ const extra = {
       { q: 'How much does salon software cost?', a: 'Pricing depends on modules and branches. <a href="/pricing">Contact us for pricing</a> and start with a 30-day free trial.' },
     ],
     related: [['Salon billing software', '/salon-billing-software'], ['Payroll and HR', '/modules/payroll'], ['Marketing and offers', '/modules/marketing'], ['WhatsApp customer updates', '/platform/whatsapp-updates']],
-    posts: ['salon-wedding-season-bookings', 'salon-staff-commission'],
+    posts: ['salon-wedding-season-bookings', 'salon-staff-commission', 'reduce-appointment-no-shows', 'how-to-get-google-reviews-from-customers'],
   },
 
   restaurant: {
@@ -211,7 +211,7 @@ const extra = {
       { q: 'How much does restaurant software cost?', a: 'Pricing depends on the modules and outlets you use. <a href="/pricing">Contact us for pricing</a> and start with a 30-day free trial.' },
     ],
     related: [['Restaurant chain management software', '/restaurant-chain-management-software'], ['Restaurant billing software', '/restaurant-billing-software'], ['Restaurant order management system', '/restaurant-order-management-system'], ['Restaurant staff management software', '/restaurant-staff-management-software'], ['Cafe and bakery billing software', '/cafe-billing-software'], ['Cloud kitchen software', '/cloud-kitchen-software'], ['Payroll and HR', '/modules/payroll'], ['Multi-branch management', '/platform/multi-branch']],
-    posts: ['restaurant-friday-night-rush', 'restaurant-staff-management', 'how-to-manage-multiple-restaurant-outlets'],
+    posts: ['restaurant-friday-night-rush', 'restaurant-staff-management', 'how-to-manage-multiple-restaurant-outlets', 'reduce-restaurant-food-wastage'],
   },
 
   'retail-showroom': {
@@ -242,7 +242,7 @@ const extra = {
       { q: 'How much does it cost?', a: '<a href="/pricing">Contact us for pricing</a>; we quote for your setup. Try it free for 30 days.' },
     ],
     related: [['Inventory', '/modules/inventory'], ['Purchasing and vendors', '/modules/purchasing'], ['Invoicing and billing', '/modules/invoices'], ['ERP for small business', '/erp-for-small-business']],
-    posts: ['retail-showroom-month-end'],
+    posts: ['retail-showroom-month-end', 'stock-mismatch-physical-vs-system', 'how-to-clear-dead-stock', 'daily-cash-closing-mismatch'],
   },
 
   logistics: {
@@ -272,7 +272,7 @@ const extra = {
       { q: 'How much does it cost?', a: '<a href="/pricing">Contact us for pricing</a>; we quote for your setup. Try it free for 30 days.' },
     ],
     related: [['Payroll and HR', '/modules/payroll'], ['Asset management', '/modules/assets'], ['Accounting', '/modules/accounting'], ['Multi-branch management', '/platform/multi-branch']],
-    posts: ['transport-company-payroll-day'],
+    posts: ['transport-company-payroll-day', 'how-to-collect-overdue-payments', 'full-and-final-settlement-calculation'],
   },
 };
 

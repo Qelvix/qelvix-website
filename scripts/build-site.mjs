@@ -469,6 +469,21 @@ const postGrid = (list) => `<div class="post-grid reveal-group">
 ${list.map((p, i) => postCard(p, i)).join('\n')}
       </div>`;
 
+/**
+ * The three guides at the end of a post: the ones it names in `related`, then guides that name this post, then the
+ * same topic, then the newest. Reads both ways so older posts link to newer ones without editing them.
+ */
+function moreGuides(p) {
+  const named = (p.related || []).map((slug) => {
+    const hit = posts.find((o) => o.slug === slug);
+    if (!hit || hit === p) throw new Error(`blog/${p.slug}: related post ${slug} is not another post`);
+    return hit;
+  });
+  const links = (o) => (o.related || []).includes(p.slug) || o.body.includes(`"/blog/${p.slug}"`);
+  const others = posts.filter((o) => o !== p);
+  return [...new Set([...named, ...others.filter(links), ...others.filter((o) => o.tag === p.tag), ...others])].slice(0, 3);
+}
+
 const relatedPosts = (slugs) => posts.filter((p) => slugs.includes(p.slug));
 
 const softwareLd = (name, description, url) => ({
@@ -1088,7 +1103,7 @@ for (const l of landings) {
   const [lead, ...rest] = posts;
   const body = [
     hero({ crumbs: [['Blog', path]], variant: 'center', eyebrow: 'Blog and guides', h1Lead: 'Practical guides for', h1Accent: 'Indian service businesses.',
-      lede: 'Formats, checklists and how-tos for garages, car washes, salons and clinics: how to run the shop floor, bill correctly and bring customers back.', buttons: false, note: false }),
+      lede: 'Formats, checklists and how-tos for garages, car washes, salons, clinics, restaurants and shops: fix everyday problems, bill correctly and bring customers back.', buttons: false, note: false }),
     `  <section class="section section-tight" aria-labelledby="featured-title">
     <div class="wrap">
       <a class="post-featured reveal" data-reveal="scale" href="/blog/${lead.slug}">
@@ -1126,7 +1141,7 @@ for (const p of posts) {
   const toc = [...p.body.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)].map((m) => `<li><a href="#${m[1]}">${m[2]}</a></li>`).join('');
   const words = stripTags(p.body).split(' ').length;
   const minutes = Math.max(3, Math.round(words / 200));
-  const more = posts.filter((o) => o.slug !== p.slug).slice(0, 3);
+  const more = moreGuides(p);
   const body = [
     `  <div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>
   <section class="hero page-hero post-hero" aria-labelledby="hero-title">
