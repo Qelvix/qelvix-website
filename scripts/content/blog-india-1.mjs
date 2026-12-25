@@ -83,7 +83,7 @@ export const indiaPosts1 = [
     keywords: 'car wash management software, car wash software india, car wash billing software, car wash pos, detailing studio software',
     cta: { label: 'See car wash software', href: '/industries/car-wash' },
     asideTitle: 'Built for wash bays',
-    asideText: 'Qelvix gives every vehicle a job card, tracks packages and sends customers live status. Try it free for 30 days.',
+    asideText: 'Qelvix gives every vehicle a job card, runs your wash bays and sends customers live status. Try it free for 30 days.',
     answer: 'Car wash management software records every vehicle as it arrives, assigns it to a bay and staff member, tracks packages and memberships against the registration number, sends the customer status updates, makes the GST bill and shows daily washes, revenue and staff output. It replaces the token book, paper punch cards and end-of-day sums.',
     body: `
 <p>Most car washes in India still run on a token book and a cash drawer. That works with one bay. With three bays, a detailing corner and monthly members, it breaks down. Here is what software should do, step by step through the day.</p>

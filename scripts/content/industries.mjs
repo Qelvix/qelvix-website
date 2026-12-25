@@ -106,7 +106,7 @@ const extra = {
       { q: 'Can my customers see when their car is ready?', a: 'Yes. Each job has a live status page with no login, opened from a link or a QR code, and customers get a WhatsApp message when the car is ready.' },
       { q: 'How much does car wash software cost?', a: 'We quote based on the modules and branches you use. <a href="/pricing">Contact us for pricing</a> and start with a 30-day free trial.' },
     ],
-    related: [['Car detailing software', '/car-detailing-software'], ['Vehicle service reminders', '/vehicle-service-reminder-software'], ['Job card software', '/job-card-software'], ['WhatsApp customer updates', '/platform/whatsapp-updates']],
+    related: [['Car detailing software', '/car-detailing-software'], ['Vehicle service reminders', '/vehicle-service-reminder-software'], ['Job card software', '/job-card-software'], ['WhatsApp customer updates', '/platform/whatsapp-updates'], ['Car wash software in Kerala', '/kerala/car-wash-software']],
     posts: ['car-wash-sunday-rush', 'how-to-start-a-car-wash-business-in-india', 'whatsapp-service-reminders-for-garages', 'job-card-format-for-vehicle-service'],
   },
 
@@ -140,7 +140,7 @@ const extra = {
       { q: 'We have a pharmacy counter. Is that covered?', a: 'Yes. Choose the Clinic + Pharmacy setup to add stock and purchasing; prescription items are taken from stock with dosage instructions and quantity.' },
       { q: 'How much does clinic software cost?', a: 'We quote based on the modules and branches you use. <a href="/pricing">Contact us for pricing</a>, and try it free for 30 days.' },
     ],
-    related: [['Payroll and HR', '/modules/payroll'], ['Invoicing and billing', '/modules/invoices'], ['Inventory', '/modules/inventory'], ['Security and access control', '/platform/security']],
+    related: [['Payroll and HR', '/modules/payroll'], ['Invoicing and billing', '/modules/invoices'], ['Inventory', '/modules/inventory'], ['Security and access control', '/platform/security'], ['Clinic software in Kerala', '/kerala/clinic-software']],
     posts: ['clinic-morning-opd-workflow', 'reduce-appointment-no-shows'],
   },
 
@@ -174,7 +174,7 @@ const extra = {
       { q: 'Can I sell retail products and track their stock?', a: 'Yes. Retail products are billed in the Beauty POS and stock and purchasing from vendors keep the shelf counted.' },
       { q: 'How much does salon software cost?', a: 'Pricing depends on modules and branches. <a href="/pricing">Contact us for pricing</a> and start with a 30-day free trial.' },
     ],
-    related: [['Salon billing software', '/salon-billing-software'], ['Payroll and HR', '/modules/payroll'], ['Marketing and offers', '/modules/marketing'], ['WhatsApp customer updates', '/platform/whatsapp-updates']],
+    related: [['Salon billing software', '/salon-billing-software'], ['Payroll and HR', '/modules/payroll'], ['Marketing and offers', '/modules/marketing'], ['WhatsApp customer updates', '/platform/whatsapp-updates'], ['Salon software in Kerala', '/kerala/salon-software']],
     posts: ['salon-wedding-season-bookings', 'salon-staff-commission', 'reduce-appointment-no-shows', 'how-to-get-google-reviews-from-customers'],
   },
 
@@ -210,7 +210,7 @@ const extra = {
       { q: 'Which restaurant features are included?', a: 'The order system and employee management are the core. Tell us how your restaurant works (dine-in, takeaway, delivery, number of outlets) and we will show you the setup that fits during your free trial.' },
       { q: 'How much does restaurant software cost?', a: 'Pricing depends on the modules and outlets you use. <a href="/pricing">Contact us for pricing</a> and start with a 30-day free trial.' },
     ],
-    related: [['Restaurant chain management software', '/restaurant-chain-management-software'], ['Restaurant billing software', '/restaurant-billing-software'], ['Restaurant order management system', '/restaurant-order-management-system'], ['Restaurant staff management software', '/restaurant-staff-management-software'], ['Cafe and bakery billing software', '/cafe-billing-software'], ['Cloud kitchen software', '/cloud-kitchen-software'], ['Payroll and HR', '/modules/payroll'], ['Multi-branch management', '/platform/multi-branch']],
+    related: [['Restaurant chain management software', '/restaurant-chain-management-software'], ['Restaurant billing software', '/restaurant-billing-software'], ['Restaurant order management system', '/restaurant-order-management-system'], ['Restaurant staff management software', '/restaurant-staff-management-software'], ['Cafe and bakery billing software', '/cafe-billing-software'], ['Cloud kitchen software', '/cloud-kitchen-software'], ['Payroll and HR', '/modules/payroll'], ['Multi-branch management', '/platform/multi-branch'], ['Restaurant software in Kerala', '/kerala/restaurant-software']],
     posts: ['restaurant-friday-night-rush', 'restaurant-staff-management', 'how-to-manage-multiple-restaurant-outlets', 'reduce-restaurant-food-wastage'],
   },
 
@@ -241,7 +241,7 @@ const extra = {
       { q: 'Does it make GST invoices?', a: 'Yes, invoices include tax (GST) lines and show payment status, and they post to your accounts.' },
       { q: 'How much does it cost?', a: '<a href="/pricing">Contact us for pricing</a>; we quote for your setup. Try it free for 30 days.' },
     ],
-    related: [['Inventory', '/modules/inventory'], ['Purchasing and vendors', '/modules/purchasing'], ['Invoicing and billing', '/modules/invoices'], ['ERP for small business', '/erp-for-small-business']],
+    related: [['Inventory', '/modules/inventory'], ['Purchasing and vendors', '/modules/purchasing'], ['Invoicing and billing', '/modules/invoices'], ['ERP for small business', '/erp-for-small-business'], ['Billing software in Kerala', '/kerala/billing-software']],
     posts: ['retail-showroom-month-end', 'stock-mismatch-physical-vs-system', 'how-to-clear-dead-stock', 'daily-cash-closing-mismatch'],
   },
 
