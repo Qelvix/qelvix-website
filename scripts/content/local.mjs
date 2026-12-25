@@ -46,7 +46,7 @@ export const localLandings = [
 <p>Kerala has one of the highest vehicle ownership rates in India, dense towns where every junction has a clinic, a salon and a bakery, and a strong habit of family businesses growing into second and third branches. Qelvix has a ready setup for each of these:</p>
 <ul>
 <li><a href="/kerala/garage-management-software">Garages and two-wheeler service centres</a>: job cards, parts and GST billing.</li>
-<li><a href="/kerala/car-wash-software">Car washes and detailing studios</a>: bays, packages and repeat-visit reminders.</li>
+<li><a href="/kerala/car-wash-software">Car washes and detailing studios</a>: bays, detailing jobs and repeat-visit reminders.</li>
 <li><a href="/kerala/clinic-software">Doctor clinics</a>: appointments, patient records and billing.</li>
 <li><a href="/kerala/salon-software">Salons and beauty parlours</a>: bookings, commission and memberships.</li>
 <li><a href="/kerala/restaurant-software">Restaurants, hotels and bakeries</a>: orders, staff and billing.</li>
@@ -91,7 +91,7 @@ export const localLandings = [
       { title: 'Customers who come back', text: 'Repeat service is where the margin is.', points: ['Service-due reminders on WhatsApp', 'Book with one tap', 'Offers before Onam and the monsoon'] },
     ],
     prose: `<h2>Garage software across Kerala</h2>
-<p>Qelvix is used the same way in a multi-brand workshop on the NH 66 stretch and a two-mechanic bike shop in a town market. See the city pages for <a href="/kerala/kochi/garage-software">Kochi</a>, <a href="/kerala/thiruvananthapuram/garage-software">Thiruvananthapuram</a> and <a href="/kerala/kozhikode/garage-software">Kozhikode</a>, or the full <a href="/industries/garage">garage management software</a> feature list.</p>
+<p>Qelvix works the same way in a multi-brand workshop on the NH 66 stretch and a two-mechanic bike shop in a town market. See the city pages for <a href="/kerala/kochi/garage-software">Kochi</a>, <a href="/kerala/thiruvananthapuram/garage-software">Thiruvananthapuram</a> and <a href="/kerala/kozhikode/garage-software">Kozhikode</a>, or the full <a href="/industries/garage">garage management software</a> feature list.</p>
 <h3>Planning for the monsoon</h3>
 <p>Owners who do well in the rains prepare in May: they stock up on wiper blades, brake pads and bulbs, send a pre-monsoon check-up reminder to every customer, and spread bookings so the bays are not jammed on Monday morning. Qelvix handles the reminder, the booking and the stock alert.</p>`,
     faqs: [
@@ -162,9 +162,9 @@ export const localLandings = [
     path: 'kerala/car-wash-software', short: 'Car wash software in Kerala', footer: false, home: false, nav: false, priority: 0.7,
     crumbs: [KERALA, ['Car wash software', 'kerala/car-wash-software']], areaServed: ['Kerala'], serviceType: 'Car wash management software', type: 'Car wash or detailing',
     title: 'Car Wash Software in Kerala | Qelvix ERP',
-    description: 'Car wash software for Kerala: wash bays, packages, detailing and coating jobs, staff payroll and WhatsApp reminders that bring customers back. Free trial.',
+    description: 'Car wash software for Kerala: wash bays, detailing and coating jobs, staff payroll and WhatsApp reminders that bring customers back. Free trial.',
     eyebrow: 'Car wash software in Kerala', h1Lead: 'Car wash software', h1Accent: 'for Kerala\'s wet and dry seasons.',
-    lede: 'Rain changes what Kerala drivers want: underbody washes and interior cleaning in the monsoon, polish and coating after it. Qelvix runs the bays, the packages and the reminders for both.',
+    lede: 'Rain changes what Kerala drivers want: underbody washes and interior cleaning in the monsoon, polish and coating after it. Qelvix runs the bays, the job cards and the reminders for both.',
     answerTitle: 'What should car wash software do in Kerala?',
     answer: 'Car wash software tracks each vehicle from arrival to handover, shows which bay is free, records the services done, bills the customer and brings them back. In Kerala it also has to cope with the monsoon, when demand moves from exterior washes to underbody and interior cleaning. Qelvix lists all these services ready to pick, and runs staff attendance and payroll too.',
     answerPoints: ['Wash, detailing and coating services ready to pick', 'Bay board for a busy day', 'Reminders a set number of days after each wash'],
@@ -182,14 +182,14 @@ export const localLandings = [
 </ul>
 <p>See the full <a href="/industries/car-wash">car wash management software</a> page and our ideas for <a href="/blog/car-wash-membership-and-loyalty-ideas">car wash memberships and loyalty</a>.</p>`,
     faqs: [
-      { q: 'Can I sell monthly wash packages?', a: 'Yes. Set up packages and offers with a valid-till date, and track repeat visits per customer. See <a href="/blog/car-wash-membership-and-loyalty-ideas">membership ideas</a>.' },
+      { q: 'Can I sell monthly wash packages?', a: 'You can send offers with a valid-till date and see every visit in the history of the car. Counting prepaid washes automatically is not included as standard today, so tell us during your trial if you need it. See <a href="/blog/car-wash-membership-and-loyalty-ideas">membership ideas</a>.' },
       { q: 'Does it handle detailing and coating jobs too?', a: 'Yes. Detailing, ceramic coating, PPF and polishing use job cards with bays, and you can set renewal reminders. See <a href="/car-detailing-software">car detailing software</a>.' },
       { q: 'Can it pay my washers?', a: 'Yes. Attendance, leave and payroll with PF and ESI are in the same system.' },
       { q: 'What does car wash software cost?', a: trial },
     ],
     related: [['Car wash software (India)', '/industries/car-wash'], ['ERP software in Kerala', '/kerala/erp-software'], ['Car detailing software', '/car-detailing-software'], ['Garage software in Kerala', '/kerala/garage-management-software']],
     posts: ['how-to-start-a-car-wash-business-in-india', 'car-wash-membership-and-loyalty-ideas'],
-    pains: ['A queue on Sunday and empty bays on Tuesday', 'Packages written on a card the customer loses', 'Monsoon months with no plan to fill the bays', 'Washers paid without a count of cars'],
+    pains: ['A queue on Sunday and empty bays on Tuesday', 'Regulars who stop coming and nobody notices', 'Monsoon months with no plan to fill the bays', 'Washers paid without a count of cars'],
     visual: {
       mock: { url: 'app.qelvix.in/bays', title: 'Bays today',
         kpis: [['Cars today', '34'], ['Washing', '5'], ['Ready', '6', 'ready']],
@@ -213,13 +213,13 @@ export const localLandings = [
     answerPoints: ['Bookings by stylist and time', 'Commission worked out from every bill', 'Memberships with sessions tracked'],
     rowsTitle: 'A calmer counter, every day of the year',
     rows: [
-      { title: 'Wedding season, planned', text: 'Bridal trials and packages booked weeks ahead.', points: ['Bookings by stylist and time', 'Packages and sessions tracked', 'Reminders before the appointment'] },
+      { title: 'Wedding season, planned', text: 'Bridal trials and packages booked weeks ahead.', points: ['Bookings by stylist and time', 'Packages and sessions tracked', 'Client history on one screen'] },
       { title: 'Billing in seconds', text: 'Services and retail products on one bill.', points: ['Search clients by name or phone', 'Payment method on every bill', 'GST bill shared on WhatsApp'] },
       { title: 'Fair commission', text: 'No calculator at month end.', points: ['Percentage per stylist or per service', 'Created from invoices', 'Paid with the salary'] },
     ],
     prose: `<h2>Salons in Kerala</h2>
 <p>Kerala's salon trade ranges from unisex chains in Kochi and Thiruvananthapuram to neighbourhood beauty parlours that do most of their year's business around weddings and festivals. The busiest weeks usually come with the Chingam wedding season, Onam and Christmas, when bridal makeup, hair and pre-wedding packages are booked well ahead.</p>
-<p>Qelvix helps you plan those weeks: book the bridal trial and the wedding day together, track the sessions left in a package, and send a reminder the day before. See the full <a href="/industries/salon-beauty-parlour">salon and beauty parlour software</a> page and how to <a href="/blog/how-to-increase-salon-revenue">increase salon revenue</a>.</p>`,
+<p>Qelvix helps you plan those weeks: book the bridal trial and the wedding day together, and track the sessions left in a package. See the full <a href="/industries/salon-beauty-parlour">salon and beauty parlour software</a> page and how to <a href="/blog/how-to-increase-salon-revenue">increase salon revenue</a>.</p>`,
     faqs: [
       { q: 'Can I track bridal packages with several sessions?', a: 'Yes. Memberships and packages carry a number of sessions, and Qelvix tracks how many are left for each client.' },
       { q: 'How is stylist commission calculated?', a: 'You set a percentage per stylist, and optionally per service. Commission is created from each invoice and marked paid with the salary. Read our guide to <a href="/blog/salon-staff-commission">salon staff commission</a>.' },
@@ -432,7 +432,7 @@ export const localLandings = [
 <p>Ernakulam city, Edappally, Kakkanad, Vyttila, Palarivattom, Kaloor, Kadavanthra, Thrippunithura, Fort Kochi, Mattancherry, Kalamassery, Aluva, Angamaly, Perumbavoor and Muvattupuzha. Also see <a href="/kerala/thiruvananthapuram">Thiruvananthapuram</a> and <a href="/kerala/kozhikode">Kozhikode</a>.</p>`,
     faqs: [
       setupFaq('Kochi'),
-      { q: 'Which Kochi businesses use Qelvix?', a: 'Garages and two-wheeler service centres, car washes, clinics, salons, restaurants, showrooms and logistics companies. Each gets a setup for its own work.' },
+      { q: 'Which Kochi businesses is Qelvix for?', a: 'Garages and two-wheeler service centres, car washes, clinics, salons, restaurants, showrooms and logistics companies. Each gets a setup for its own work.' },
       netFaq,
       { q: 'Does it handle GST and e-invoices?', a: 'Yes. GST invoices with e-invoice (IRN) and e-way bill support. See <a href="/kerala/gst-billing-software">GST billing software in Kerala</a>.' },
       { q: 'What does it cost?', a: trial },
@@ -468,7 +468,7 @@ export const localLandings = [
     prose: `<h2>Garages in Kochi</h2>
 <p>Kochi's workshops range from multi-brand service centres along the NH 66 stretch from Edappally to Aluva, to bike shops in Kaloor and Vyttila, to detailing studios in Kakkanad and Thrippunithura. Most see the same pattern: commuters dropping vehicles early, and a rush after heavy rain when cars have driven through waterlogged roads.</p>
 <h3>After the rain</h3>
-<p>Waterlogging in parts of the city brings electrical faults, damp interiors, brake checks and the occasional engine that took in water. Opening these jobs with photos and an approved estimate keeps the customer on side when the bill is bigger than expected.</p>
+<p>Waterlogging in parts of the city brings electrical faults, damp interiors, brake checks and the occasional engine that took in water. Opening these jobs with inspection notes and an approved estimate keeps the customer on side when the bill is bigger than expected.</p>
 <h3>Areas we serve</h3>
 <p>Edappally, Kalamassery, Aluva, Angamaly, Kakkanad, Vyttila, Palarivattom, Kaloor, Thrippunithura, Maradu, Fort Kochi and Perumbavoor. See also <a href="/kerala/thiruvananthapuram/garage-software">Thiruvananthapuram</a>, <a href="/kerala/kozhikode/garage-software">Kozhikode</a> and <a href="/kerala/garage-management-software">garage software across Kerala</a>.</p>`,
     faqs: [
@@ -641,7 +641,7 @@ export const localLandings = [
     rows: [
       { title: 'One family, many vehicles', text: 'See every car and scooter a customer owns.', points: ['Vehicles linked to the owner', 'Full service history', 'Service-due and overdue status'] },
       { title: 'Hill-road wear', text: 'Brake and clutch jobs from the ghat road.', points: ['Brake and clutch parts on reorder alerts', 'Estimates approved before work', 'Warranty card per part sold'] },
-      { title: 'Used cars checked in', text: 'Inspection before a family buys.', points: ['Inspection notes on the job card', 'Photos on record', 'GST invoice for the work'] },
+      { title: 'Used cars checked in', text: 'Inspection before a family buys.', points: ['Inspection notes on the job card', 'History kept with the car', 'GST invoice for the work'] },
     ],
     prose: `<h2>Garages in Kozhikode</h2>
 <p>Calicut's workshops line the NH 66 bypass, Mavoor Road and the road to Medical College, with more in Feroke, Ramanattukara, Kunnamangalam and Thamarassery. Two things stand out: households with several vehicles, and a used-car trade that peaks when families return from the Gulf on holiday.</p>
@@ -651,7 +651,7 @@ export const localLandings = [
 <p>Kozhikode city, Mavoor Road, Nadakkavu, West Hill, Eranhipalam, Medical College, Feroke, Ramanattukara, Kunnamangalam, Mukkam, Thamarassery, Koyilandy and Vadakara. See also <a href="/kerala/kochi/garage-software">Kochi</a>, <a href="/kerala/thiruvananthapuram/garage-software">Thiruvananthapuram</a> and <a href="/kerala/garage-management-software">garage software across Kerala</a>.</p>`,
     faqs: [
       { q: 'Can I see all vehicles a customer owns?', a: 'Yes. Vehicles are linked to their owner, with each vehicle\'s last service and full job history.' },
-      { q: 'Can I record a used-car inspection?', a: 'Yes. Open a job card with inspection notes and photos, and bill the inspection or the work with GST.' },
+      { q: 'Can I record a used-car inspection?', a: 'Yes. Open a job card with inspection notes, and bill the inspection or the work with GST.' },
       setupFaq('Kozhikode'),
       { q: 'Does it work for two-wheelers?', a: 'Yes. Scooters and bikes use the same job cards, parts and billing. See <a href="/two-wheeler-service-center-software">two-wheeler service centre software</a>.' },
       { q: 'What does garage software cost?', a: trial },
@@ -665,7 +665,7 @@ export const localLandings = [
         rows: [['KL-11 BD 4021', 'Car · brake pads and clutch', 'In progress', 'progress'], ['KL-11 AS 7710', 'Scooter · service due next week', 'Reminder sent', 'check'], ['KL-11 BH 0915', 'Car · used-car inspection', 'Done', 'ready']],
         float: ['Reminder sent', 'Scooter service due next week'] },
       road: { theme: 'road', title: 'Every vehicle, one customer.',
-        stops: [['users', 'Customer', 'All vehicles linked'], ['clipboard', 'Job card', 'Notes and photos'], ['receipt', 'Billed', 'GST invoice'], ['bell', 'Reminder', 'Next service due']] },
+        stops: [['users', 'Customer', 'All vehicles linked'], ['clipboard', 'Job card', 'Inspection notes'], ['receipt', 'Billed', 'GST invoice'], ['bell', 'Reminder', 'Next service due']] },
     },
   },
 ];

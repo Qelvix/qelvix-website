@@ -35,10 +35,13 @@ import { posts } from './content/blog.mjs';
 const NAV_POSTS = ['what-is-erp-for-small-business', 'car-wash-management-software'];
 import { pages, homeFaqs, generalFaqs } from './content/pages.mjs';
 import { tools, toolCategories } from './content/tools.mjs';
+import { depth, keralaDepth, guideLinks } from './content/depth.mjs';
 import { trustFacts, industryExtras, landingExtras, landingIcons, moduleFlows, landingVisuals } from './content/extras.mjs';
 
 export const SITE = 'https://www.qelvix.in';
-const TODAY = '2026-12-06';
+// Build date. A page only takes this as its last-modified date when its HTML really changed (see pageDate below).
+const TODAY = new Date().toISOString().slice(0, 10);
+const HOME_MODIFIED = '2026-12-06'; // the home page body is edited by hand in index.html: update this with it
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const readText = (name) => readFileSync(join(root, name), 'utf8').replace(/\r\n/g, '\n');
 
@@ -815,6 +818,25 @@ function emit(path, html, priority = 0.7) {
   out.push([path, html]);
   if (priority !== null) sitemap.push([path, priority]);
 }
+// In-depth text from scripts/content/depth.mjs, and the extra questions that come with it (kept above the closing price question).
+const depthUsed = new Set();
+const depthSection = (path, opts = {}) => {
+  const d = depth[path];
+  if (!d) return '';
+  depthUsed.add(path);
+  return splitSection({ id: 'in-depth', eyebrow: 'In detail', title: d.title, inner: `<div class="prose reveal">${d.html}</div>`, ...opts });
+};
+const withDepthFaqs = (path, faqs, extra = depth[path]?.faqs) => (extra ? [...faqs.slice(0, -1), ...extra, faqs[faqs.length - 1]] : faqs);
+for (const l of landings) {
+  const k = keralaDepth[l.path];
+  if (k) { l.prose += k.html; l.faqs = withDepthFaqs(l.path, l.faqs, k.faqs); } else l.faqs = withDepthFaqs(l.path, l.faqs);
+  // The support-language page is linked from every other Kerala page, without naming the language there.
+  if (l.path.startsWith('kerala/') && l.path !== 'kerala/malayalam-support') l.related = [...l.related, ['Support in your language', '/kerala/malayalam-support']];
+}
+for (const i of industries) i.faqs = withDepthFaqs(`industries/${i.slug}`, i.faqs);
+for (const m of modules) m.faqs = withDepthFaqs(`modules/${m.id}`, m.faqs);
+for (const x of platform) x.faqs = withDepthFaqs(`platform/${x.slug}`, x.faqs);
+for (const p of Object.keys(keralaDepth)) if (!landings.some((l) => l.path === p)) throw new Error(`depth.mjs: no Kerala page ${p}`);
 const ONE_SYSTEM = 'Everything in one system, on your phone or computer';
 const industryLinks = (except) => industries.filter((o) => o.slug !== except).map((o) => [o.label, `/industries/${o.slug}`]);
 
@@ -838,8 +860,9 @@ for (const ind of industries) {
     ind.workflow ? splitSection({ id: 'workflow', alt: true, eyebrow: 'How it works', title: ind.workflowTitle, sub: ind.workflowSub, inner: timeline(ind.workflow) }) : '',
     section({ id: 'what-is-included', eyebrow: "What's inside", title: ind.cardsTitle, sub: esc(ind.cardsSub), inner: bento(ind.cards.map((c) => ({ ...c, link: c.href ? 'See the module' : undefined }))) }),
     ind.rows ? section({ id: 'why', alt: true, eyebrow: 'Why Qelvix', title: ind.rowsTitle, inner: zigzag(ind.rows) }) : '',
-    faqSplit(ind.faqs, ind.faqTitle || `${ind.label}: common questions`),
-    section({ id: 'related', alt: true, tight: true, eyebrow: 'Keep exploring', title: 'Related pages', inner: linkCols([
+    depthSection(path),
+    faqSplit(ind.faqs, ind.faqTitle || `${ind.label}: common questions`, { alt: true }),
+    section({ id: 'related', tight: true, eyebrow: 'Keep exploring', title: 'Related pages', inner: linkCols([
       { title: 'Solutions', links: ind.related || [] },
       { title: 'Other industries', links: industryLinks(ind.slug).slice(0, 6) },
       { title: 'Guides', links: ind.posts ? relatedPosts(ind.posts).map((p) => [p.short || p.title, `/blog/${p.slug}`]) : [] },
@@ -937,6 +960,7 @@ for (const m of modules) {
     </div>
   </section>`,
     section({ id: 'features', alt: true, eyebrow: 'Features', title: m.rowsTitle, inner: tiles(m.rows) }),
+    depthSection(path),
     used.length ? section({ id: 'used-by', eyebrow: 'Who uses it', title: `Who uses the ${m.short.toLowerCase()} module`, center: true,
       inner: `<div class="used-by reveal-group">${used.map((i, n) => `<a class="used-by-item" href="/industries/${i.slug}" style="--i:${n}"><span class="module-icon">${icon(i.icon)}</span>${esc(i.label)}</a>`).join('')}</div>` }) : '',
     faqSplit(m.faqs, `${m.short}: common questions`, { alt: !used.length }),
@@ -1008,7 +1032,8 @@ for (const x of platform) {
     <div class="wrap"><div class="reveal">${answerBox(x.answerTitle, x.answer).replace('class="answer"', 'class="answer answer-wide"')}</div></div>
   </section>`,
     section({ id: 'features', eyebrow: 'How it works', title: x.rowsTitle, inner: zigzag(x.rows) }),
-    faqSplit(x.faqs, `${x.short}: common questions`, { alt: true }),
+    depthSection(path, { alt: true }),
+    faqSplit(x.faqs, `${x.short}: common questions`),
     section({ id: 'related', tight: true, eyebrow: 'Keep exploring', title: 'Related pages', inner: linkCols([{ title: 'Related', links: x.related || [] }, { title: 'More of the platform', links: others }]) }),
     endCta(),
   ].join('\n\n');
@@ -1027,6 +1052,7 @@ function trialPage({ path, crumbs, eyebrow = '30-day free trial', h1Lead, h1Acce
     midCta(undefined, !!visual),
     steps ? splitSection({ id: 'how', eyebrow: 'How it works', title: stepsTitle, inner: timeline(steps) }) : '',
     prose ? `  <section class="section" aria-label="More detail"><div class="wrap"><div class="prose reveal">${prose}</div></div></section>` : '',
+    path ? depthSection(path) : '',
     showTrialTimeline ? trialTimeline() : '',
     faqs ? faqSplit(faqs, faqTitle || 'Common questions', { alt: true }) : '',
     related ? section({ id: 'related', tight: true, eyebrow: 'Keep exploring', title: 'Related pages', inner: linkCols([
@@ -1136,6 +1162,10 @@ ${rest.map((p, i) => postCard(p, i).replace('<a class="post-card"', `<a class="p
   emit(path, renderPage({ path, title: 'Garage, Car Wash, Salon & Clinic Business Guides | Qelvix', description: 'Free guides for Indian service businesses: vehicle job card format, garage GST invoice format, starting a car wash, salon commission and more.', crumbs: [['Blog', path]], body, bodyClass: 'page-blog',
     extraLd: [{ '@type': 'Blog', '@id': `${SITE}/blog#blog`, name: 'Qelvix blog', url: `${SITE}/blog`, publisher: ORG, blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: `${SITE}/blog/${p.slug}`, datePublished: p.date })) }] }), 0.7);
 }
+const guideLink = (p) => {
+  if (!guideLinks[p.cta.href]) throw new Error(`depth.mjs has no guideLinks for ${p.cta.href} (${p.slug})`);
+  return guideLinks[p.cta.href];
+};
 for (const p of posts) {
   const path = `blog/${p.slug}`;
   const toc = [...p.body.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)].map((m) => `<li><a href="#${m[1]}">${m[2]}</a></li>`).join('');
@@ -1150,7 +1180,7 @@ for (const p of posts) {
       <p class="eyebrow">${esc(p.tag)}</p>
       <h1 id="hero-title">${esc(p.title)}</h1>
       <p class="lede">${esc(p.excerpt)}</p>
-      <p class="prose-meta"><span>By the Qelvix team</span><span>Published <time datetime="${p.date}">${new Date(p.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</time></span><span>${minutes} min read</span></p>
+      <p class="prose-meta"><span>By the Qelvix team</span><span>Published <time datetime="${p.date}">${new Date(p.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</time></span>${p.updated ? `<span>Updated <time datetime="${p.updated}">${new Date(p.updated).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</time></span>` : ''}<span>${minutes} min read</span></p>
     </div>
   </section>`,
     `  <section class="section section-alt post-body" aria-label="Article">
@@ -1159,6 +1189,7 @@ for (const p of posts) {
         <div class="answer"><p class="answer-title">Quick answer</p><p>${p.answer}</p></div>
         ${toc ? `<details class="toc-mobile"><summary>On this page</summary><ol>${toc}</ol></details>` : ''}
 ${p.body}
+        <p class="note guide-link">${guideLink(p)}</p>
       </article>
       <aside class="aside-card" aria-label="Try Qelvix">
         ${toc ? `<nav class="toc" aria-label="On this page"><p>On this page</p><ol>${toc}</ol></nav>` : ''}
@@ -1177,9 +1208,11 @@ ${p.body}
   ].filter(Boolean).join('\n\n');
   emit(path, renderPage({ path, title: p.seoTitle || p.title, description: p.description, crumbs: [['Blog', 'blog'], [p.short || p.title, path]], body, faqs: p.faqs, ogType: 'article', bodyClass: 'page-post',
     head: `<meta property="article:published_time" content="${p.date}">\n`,
-    extraLd: [{ '@type': 'BlogPosting', '@id': `${urlOf(path)}#article`, headline: p.title, description: p.description, datePublished: p.date, dateModified: p.date, inLanguage: 'en-IN',
+    extraLd: [{ '@type': 'BlogPosting', '@id': `${urlOf(path)}#article`, headline: p.title, description: p.description, datePublished: p.date, dateModified: p.updated || p.date, inLanguage: 'en-IN',
       author: { '@type': 'Organization', name: 'Qelvix', url: `${SITE}/` }, publisher: ORG, mainEntityOfPage: { '@id': `${urlOf(path)}#webpage` }, image: `${SITE}/branding/og-image.png`, wordCount: words, keywords: p.keywords }] }), 0.6);
 }
+
+for (const path of Object.keys(depth)) if (!depthUsed.has(path)) throw new Error(`depth.mjs: no page ${path}`);
 
 // ---- Company and legal pages
 const blocks = { videoPlayer, videoLd, heroVisual, heroTiles, hero, section, splitSection, answerBox, cardGrid, featureRows, stepList, faqBlock, faqSplit, chips, offerBand, postGrid, bento, zigzag, tiles, timeline, versus, factStrip, linkCols, endCta, leadForm, trustFacts, esc, icon, check, arrow, generalFaqs, industries, modules, landings };
@@ -1299,10 +1332,17 @@ ${tools.map((t, i) => `        <a class="tool-card" href="/tools/${t.slug}" data
 for (const dir of ['industries', 'modules', 'platform', 'blog', 'compare', 'tools']) mkdirSync(join(root, dir), { recursive: true });
 // VERIFY notes are for the owner, not visitors: collect them, then take them out of the published HTML.
 const verify = new Set();
+const pageDate = {};
 for (const [path, html] of out) {
   const clean = html.replace(/\s*<!-- VERIFY:?\s*([^>]*?)\s*-->/g, (_, note) => { verify.add(`${path}: ${note || '(see source)'}`); return ''; });
-  mkdirSync(dirname(join(root, `${path}.html`)), { recursive: true });
-  writeFileSync(join(root, `${path}.html`), clean);
+  const file = join(root, `${path}.html`);
+  const webPageDate = /"dateModified":"(\d{4}-\d{2}-\d{2})"(?=,"isPartOf")/;
+  const old = existsSync(file) ? readFileSync(file, 'utf8') : '';
+  const oldDate = (old.match(webPageDate) || [])[1];
+  const same = oldDate && old.replace(webPageDate, '') === clean.replace(webPageDate, '');
+  pageDate[path] = same ? oldDate : TODAY;
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, clean.replace(webPageDate, `"dateModified":"${pageDate[path]}"`));
 }
 if (verify.size) console.log(`To confirm (VERIFY notes, removed from the HTML):\n  ${[...verify].join('\n  ')}`);
 
@@ -1355,15 +1395,14 @@ const urlset = (list) => `<?xml version="1.0" encoding="UTF-8"?>
 ${list.map(([p, pr]) => `  <url><loc>${urlOf(p)}</loc><lastmod>${lastmodOf(p)}</lastmod><priority>${pr.toFixed(1)}</priority></url>`).join('\n')}
 </urlset>
 `;
-const postDate = Object.fromEntries(posts.map((p) => [`blog/${p.slug}`, p.date]));
-const lastmodOf = (p) => (postDate[p] && postDate[p] > TODAY ? postDate[p] : p === 'blog' ? posts.reduce((m, x) => (x.date > m ? x.date : m), TODAY) : TODAY);
+const lastmodOf = (p) => pageDate[p] || HOME_MODIFIED;
 const isBlog = ([p]) => p === 'blog' || p.startsWith('blog/');
 const isTool = ([p]) => p === 'tools' || p.startsWith('tools/');
 const subSitemaps = [['sitemap-pages.xml', sitemap.filter((u) => !isBlog(u) && !isTool(u))], ['sitemap-blog.xml', sitemap.filter(isBlog)], ['sitemap-tools.xml', sitemap.filter(isTool)]];
 for (const [name, list] of subSitemaps) writeFileSync(join(root, name), urlset(list));
 writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${subSitemaps.map(([name, list]) => `  <sitemap><loc>${SITE}/${name}</loc><lastmod>${list.reduce((m, [p]) => (lastmodOf(p) > m ? lastmodOf(p) : m), TODAY)}</lastmod></sitemap>`).join('\n')}
+${subSitemaps.map(([name, list]) => `  <sitemap><loc>${SITE}/${name}</loc><lastmod>${list.reduce((m, [p]) => (lastmodOf(p) > m ? lastmodOf(p) : m), '')}</lastmod></sitemap>`).join('\n')}
 </sitemapindex>
 `);
 

@@ -15,25 +15,25 @@ export const deep = {
     hub: {
       guide: ['Planning for growth in Bengaluru',
         'Bengaluru businesses often open a second outlet quickly: a salon adds a branch near a new tech park, a clinic opens in a growing layout on the city edge, a cloud kitchen adds a new delivery zone. The hard part is not the second rent cheque, it is keeping prices, stock and staff in step across both places.',
-        'Set up each outlet as a branch from day one, even if you only have one. Stock transfers, branch-wise sales and staff attendance are then already separate when the second outlet opens, and the owner login shows both side by side.'],
+        'Set up each outlet as a branch from day one, even if you only have one. Staff, bays and attendance are then already separate when the second outlet opens, and the owner login shows both side by side.'],
       faqs: [
         { q: 'Do my Bengaluru staff need a computer at the counter?', a: 'No. Qelvix runs on the mobile app and in the browser, so the counter can bill from a phone or tablet and the owner can check the day from anywhere.' },
-        { q: 'Can I keep separate stock for each Bengaluru outlet?', a: 'Yes. Each branch has its own stock, and you can move items between branches with a transfer so the counts stay right.' },
+        { q: 'Can I run two Bengaluru outlets in one account?', a: 'Yes. Each branch has its own staff, bays and roles, and the owner sees reports for both. Tell us how you share parts between outlets during the trial so we can set stock up to suit.' },
       ],
     },
     garage: {
       guide: ['Running a Bengaluru workshop on Qelvix',
         'A typical Bengaluru multi-brand garage handles a mix of hatchbacks and compact SUVs from office commuters, a steady flow of scooters, and fleet cars from cab operators. Commuters care about two things: how long the car will be away, and whether the estimate will change. Put the estimate on the job card, get it approved on WhatsApp before work starts, and record any extra work as a separate approval.',
         'The monsoon from June brings wiper, brake and electrical complaints, while the traffic itself wears clutches and brake pads all year. Keep those parts on reorder alerts so a busy week does not end with a car waiting for a part.',
-        'Fleet and cab customers want a monthly statement, not a bill per visit. Record each vehicle under the operator\'s account and send one statement with every job listed.'],
+        'Fleet and cab customers want a monthly statement, not a bill per visit. Record each vehicle under the operator, so every job and unpaid bill for that fleet is in one place at month end.'],
       faqs: [
-        { q: 'Can I bill a cab fleet operator monthly?', a: 'Yes. Record each vehicle under the operator\'s customer account, bill every job, and track what is paid and unpaid on one statement.' },
+        { q: 'Can I bill a cab fleet operator monthly?', a: 'Yes. Record each vehicle under the operator\'s customer account, bill every job, and see which invoices are paid, part paid or unpaid.' },
         { q: 'Can customers approve extra work on WhatsApp?', a: `Yes. Share the updated estimate on WhatsApp and note the approval on the job card before the technician starts. ${wa}` },
       ],
     },
     wash: {
-      guide: ['Bengaluru car wash: packages that renew',
-        'Monthly packages are the backbone of a Bengaluru wash business because apartment residents want the car clean without thinking about it. Track each package by car, count visits, and send a renewal message a few days before it ends. A customer who renews without being chased is worth more than three walk-ins.'],
+      guide: ['Bengaluru car wash: regulars who return',
+        'Regular washes are the backbone of a Bengaluru wash business because apartment residents want the car clean without thinking about it. Keep a history for each car, set a reminder a fixed number of days after the last wash, and let the customer book from the message. A customer who returns without being chased is worth more than three walk-ins.'],
       faqs: [{ q: 'Can washers see their doorstep jobs on a phone?', a: 'Yes. Staff can use the mobile app, so a washer sees the day\'s jobs and marks each car done from the parking lot.' }],
     },
   },
@@ -87,8 +87,8 @@ export const deep = {
     },
     wash: {
       guide: ['Delhi NCR car wash: dust and smog',
-        'Dust in summer and smog in winter mean NCR cars get dirty faster than most, and interiors suffer too. Frequent-wash packages sell well here. Offer a weekly or fortnightly plan, track the visits, and remind customers when a visit is due instead of waiting for them to notice the dust.'],
-      faqs: [{ q: 'Can I sell a weekly wash plan?', a: 'Yes. Set up a package with the number of visits and a valid-till date, and track each visit against the car.' }],
+        'Dust in summer and smog in winter mean NCR cars get dirty faster than most, and interiors suffer too. Frequent washes sell well here. Set a weekly or fortnightly reminder and message customers when a wash is due instead of waiting for them to notice the dust.'],
+      faqs: [{ q: 'Can I remind customers to wash every week?', a: 'Yes. Set a reminder rule for a number of days after the last wash, and Qelvix sends it on WhatsApp. Prepaid plans that count visits are not included as standard.' }],
     },
   },
 
@@ -125,7 +125,7 @@ export const deep = {
         'Hyderabad has grown fast in the west around HITEC City, Gachibowli and Kondapur, while older business areas in the city centre and Secunderabad stay busy. Many owners now run one outlet in each, and the two sets of customers behave differently.',
         'Ramzan evenings, Bonalu and Diwali shift demand for food, salons and retail. Plan stock and staff a few weeks ahead rather than reacting in the rush.'],
       faqs: [
-        { q: 'Can I run outlets in Gachibowli and Secunderabad on one account?', a: 'Yes. Add each as a branch with its own stock and staff, and see both from the owner login.' },
+        { q: 'Can I run outlets in Gachibowli and Secunderabad on one account?', a: 'Yes. Add each as a branch with its own staff, bays and roles, and see both from the owner login.' },
         { q: 'Can I plan stock for festival weeks?', a: 'Yes. Low-stock alerts and purchase orders help you order before the rush instead of during it.' },
       ],
     },
@@ -141,7 +141,7 @@ export const deep = {
     },
     wash: {
       guide: ['Hyderabad car wash: dust and gated communities',
-        'Construction dust across the growing west of the city keeps cars dirty, and large gated communities make doorstep washing efficient. Group doorstep jobs by community, assign one team, and sell a monthly package to residents of the same society.'],
+        'Construction dust across the growing west of the city keeps cars dirty, and large gated communities make doorstep washing efficient. Group doorstep jobs by community, assign one team, and send residents of the same society one offer with an end date.'],
       faqs: [{ q: 'Can I group doorstep washes by community?', a: 'Yes. Jobs show on one board, so you can assign a washer to a community and track each car.' }],
     },
   },
@@ -152,7 +152,7 @@ export const deep = {
         'Pune mixes students, IT professionals and manufacturing families, each with different spending patterns. Students move with the academic year, IT areas like Hinjewadi and Kharadi with office cycles, and industrial areas like Chakan and Pimpri-Chinchwad with factory shifts.',
         'Ganeshotsav is Pune\'s biggest festival and changes footfall across the city for days. Plan staff and stock for it the way you would for Diwali.'],
       faqs: [
-        { q: 'Can I run outlets in Pune and Pimpri-Chinchwad on one account?', a: 'Yes. Each outlet is a branch with its own stock and staff, all visible from one owner login.' },
+        { q: 'Can I run outlets in Pune and Pimpri-Chinchwad on one account?', a: 'Yes. Each outlet is a branch with its own staff, bays and roles, all visible from one owner login.' },
         { q: 'Can students pay by UPI and get a bill on WhatsApp?', a: 'Yes. Record the payment mode on the invoice and share the bill on WhatsApp.' },
       ],
     },
@@ -163,7 +163,7 @@ export const deep = {
         'Set up quick two-wheeler job cards alongside car jobs so a scooter service does not take as long to record as a full car service.'],
       faqs: [
         { q: 'Can I record each complaint the customer mentions?', a: 'Yes. Complaints are recorded at intake on the job card, and each is marked as you work through it.' },
-        { q: 'Can I keep two-wheeler jobs quick to open?', a: 'Yes. Use a short service template for two-wheelers so a job card takes seconds to open.' },
+        { q: 'Can I keep two-wheeler jobs quick to open?', a: 'Yes. Search by registration number and pick services from your list, so a repeat customer does not have to be typed in again.' },
       ],
     },
     wash: {
@@ -234,7 +234,7 @@ export const deep = {
         'A cloud system helps when the owner moves between an old city shop and a newer outlet in Malviya Nagar or Vaishali Nagar: the same numbers are on the phone wherever they are.'],
       faqs: [
         { q: 'Can I bill tourists and local customers from the same counter?', a: 'Yes. Every sale gets a GST invoice, with a customer record if you want one, and the bill can go on WhatsApp.' },
-        { q: 'Can I manage an old city shop and a new outlet together?', a: 'Yes. Add each as a branch with its own stock and staff, and see both from one login.' },
+        { q: 'Can I manage an old city shop and a new outlet together?', a: 'Yes. Add each as a branch with its own staff, bays and roles, and see both from one login.' },
       ],
     },
     garage: {
@@ -243,7 +243,7 @@ export const deep = {
         'Heat above 40°C in summer and dust most of the year mean filters, batteries, coolant and AC work come back again and again. Track them as standard items so the estimate is quick.',
         'Before the October tourist and wedding season, many vehicles need a full check. A WhatsApp reminder in September fills the calendar early.'],
       faqs: [
-        { q: 'Can I keep a monthly account for a tourist taxi operator?', a: 'Yes. Record each vehicle under the operator and track every job, paid and unpaid, on one statement.' },
+        { q: 'Can I keep a monthly account for a tourist taxi operator?', a: 'Yes. Record each vehicle under the operator and see every job and which bills are still unpaid.' },
         { q: 'Can I add filters and coolant as standard service items?', a: 'Yes. Add them to your item list so they appear on job cards and estimates in one tap.' },
       ],
     },
@@ -285,10 +285,10 @@ export const deep = {
       guide: ['Running a Surat workshop on Qelvix',
         'Surat workshops see private cars, many two-wheelers and a large number of goods vehicles that serve the textile markets and the highway to Mumbai and Ahmedabad. Commercial owners want vehicles back on the road fast.',
         'The heavy monsoon and low-lying areas bring water-entry and electrical work, and the humid air is hard on batteries.',
-        'Fleet owners prefer one account and a monthly statement. Track each vehicle under the owner and send a statement with every job listed.'],
+        'Fleet owners prefer one account and a monthly statement. Keep each vehicle under the owner, so the jobs and unpaid bills are easy to list at month end.'],
       faqs: [
         { q: 'Can I service goods vehicles as well as cars?', a: 'Yes. Job cards work for any vehicle, and fleet vehicles can sit under one owner account.' },
-        { q: 'Can I send one statement for a whole fleet?', a: 'Yes. Every job for the owner\'s vehicles is on one account, with paid and unpaid shown.' },
+        { q: 'Can I keep a whole fleet under one customer?', a: 'Yes. Link every vehicle to the owner, and each invoice shows as paid, part paid or unpaid.' },
       ],
     },
   },
@@ -331,7 +331,7 @@ export const deep = {
         'The hot summer is hard on AC and batteries, and the monsoon brings electrical and brake work.',
         'Keep quick two-wheeler job cards alongside car jobs, and remind customers on WhatsApp when the next service is due.'],
       faqs: [
-        { q: 'Can I run two-wheeler and car jobs in the same system?', a: 'Yes. Job cards work for both, with quick templates for two-wheeler services.' },
+        { q: 'Can I run two-wheeler and car jobs in the same system?', a: 'Yes. The same job cards, parts and billing work for both.' },
         { q: 'Can I send service-due reminders?', a: `Yes. Reminders go on WhatsApp when a service is due. ${wa}` },
       ],
     },
@@ -365,7 +365,7 @@ export const deep = {
         'Chandigarh, Mohali and Panchkula work as one market but sit in different administrations, so businesses with outlets across the tricity often deal with different GST registrations. Keep each as a branch.',
         'Customers in the tricity expect a polished experience and quick digital bills. Share invoices on WhatsApp and keep payments recorded against each bill.'],
       faqs: [
-        { q: 'Can I run outlets in Chandigarh, Mohali and Panchkula?', a: 'Yes. Add each as a branch with its own stock and staff, all visible from one login.' },
+        { q: 'Can I run outlets in Chandigarh, Mohali and Panchkula?', a: 'Yes. Add each as a branch with its own staff, bays and roles, all visible from one login.' },
         { q: 'Can I share bills on WhatsApp?', a: `Yes. Invoices can be shared on WhatsApp. ${wa}` },
       ],
     },
@@ -432,7 +432,7 @@ export const deep = {
         'Navratri in Vadodara is famous across India and brings a huge rush for salons, clothing and food. Plan stock and staff weeks ahead.'],
       faqs: [
         { q: 'Can a salon handle the Navratri rush?', a: 'Yes. Bookings, staff and billing are in one system. See <a href="/salon-billing-software">salon billing software</a>.' },
-        { q: 'Can I see sales by staff member?', a: 'Yes. Sales and services can be recorded per staff member.' },
+        { q: 'Can I see what each technician did?', a: 'Yes. Productivity reports show jobs, turnaround and revenue for each technician.' },
       ],
     },
     garage: {
@@ -463,8 +463,8 @@ export const deep = {
         'The heat is intense for much of the year, so AC, battery and coolant jobs come back often. The northeast monsoon from October brings brake and electrical work.',
         'Two-wheelers are the bulk of the work, so quick two-wheeler job cards save time.'],
       faqs: [
-        { q: 'Can I keep an account for a tourist taxi operator?', a: 'Yes. Record each vehicle under the operator and track all jobs on one statement.' },
-        { q: 'Can I open a two-wheeler job card quickly?', a: 'Yes. Use a short service template for two-wheelers.' },
+        { q: 'Can I keep an account for a tourist taxi operator?', a: 'Yes. Record each vehicle under the operator and see all their jobs and unpaid bills.' },
+        { q: 'Can I open a two-wheeler job card quickly?', a: 'Yes. Search by registration number and pick services from your list.' },
       ],
     },
   },

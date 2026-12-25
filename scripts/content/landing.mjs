@@ -160,7 +160,7 @@ export const landings = [
       { q: 'Does it work for a car wash that also details?', a: 'Yes. See <a href="/industries/car-wash">car wash software</a>; the same setup covers wash and detailing.' },
       { q: 'What does it cost?', a: `Start with a 30-day free trial, then ${P}.` },
     ],
-    related: [['Car wash software', '/industries/car-wash'], ['Automotive businesses', '/industries/automotive'], ['Vehicle service reminders', '/vehicle-service-reminder-software']],
+    related: [['Car wash software', '/industries/car-wash'], ['Automotive businesses', '/industries/automotive'], ['Vehicle service reminders', '/vehicle-service-reminder-software'], ['Car wash software in Kerala', '/kerala/car-wash-software']],
     posts: ['how-to-start-a-car-wash-business-in-india', 'whatsapp-service-reminders-for-garages'],
   },
   {
@@ -183,7 +183,7 @@ export const landings = [
       { q: 'How is stylist commission calculated?', a: 'From invoices, using the stylist\'s percentage or a per-service rate. Read our <a href="/blog/salon-staff-commission">salon commission guide</a>.' },
       { q: 'What does it cost?', a: `Start with a 30-day free trial, then ${P}.` },
     ],
-    related: [['Salon and beauty parlour software', '/industries/salon-beauty-parlour'], ['Invoicing module', '/modules/invoices'], ['Payroll and HR', '/modules/payroll']],
+    related: [['Salon and beauty parlour software', '/industries/salon-beauty-parlour'], ['Invoicing module', '/modules/invoices'], ['Payroll and HR', '/modules/payroll'], ['Salon software in Kerala', '/kerala/salon-software']],
     posts: ['salon-staff-commission'],
   },
   {
@@ -237,7 +237,7 @@ export const landings = [
       { q: 'Is this only billing?', a: 'No. Billing is part of <a href="/industries/restaurant">Qelvix restaurant software</a>, with the order system, staff management, payroll and accounts in the same system.' },
       { q: 'What does it cost?', a: `Start with a 30-day free trial, then ${P}.` },
     ],
-    related: [['Restaurant management software', '/industries/restaurant'], ['Restaurant order management', '/restaurant-order-management-system'], ['Cafe billing software', '/cafe-billing-software'], ['Invoicing module', '/modules/invoices']],
+    related: [['Restaurant management software', '/industries/restaurant'], ['Restaurant order management', '/restaurant-order-management-system'], ['Cafe billing software', '/cafe-billing-software'], ['Invoicing module', '/modules/invoices'], ['Restaurant software in Kerala', '/kerala/restaurant-software']],
     posts: ['e-invoicing-for-small-business', 'how-to-manage-multiple-restaurant-outlets'],
   },
   {
@@ -393,7 +393,7 @@ export const landings = [
       { q: 'Which businesses can use this GST billing software?', a: 'Garages, car washes, clinics, salons, restaurants, retail showrooms and logistics companies use the same billing, set up for their own work. See <a href="/industries">all industries</a>.' },
       { q: 'Can I export data to Tally?', a: 'Ask us during your trial and we will tell you what fits your accountant\'s setup. <!-- VERIFY: Tally export not confirmed -->' },
     ],
-    related: [['Invoicing module', '/modules/invoices'], ['Accounting module', '/modules/accounting'], ['Garage billing software', '/garage-billing-software'], ['Restaurant billing software', '/restaurant-billing-software']],
+    related: [['Invoicing module', '/modules/invoices'], ['Accounting module', '/modules/accounting'], ['Garage billing software', '/garage-billing-software'], ['Restaurant billing software', '/restaurant-billing-software'], ['GST billing software in Kerala', '/kerala/gst-billing-software']],
     posts: ['e-invoicing-for-small-business', 'garage-gst-invoice-format'],
   },
   {
@@ -416,7 +416,7 @@ export const landings = [
       { q: 'Can I manage stock across branches?', a: 'Branches run in one account with access scoped by branch. Tell us how your stores are set up during the trial. See <a href="/platform/multi-branch">multi-branch</a>.' },
       { q: 'What does it cost?', a: `Start with a 30-day free trial, then ${P}.` },
     ],
-    related: [['Inventory module', '/modules/inventory'], ['Purchasing module', '/modules/purchasing'], ['Retail showroom software', '/industries/retail-showroom'], ['GST billing software', '/gst-billing-software']],
+    related: [['Inventory module', '/modules/inventory'], ['Purchasing module', '/modules/purchasing'], ['Retail showroom software', '/industries/retail-showroom'], ['GST billing software', '/gst-billing-software'], ['Billing software in Kerala', '/kerala/billing-software']],
     posts: ['spare-parts-inventory-management'],
   },
   {

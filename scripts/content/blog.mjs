@@ -116,18 +116,21 @@ const basePosts = [
   },
   {
     slug: 'job-card-format-for-vehicle-service', short: 'Vehicle job card format', tag: 'Garage operations', date: D,
-    title: 'Vehicle Job Card Format: Every Field a Garage Needs (Free Template)',
-    seoTitle: 'Vehicle Job Card Format: Free Template & Fields | Qelvix',
-    description: 'A complete job card format for car and bike service: customer, vehicle, complaints, inspection, labour, parts, sign-off. Copy the template or go digital.',
+    updated: '2026-12-25',
+    title: 'Vehicle Job Card: What It Is, Format and Free Template',
+    seoTitle: 'Vehicle Job Card: Meaning, Format & Free Template | Qelvix',
+    description: 'What is a job card for a vehicle? See the meaning, every field in the format, a filled example and a free template or PDF maker for car and bike service.',
     excerpt: 'The fields every car or bike service job card should have, a copy-ready template, and the mistakes that cost workshops money.',
     keywords: 'job card format, vehicle job card format, car service job card, bike service job card, garage job card template',
     cta: { label: 'See job card software', href: '/job-card-software' },
     asideTitle: 'Stop printing job cards',
     asideText: 'Qelvix job cards update stock, notify the customer on WhatsApp and become the GST invoice. Try it free for 30 days.',
-    answer: 'A vehicle job card should record the customer and vehicle (name, phone, registration number, model, odometer), the complaints and inspection findings, the work and labour time, the parts used, the technician and bay, estimated and actual delivery time, and sign-offs from the supervisor and the customer.',
+    answer: 'A vehicle job card is the work order a garage opens for one car or bike visit. It should record the customer and vehicle (name, phone, registration number, model, odometer), the complaints and inspection findings, the work and labour time, the parts used, the technician and bay, estimated and actual delivery time, and sign-offs from the supervisor and the customer.',
     body: `
 <p>A job card is the single most important document in a workshop. It is the instruction to the technician, the record of what was done, the basis for the bill and, if something goes wrong later, your evidence. A weak format leads to forgotten parts on the invoice, disputes with customers and no history when the vehicle comes back.</p>
 
+<h2 id="meaning">What is a job card for a vehicle?</h2>
+<p>A job card is opened when the vehicle arrives and closed when it leaves. The advisor writes what the customer reports, the technician adds the work and parts, the supervisor signs the quality check, and the cashier bills from it. It is also called a repair order, a work order or a service job card.</p>
 <h2 id="fields">The fields every job card needs</h2>
 <p>Group the fields into six blocks. The template below works for cars and two-wheelers.</p>
 <div class="table-wrap"><table>
@@ -154,6 +157,21 @@ const basePosts = [
 <p><strong>Extra work approved by customer (time):</strong> ______</p>
 <p><strong>QC by:</strong> ______ &nbsp; <strong>Delivered on:</strong> ______ &nbsp; <strong>Customer signature:</strong> ______</p>
 </div>
+
+<p>To fill it in on your phone and download a PDF, use the <a href="/tools/job-card-maker">free job card maker</a>.</p>
+
+<h2 id="example">A filled job card example</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Field</th><th>Sample entry</th></tr></thead>
+<tbody>
+<tr><td>Vehicle</td><td>Petrol hatchback, 42,310 km, fuel half</td></tr>
+<tr><td>Complaint</td><td>"Noise from the front when I brake"</td></tr>
+<tr><td>Inspection</td><td>Front brake pads worn, small dent on left rear door (old)</td></tr>
+<tr><td>Work</td><td>Replace front pads, clean calipers, road test</td></tr>
+<tr><td>Parts</td><td>Front brake pad set, 1</td></tr>
+<tr><td>Approval</td><td>Estimate approved by customer at 10:40 am</td></tr>
+<tr><td>Close-out</td><td>Quality check done, delivered 4:15 pm</td></tr>
+</tbody></table></div>
 
 <h2 id="mistakes">Five job card mistakes that cost money</h2>
 <ol>
@@ -233,7 +251,7 @@ const basePosts = [
     ],
   },
   {
-    slug: 'how-to-start-a-car-wash-business-in-india', short: 'Start a car wash business', tag: 'Car wash', date: D,
+    slug: 'how-to-start-a-car-wash-business-in-india', updated: '2026-12-25', short: 'Start a car wash business', tag: 'Car wash', date: D,
     title: 'How to Start a Car Wash Business in India: A Practical Checklist',
     seoTitle: 'How to Start a Car Wash Business in India: Checklist | Qelvix',
     description: 'Checklist to start a car wash or detailing business in India: format, location, equipment, water, registrations, service menu and repeat customers.',
@@ -260,6 +278,15 @@ const basePosts = [
 <h2 id="equipment">3. Equipment and water</h2>
 <p>Typical starter equipment: pressure washers, foam lance or foam machine, vacuum cleaners, air compressor, microfibre cloths, chemicals for exterior and interior, and for detailing a dual-action polisher and lighting. Plan water storage and, where possible, water recycling; some cities restrict commercial water use, and recycling cuts cost.</p>
 
+<h3 id="cost">How to estimate the investment</h3>
+<p>Costs differ widely by city and format, so build your own figure from quotes instead of relying on a number from the internet. List these heads:</p>
+<ul>
+<li><strong>One time:</strong> rent deposit, flooring and drainage, water storage and treatment, machines, signage, electrical work.</li>
+<li><strong>Every month:</strong> rent, salaries, water and power, chemicals, repairs, marketing.</li>
+<li><strong>Reserve:</strong> at least three months of running cost, because regulars take time to build.</li>
+</ul>
+<p>Then find the number of cars you need. If monthly costs are ₹1,50,000 and each wash leaves ₹250 after chemicals and water, you need 600 cars a month, or about 23 a day over 26 days. These figures are only an example. Try your own in the free <a href="/tools/break-even-calculator">break-even calculator</a>.</p>
+
 <h2 id="registrations">4. Registrations and permissions</h2>
 <p>Common steps include registering the business (proprietorship, partnership or company), GST registration if your turnover crosses the threshold or you want input credit, shop and establishment registration under your state's rules, and local permissions for trade, water and effluent where applicable. Requirements vary by state and city, so confirm with your local authority and CA.</p>
 
@@ -283,6 +310,7 @@ const basePosts = [
 `,
     faqs: [
       { q: 'How much space does a car wash need?', a: 'It depends on the number of bays and queueing. Plan for at least one wash bay, a drying and interior area, and space for waiting cars off the road.' },
+      { q: 'How many cars a day does a car wash need to break even?', a: 'Divide your monthly fixed costs by what each wash leaves after chemicals and water, then divide by working days. For example, ₹1,50,000 divided by ₹250 is 600 cars a month, or about 23 a day over 26 days.' },
       { q: 'Is a car detailing business profitable in India?', a: 'Detailing services such as polishing, ceramic coating and PPF carry higher tickets than a basic wash, so studios that build skill and trust can earn more per car. Results depend on location, pricing and repeat customers.' },
     ],
   },
@@ -332,7 +360,7 @@ const basePosts = [
   {
     slug: 'how-to-choose-garage-management-software', short: 'Choosing garage software', tag: 'Buyer\'s guide', date: D,
     title: 'How to Choose Garage Management Software in India: A Buyer\'s Checklist',
-    seoTitle: 'Best Garage Management Software in India: Checklist | Qelvix',
+    seoTitle: 'How to Choose Garage Software: Buyer\'s Checklist | Qelvix',
     description: 'What to check before you buy garage management software in India: job cards, GST billing, stock, customer updates, payroll, multi-branch, trial and support.',
     excerpt: 'A practical checklist for comparing garage software: the features that matter, questions to ask vendors and how to run a fair trial.',
     keywords: 'best garage management software india, garage software comparison, workshop management software, auto repair software india',
@@ -700,10 +728,10 @@ const basePosts = [
     ],
   },
   {
-    slug: 'car-service-checklist', short: 'Car service checklist', tag: 'Garage operations', date: D,
+    slug: 'car-service-checklist', updated: '2026-12-25', short: 'Car service checklist', tag: 'Garage operations', date: D,
     title: 'Car Service Checklist: What a Periodic Service Should Cover',
-    seoTitle: 'Car Service Checklist for Periodic Maintenance | Qelvix',
-    description: 'A car service checklist for workshops: engine, fluids, filters, brakes, suspension, electricals, tyres and road test, for every periodic service.',
+    seoTitle: 'Car Service Checklist: Full List for Every Service | Qelvix',
+    description: 'Full car service checklist: what is checked, topped up and replaced in a general or periodic service, from engine oil and brakes to tyres and road test.',
     excerpt: 'Every item a periodic car service should check, grouped the way a technician works, plus how to show the customer what was done.',
     keywords: 'car service checklist, periodic maintenance checklist, car general service list, garage service checklist, car maintenance schedule India',
     cta: { label: 'See job card software', href: '/job-card-software' },
@@ -754,6 +782,19 @@ const basePosts = [
 <li>Tread depth and uneven wear</li>
 <li>Tyre rotation, wheel alignment and balancing if needed</li>
 </ul>
+
+<h2 id="types">Basic, general or major service: what is included?</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Item</th><th>Basic</th><th>General</th><th>Major</th></tr></thead>
+<tbody>
+<tr><td>Engine oil and oil filter</td><td>Replace</td><td>Replace</td><td>Replace</td></tr>
+<tr><td>Air and cabin filters</td><td>Check</td><td>Clean or replace</td><td>Replace</td></tr>
+<tr><td>Brakes</td><td>Look</td><td>Measure and clean</td><td>Measure, clean and service</td></tr>
+<tr><td>Coolant and brake fluid</td><td>Top up</td><td>Test and top up</td><td>Replace if due</td></tr>
+<tr><td>Spark plugs and fuel filter</td><td>No</td><td>Check if due</td><td>Replace if due</td></tr>
+<tr><td>Fault code scan and road test</td><td>Optional</td><td>Yes</td><td>Yes</td></tr>
+</tbody></table></div>
+<p>Workshops name these packages differently, so write what is included next to the name. The owner's manual decides what is due.</p>
 
 <h2 id="finish">Finishing</h2>
 <ul>
@@ -934,8 +975,8 @@ const basePosts = [
     excerpt: 'Monthly plans, prepaid wash cards, loyalty stamps and detailing packages: how to set them up, price them and keep track.',
     keywords: 'car wash membership, car wash loyalty program, car wash packages, detailing packages, car wash customer retention',
     cta: { label: 'See car wash software', href: '/industries/car-wash' },
-    asideTitle: 'Memberships without the paperwork',
-    asideText: 'Qelvix tracks packages, visits and reminders for every car. Try it free for 30 days.',
+    asideTitle: 'Bring every car back',
+    asideText: 'Qelvix keeps a wash history for every car and sends reminders and offers on WhatsApp. Try it free for 30 days.',
     answer: 'Popular car wash retention ideas are monthly wash plans, prepaid wash cards with a bonus wash, loyalty stamps (for example the sixth wash free), detailing packages spread over the year, and reminders when a customer is due. Track every plan against the vehicle number so staff can check it at the gate.',
     body: `
 <p>A car wash earns most when customers come back regularly. Memberships and packages turn one-off visits into a habit. Here are formats that work and how to run them. See also <a href="/blog/how-to-start-a-car-wash-business-in-india">how to start a car wash business</a>.</p>
@@ -972,7 +1013,7 @@ const basePosts = [
 </ul>
 
 <h2 id="software">Run it in software</h2>
-<p><a href="/industries/car-wash">Qelvix for car washes</a> handles wash bays, a job card for every vehicle, packages and loyalty, live status for customers and reminders, with GST billing. For detailing studios, see <a href="/car-detailing-software">car detailing software</a>.</p>
+<p><a href="/industries/car-wash">Qelvix for car washes</a> handles wash bays, a job card and history for every vehicle, live status for customers, WhatsApp reminders and offers, with GST billing. It does not count prepaid washes for car washes as standard, so tell us during your trial if you sell them. For detailing studios, see <a href="/car-detailing-software">car detailing software</a>.</p>
 `,
     faqs: [
       { q: 'Do car wash memberships work in India?', a: 'They work well for daily commuters, fleets and owners of new cars, especially when combined with reminders and a fast lane for members.' },

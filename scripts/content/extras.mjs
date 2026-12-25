@@ -56,7 +56,7 @@ export const industryExtras = {
   'car-wash': {
     pains: [
       'Queues at the gate with no idea which bay is free',
-      'Packages and memberships tracked on paper',
+      'Regulars who stop coming and nobody notices',
       'Customers waiting at the counter to ask for status',
       'Washers paid without a clear count of jobs done',
     ],
@@ -66,7 +66,7 @@ export const industryExtras = {
       rows: [['Bay 1 · KA-03 MN 5521', 'Foam wash + interior', 'Drying', 'progress'], ['Bay 2 · KA-51 PQ 0912', 'Ceramic coating, day 2', 'In progress', 'progress'], ['Bay 3 · KA-05 HJ 7781', 'Express wash', 'Ready', 'ready']],
       float: ['Status link opened', 'Customer is checking from home'],
     },
-    facts: [['grid', 'Bay board', 'See every bay'], ['clipboard', 'Job per vehicle', 'With photos and notes'], ['pin', 'Live status', 'No calls needed'], ['star', 'Packages', 'Loyalty and offers']],
+    facts: [['grid', 'Bay board', 'See every bay'], ['clipboard', 'Job per vehicle', 'With inspection notes'], ['pin', 'Live status', 'No calls needed'], ['star', 'Offers', 'With a valid-till date']],
     road: {
       theme: 'wash', title: 'Every car through the wash, live on one screen.',
       stops: [['grid', 'In the queue', 'Job card at the gate'], ['wrench', 'Foam wash', 'Bay and washer assigned'], ['star', 'Dry and detail', 'Interior and polish'], ['pin', 'Ready', 'Customer told on WhatsApp']],
@@ -142,7 +142,7 @@ export const industryExtras = {
       rows: [['SKU-4471 · LED TV 43"', 'Main showroom · 3 left', 'Low', 'late'], ['SKU-2210 · Mixer grinder', 'Branch 2 · 18 in stock', 'OK', 'ready'], ['SKU-3302 · Air cooler', 'PO-118 · arriving Friday', 'On order', 'progress']],
       float: ['Reorder suggested', '12 items below minimum'],
     },
-    facts: [['package', 'Stock', 'Across branches'], ['landmark', 'Purchasing', 'POs and vendors'], ['receipt', 'GST invoices', 'e-invoice and e-way bill'], ['grid', 'Reports', 'Sales and margins']],
+    facts: [['package', 'Stock', 'Counted as you sell'], ['landmark', 'Purchasing', 'POs and vendors'], ['receipt', 'GST invoices', 'e-invoice and e-way bill'], ['grid', 'Reports', 'Sales and margins']],
     road: {
       theme: 'belt', mover: 'package', title: 'Every item, from order to sale.',
       stops: [['landmark', 'Ordered', 'Purchase order sent'], ['package', 'Received', 'Stock goes up'], ['grid', 'On the shelf', 'Low-stock alerts'], ['receipt', 'Sold', 'GST invoice, stock down']],
@@ -175,7 +175,7 @@ export const landingExtras = {
   'job-card-software': ['Paper job cards that get oily, torn or lost', 'Technicians unsure what to do next', 'No record of who did which job', 'Customers calling for status all day'],
   'two-wheeler-service-center-software': ['A queue of bikes at 9 AM and one register', 'Mechanics shouting job numbers across the floor', 'Service-due customers never called back', 'Spares counted at night'],
   'vehicle-service-reminder-software': ['Service-due lists that nobody has time to call', 'Customers going to the garage down the road', 'Reminders sent from a personal phone', 'No way to see which reminder brought a booking'],
-  'car-detailing-software': ['Multi-day coating jobs tracked on a whiteboard', 'Packages and warranties written on paper', 'Customers asking for photos and status', 'Detailers paid without a job count'],
+  'car-detailing-software': ['Multi-day coating jobs tracked on a whiteboard', 'Warranties written on paper', 'Customers calling to ask for status', 'Detailers paid without a job count'],
   'salon-billing-software': ['Commission worked out at month end with a calculator', 'Bookings and walk-ins on the same chair', 'Packages that nobody can find', 'Product sales not linked to the stylist'],
   'restaurant-chain-management-software': ['Each outlet on a different app or register', 'Sales collected on phone calls every night', 'Staff and payroll handled separately at every outlet', 'No way to compare outlets fairly'],
   'restaurant-billing-software': ['Orders typed again at the billing counter', 'GST worked out by hand on busy nights', 'Corporate and catering bills nobody follows up', 'Day-end sales collected on the phone'],
@@ -257,9 +257,9 @@ export const landingVisuals = {
     mock: { url: 'app.qelvix.in/detailing', title: 'Detailing jobs',
       kpis: [['Jobs this week', '18'], ['Coating', '4'], ['Ready', '3', 'ready']],
       rows: [['KA-03 MN 5521', 'Ceramic coating · day 2', 'In progress', 'progress'], ['KA-51 PQ 0912', 'Interior detail and polish', 'Ready', 'ready'], ['KA-05 HJ 7781', 'PPF · front bumper', 'Booked', 'check']],
-      float: ['Photos added', 'Before and after saved to the job'] },
+      float: ['Inspection noted', 'Condition saved to the job card'] },
     road: { theme: 'wash', title: 'Every car through the studio.',
-      stops: [['clipboard', 'Check-in', 'Photos and notes'], ['wrench', 'Wash and prep', 'Clay bar and polish'], ['star', 'Coating', 'Cure time tracked'], ['checks', 'Handover', 'Billed and shared']] },
+      stops: [['clipboard', 'Check-in', 'Inspection notes'], ['wrench', 'Wash and prep', 'Clay bar and polish'], ['star', 'Coating', 'Coated and cured'], ['checks', 'Handover', 'Billed and shared']] },
   },
   'salon-billing-software': {
     mock: { url: 'app.qelvix.in/salon', title: 'Today at the salon',
