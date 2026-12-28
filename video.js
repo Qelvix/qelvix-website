@@ -1,4 +1,4 @@
-// Demo video player (home page and /demo). The <video> has native controls and works without this file.
+// Demo video player (home page, /demo and /demo-video). The <video> has native controls and works without this file.
 // This adds the large play button on the poster and the "jump to" buttons.
 (function () {
   'use strict';
@@ -19,6 +19,13 @@
       video.focus();
       start();
     });
+    // /demo-video?t=27 opens at that second. Search engines link to parts of the video this way.
+    var from = Number(new URLSearchParams(location.search).get('t'));
+    if (from > 0) {
+      video.addEventListener('loadedmetadata', function () { video.currentTime = Math.min(from, video.duration); }, { once: true });
+      video.preload = 'metadata';
+      reveal();
+    }
     box.querySelectorAll('[data-seek]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         reveal();
