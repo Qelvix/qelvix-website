@@ -51,11 +51,11 @@ const check = icon('check');
 const arrow = icon('arrow');
 const stripTags = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
-// The product demo video. Same player on the home page (between the demo-video markers) and on /demo, which also gets the
-// "jump to" buttons and the VideoObject data, because /demo is the page we want search engines to show for the video.
+// The product demo video. Same player on the home page (between the demo-video markers), /demo and /demo-video. The last two get the
+// "jump to" buttons. /demo-video is the watch page: the video is its main content, so it alone carries the VideoObject data.
 const demoVideo = {
   src: '/media/qelvix-demo.mp4', poster: '/media/qelvix-demo-poster.jpg', uploadDate: '2026-12-23T09:30:00+05:30', duration: 'PT1M20S',
-  chapters: [[13, 'Job cards'], [21, 'Customer tracking'], [27, 'GST invoices'], [33, 'Stock and purchasing'], [39, 'Attendance and leave'], [45, 'Payroll'], [51, 'Accounts and GST reports'], [57, 'Dashboards']],
+  chapters: [[13, 'Job cards'], [21, 'Customer tracking'], [27, 'GST invoices'], [33, 'Stock and purchasing'], [39, 'Attendance and leave'], [45, 'Payroll'], [51, 'Accounts and GST reports'], [57, 'Dashboards']], chaptersEnd: 64,
 };
 const clock = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
 function videoPlayer({ chapters = false, after = '' } = {}) {
@@ -93,7 +93,7 @@ const footerGroups = () => [
     ['All modules', '/modules'], ['Platform', '/platform']] },
   { title: 'Solutions', links: landings.filter((l) => l.footer).map((l) => [l.short, `/${l.path}`]) },
   { title: 'Company', links: [
-    ['Start 30-day free trial', '/free-trial'], ['Book a free demo', '/demo'], ['Pricing', '/pricing'], ['Contact us', '/contact'], ['About us', '/about'],
+    ['Start 30-day free trial', '/free-trial'], ['Book a free demo', '/demo'], ['Watch the demo video', '/demo-video'], ['Pricing', '/pricing'], ['Contact us', '/contact'], ['About us', '/about'],
     ['Blog and guides', '/blog'], ['Free business tools', '/tools'], ['FAQ', '/faq'], ['Privacy policy', '/privacy-policy'], ['Terms of service', '/terms']] },
 ];
 
@@ -402,8 +402,9 @@ function section({ id, alt = false, eyebrow, title, sub, inner, tight = false, c
   </section>`;
 }
 
-const videoLd = () => ({ '@type': 'VideoObject', '@id': `${SITE}/demo#video`, name: 'Qelvix ERP product demo', description: 'An 80-second look at Qelvix ERP using a sample workshop: job cards, customer tracking, GST invoices, stock and purchasing, attendance, payroll, accounts and reports.',
-  thumbnailUrl: [`${SITE}${demoVideo.poster}`], contentUrl: `${SITE}${demoVideo.src}`, uploadDate: demoVideo.uploadDate, duration: demoVideo.duration, inLanguage: 'en-IN', publisher: ORG });
+const videoLd = () => ({ '@type': 'VideoObject', '@id': `${SITE}/demo-video#video`, name: 'Qelvix ERP product demo', description: 'An 80-second look at Qelvix ERP using a sample workshop: job cards, customer tracking, GST invoices, stock and purchasing, attendance, payroll, accounts and reports.',
+  thumbnailUrl: [`${SITE}${demoVideo.poster}`], contentUrl: `${SITE}${demoVideo.src}`, uploadDate: demoVideo.uploadDate, duration: demoVideo.duration, inLanguage: 'en-IN', publisher: ORG, mainEntityOfPage: { '@id': `${SITE}/demo-video#webpage` },
+  hasPart: demoVideo.chapters.map(([start, name], i) => ({ '@type': 'Clip', name, startOffset: start, endOffset: demoVideo.chapters[i + 1]?.[0] ?? demoVideo.chaptersEnd, url: `${SITE}/demo-video?t=${start}` })) });
 
 function cardGrid(cards, { linkLabel = 'See it in action' } = {}) {
   return `<div class="module-grid reveal-group">
@@ -1339,7 +1340,9 @@ for (const [path, html] of out) {
   const webPageDate = /"dateModified":"(\d{4}-\d{2}-\d{2})"(?=,"isPartOf")/;
   const old = existsSync(file) ? readFileSync(file, 'utf8') : '';
   const oldDate = (old.match(webPageDate) || [])[1];
-  const same = oldDate && old.replace(webPageDate, '') === clean.replace(webPageDate, '');
+  // The shared footer is left out: a new footer link does not make every page "updated".
+  const content = (t) => t.replace(webPageDate, '').replace(/<footer[\s\S]*<\/footer>/, '');
+  const same = oldDate && content(old) === content(clean);
   pageDate[path] = same ? oldDate : TODAY;
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, clean.replace(webPageDate, `"dateModified":"${pageDate[path]}"`));
@@ -1434,6 +1437,7 @@ ${tools.map((t) => line(t.short, `tools/${t.slug}`, t.card)).join('\n')}
 ## Company
 ${line('Pricing', 'pricing', 'No public price list; contact Qelvix for a quote. 30-day free trial.')}
 ${line('Free trial', 'free-trial', '30 days, set up with you.')}
+${line('Demo video', 'demo-video', '80 seconds, with a sample workshop.')}
 ${line('About Qelvix', 'about')}
 ${line('FAQ', 'faq')}
 ${line('Contact', 'contact')}

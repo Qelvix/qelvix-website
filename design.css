@@ -666,3 +666,10 @@ main p a:where(:not([class]), .accent) { text-decoration: underline; text-decora
   .video-chapters { display: grid; grid-template-columns: 1fr 1fr; }
   .video-chapters button { width: 100%; height: 100%; padding: 8px 12px; text-align: left; }
 }
+
+/* Watch page (/demo-video): the video is the page, so it starts as high as it can. */
+.page-watch .page-hero { padding-top: 32px; }
+.page-watch .page-hero h1 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); }
+.page-watch .page-hero .eyebrow { display: none; }
+.page-watch .page-hero .lede { margin-top: 10px; }
+.page-watch .video-box { margin-top: 24px; max-width: 960px; }
