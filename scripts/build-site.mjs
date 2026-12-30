@@ -1360,7 +1360,7 @@ if (verify.size) console.log(`To confirm (VERIFY notes, removed from the HTML):\
     faq.push({ q, a: a.replace(/\s*<!--[\s\S]*?-->/g, '').trim(), url: url === null ? undefined : `/${url}`, t: title });
   };
   const own = [
-    ['How do I contact Qelvix? What is your phone number or email?', 'WhatsApp or call <a href="tel:+919947919201">+91 99479 19201</a> (also <a href="tel:+919744735749">+91 97447 35749</a>), or email <a href="mailto:hello@qelvix.in">hello@qelvix.in</a>. WhatsApp is the fastest way to reach us.', 'contact', 'Contact'],
+    ['How do I contact Qelvix? What is your phone number or email?', 'WhatsApp or call <a href="tel:+919947919201">+91 99479 19201</a> (also <a href="tel:+919744735749">+91 97447 35749</a>), or email <a href="mailto:info@qelvix.in">info@qelvix.in</a>. WhatsApp is the fastest way to reach us.', 'contact', 'Contact'],
     ['How long is the free trial? What is included in the trial?', 'The free trial is 30 days with full access. We set up Qelvix for your business and help you load your customers and stock. No card needed. See the <a href="/free-trial">free trial</a>.', 'free-trial', '30-day free trial'],
     ['Can I use Qelvix for my business? Is it right for my clinic, salon, garage or shop?', `Qelvix has setups for ${industries.map((i) => i.label.toLowerCase()).join(', ')}, and a general setup for other businesses. Pick yours on the <a href="/industries">industries page</a> or tell us about your business on WhatsApp.`, 'industries', 'Industries'],
     ['Can my customers track their vehicle service status?', 'Yes. Every job has a live status page that customers open from a link or QR code with no login, and they also get WhatsApp updates as the job moves.', 'modules/tracking', 'Live vehicle tracking'],
@@ -1368,7 +1368,7 @@ if (verify.size) console.log(`To confirm (VERIFY notes, removed from the HTML):\
     ['How do I start the free trial? How do I sign up?', 'Fill in the short form on the <a href="/free-trial">free trial page</a> or tap <strong>Free trial</strong> at the top. We set up your company, help you load your data, and you use Qelvix free for 30 days. No card needed.', 'free-trial', '30-day free trial'],
     ['What modules does Qelvix have? What features are there?', `Qelvix has ${modules.length} connected modules: ${modules.map((m) => m.short.toLowerCase()).join(', ')}. You switch on the ones you need. See <a href="/modules">all modules</a>.`, 'modules', 'Modules'],
     ['Which industries do you support?', `Qelvix has setups for ${industries.map((i) => i.label.toLowerCase()).join(', ')}. See <a href="/industries">all industries</a>.`, 'industries', 'Industries'],
-    ['Where is your office? What is your address?', 'We work with businesses across India remotely, so we do not list an office address. Reach us on WhatsApp at +91 99479 19201 or email hello@qelvix.in.', 'contact', 'Contact'],
+    ['Where is your office? What is your address?', 'We work with businesses across India remotely, so we do not list an office address. Reach us on WhatsApp at +91 99479 19201 or email info@qelvix.in.', 'contact', 'Contact'],
     ['Is there a mobile app? Does it work on Android or iPhone?', 'Yes. Qelvix has a mobile app, and it also runs in the browser at app.qelvix.in on any phone, tablet or computer.', 'platform/cloud-and-mobile', 'Cloud and mobile access'],
     ['Does Qelvix support GST e-invoice and e-way bill?', 'Yes. Qelvix makes GST invoices and supports e-invoicing (IRN) and e-way bills.', 'modules/invoices', 'Invoicing and billing'],
     ['Does payroll handle PF and ESI?', 'Yes. Qelvix payroll handles PF and ESI, with attendance, payroll runs and payslips.', 'modules/payroll', 'Payroll and HR'],
@@ -1415,7 +1415,7 @@ writeFileSync(join(root, 'llms.txt'), `# Qelvix ERP
 
 > Qelvix ERP is cloud business management software for small and growing businesses in India: garages and two-wheeler service centres, car washes and detailing studios, doctor clinics, salons and beauty parlours, restaurants and restaurant chains, retail showrooms and logistics companies. It connects job cards, bookings, GST-ready invoicing, inventory, purchasing, payroll and HR, and accounting, and keeps customers updated with a no-login live status link and WhatsApp messages. It supports GST invoicing with e-invoice (IRN) and e-way bills, and PF and ESI in payroll. It has a mobile app and also runs in a web browser on phones, tablets and computers. Qelvix offers a 30-day free trial, then a monthly subscription based on the modules a business chooses. Prices are not published: contact Qelvix for pricing. WhatsApp messaging charges set by Meta are paid directly to Meta.
 
-Contact: hello@qelvix.in, +91 99479 19201 (phone and WhatsApp), ${SITE}/contact
+Contact: info@qelvix.in, +91 99479 19201 (phone and WhatsApp), ${SITE}/contact
 
 ## Industries
 ${industries.map((i) => line(i.label, `industries/${i.slug}`, i.blurb)).join('\n')}

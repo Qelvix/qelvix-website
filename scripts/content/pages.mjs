@@ -22,7 +22,7 @@ export const generalFaqs = [
   { q: 'Is my data safe?', a: 'Access is role-based and enforced on the server, each company\'s data is separate, and changes are recorded in an audit log. See <a href="/platform/security">security</a> and our <a href="/privacy-policy">privacy policy</a>.' },
   { q: 'Who owns the data I put into Qelvix?', a: 'You do. We process it only to provide the service to you. See our <a href="/privacy-policy">privacy policy</a>.' },
   { q: 'What happens after the 30-day trial?', a: `If Qelvix fits, you move to a monthly subscription for the modules you choose and keep working with your data. If not, you simply stop. ${P}.` },
-  { q: 'How do I get support?', a: 'Call or WhatsApp +91 99479 19201 or email hello@qelvix.in.' },
+  { q: 'How do I get support?', a: 'Call or WhatsApp +91 99479 19201 or email info@qelvix.in.' },
 ];
 
 const demoFaqs = [
@@ -75,7 +75,7 @@ export const pages = [
   {
     path: 'contact', priority: 0.7,
     title: 'Contact Qelvix | WhatsApp, Phone & Email Support',
-    description: 'Contact Qelvix on WhatsApp, phone or email for a demo, a 30-day free trial or pricing for your business. +91 99479 19201, hello@qelvix.in.',
+    description: 'Contact Qelvix on WhatsApp, phone or email for a demo, a 30-day free trial or pricing for your business. +91 99479 19201, info@qelvix.in.',
     crumbs: [['Contact', 'contact']],
     faqs: [
       { q: 'How quickly will you reply?', a: 'We reply on WhatsApp or email, usually the same working day. <!-- VERIFY: response time -->' },
@@ -89,7 +89,7 @@ export const pages = [
       <div class="contact-grid reveal-group">
         <div class="contact-card" style="--i:0"><span class="module-icon">${b.icon('chat')}</span><h2>WhatsApp</h2><p>The fastest way to reach us for a demo, trial or price.</p><a class="pill pill-accent" href="https://wa.me/919947919201" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
         <div class="contact-card" style="--i:1"><span class="module-icon">${b.icon('phone')}</span><h2>Phone</h2><p>Call us during business hours.</p><p><a class="text-link" href="tel:+919947919201">+91 99479 19201</a><br><a class="text-link" href="tel:+919744735749">+91 97447 35749</a></p></div>
-        <div class="contact-card" style="--i:2"><span class="module-icon">${b.icon('mail')}</span><h2>Email</h2><p>For detailed requirements, documents or billing questions.</p><p><a class="text-link" href="mailto:hello@qelvix.in">hello@qelvix.in</a></p></div>
+        <div class="contact-card" style="--i:2"><span class="module-icon">${b.icon('mail')}</span><h2>Email</h2><p>For detailed requirements, documents or billing questions.</p><p><a class="text-link" href="mailto:info@qelvix.in">info@qelvix.in</a></p></div>
       </div>
     </div>
   </section>`,
@@ -261,7 +261,7 @@ export const pages = [
 <p>Access to the service is role-based and checked on the server, each business's data is kept separate, and important changes are recorded in audit logs. No system is perfectly secure; if we become aware of a personal data breach we will act and notify as the law requires.</p>
 
 <h2 id="rights">7. Your rights</h2>
-<p>You can ask to access, correct or erase your personal data, withdraw consent, and nominate someone to act for you. If your data is in Qelvix because a business uses our service, please contact that business first; we will help them respond. To exercise your rights or raise a grievance, write to <a href="mailto:hello@qelvix.in">hello@qelvix.in</a>. <!-- VERIFY: name a grievance officer if required. --></p>
+<p>You can ask to access, correct or erase your personal data, withdraw consent, and nominate someone to act for you. If your data is in Qelvix because a business uses our service, please contact that business first; we will help them respond. To exercise your rights or raise a grievance, write to <a href="mailto:info@qelvix.in">info@qelvix.in</a>. <!-- VERIFY: name a grievance officer if required. --></p>
 
 <h2 id="children">8. Children</h2>
 <p>Qelvix is a business service and is not directed at children.</p>
@@ -270,7 +270,7 @@ export const pages = [
 <p>We may update this policy. The date at the top shows the latest version.</p>
 
 <h2 id="contact">10. Contact</h2>
-<p>Qelvix ERP, <a href="mailto:hello@qelvix.in">hello@qelvix.in</a>, +91 99479 19201 or +91 97447 35749.</p>`),
+<p>Qelvix ERP, <a href="mailto:info@qelvix.in">info@qelvix.in</a>, +91 99479 19201 or +91 97447 35749.</p>`),
     ].join('\n\n'),
   },
 
@@ -318,7 +318,7 @@ export const pages = [
 <p>These terms are governed by the laws of India.</p>
 
 <h2 id="contact">12. Contact</h2>
-<p><a href="mailto:hello@qelvix.in">hello@qelvix.in</a>, +91 99479 19201.</p>`),
+<p><a href="mailto:info@qelvix.in">info@qelvix.in</a>, +91 99479 19201.</p>`),
     ].join('\n\n'),
   },
 
