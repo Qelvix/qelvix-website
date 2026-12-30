@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var phone = typeof DEMO_PHONE !== 'undefined' ? DEMO_PHONE : '919947919201';
-  var email = typeof CONTACT_EMAIL !== 'undefined' ? CONTACT_EMAIL : 'hello@qelvix.in';
+  var email = typeof CONTACT_EMAIL !== 'undefined' ? CONTACT_EMAIL : 'info@qelvix.in';
 
   // ---- Lead forms ----------------------------------------------------------------------------
   document.querySelectorAll('form[data-lead-form]').forEach(function (form) {
